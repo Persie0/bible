@@ -1,0 +1,31 @@
+# Tagalog Ang Dating Biblia (1905) — CrossWire TagAngBiblia v1.2
+
+The [official CrossWire module page](https://www.crosswire.org/sword/modules/ModInfo.jsp?modName=TagAngBiblia) and [copyright record](https://www.crosswire.org/sword/copyright/ModInfoCopyright.jsp?modName=TagAngBiblia) identify the Philippine Bible Society 1905 Ang Biblia / Ang Dating Biblia as public domain. The module configuration identifies Richard and Dolores Long as the transcription source, the language as Tagalog (`tl`), UTF-8 encoding, and module version 1.2 (2008-07-19). Archive member timestamps are 2013-07-17, a distinct packaging date. The [Digital Bible Society's catalog](https://arc.dbs.org/data/scripture/TGLTAB/) also lists this 1905 edition as a full Protestant canon, with CrossWire among its distribution sources. The 1978/1982 later revisions are separate editions, not the historical source used here.
+
+## Exact primary source and extraction
+
+- The [official CrossWire ZIP](https://www.crosswire.org/ftpmirror/pub/sword/packages/rawzip/TagAngBiblia.zip): 1,489,402 bytes, SHA-256 `f387b9b93938dba7aba9729d6942f893665c3bf207d77a7fd52421a6a580f874`. The seven exact member names, byte counts and SHA-256 hashes (configuration plus six compressed SWORD data/index files) are pinned individually in the edition spec. No unexpected members or external data are used.
+- Official [SWORD mod2imp](https://crosswire.org/sword/apiref/mod2imp_8cpp_source.html) defaults to `getRawEntry()` without markup stripping/rendering; it outputs 5,402,821 bytes, SHA-256 `6859ded14b2707653b41d4ec591ec5e0d353e8a385f4ace70b6eab1ec183a0e9`. Official [mod2vpl](https://crosswire.org/sword/apiref/mod2vpl_8cpp_source.html) outputs rendered, reference-prefixed text, 5,287,924 bytes, SHA-256 `d262165ea8e51182f188866b71fb48b5b4d01f533ee7fe192a1f3dfab297ee85`. Both tools are GPLv2 build-time utilities; neither executable or linked SWORD code is shipped in the app. Locally tested upstream SWORD 1.9.0 from Debian libsword-utils 1.9.0+dfsg-7+b2; CI requires SWORD package version 1.9.0 and both exact raw outputs. The [CrossWire format guidance](https://wiki.crosswire.org/File_Formats) recommends API tools rather than directly interpreting binary module internals.
+- Exact raw and rendered verse IDs and strings match after verifying the native framing's final newline. The raw export has precisely 1,258 explicitly empty heading entries (1 module, 2 testaments, 66 books, 1,189 chapters), all validated in order; no nonempty heading, markup, multiline verse or unmatched verse is discarded or altered. Book reference names alone are mapped to the common source IDs. Derived canonical VPL bytes: 5,153,128, SHA-256 `39ac4573122cbc652ebb7eb235e8941a8c03afac11da08f8725f5cbcb8fc297a` (manifest edition `sourceSha256`; this is **not** the original ZIP digest). Exact compact UTF-8 JSON row array in publisher order, each `[VPL_BOOK_ID,integer chapter,integer verse,exact text]`, SHA-256 `7a0b6a65d2428b3a31053ce6f00ddc6bb767c35f9fd6b1751d1a0f14052d65e0`. No punctuation, spelling, spacing, Unicode or source text changes.
+- All 66 books, 1,189 chapters (929 OT + 260 NT), 31,102 numbered verse rows, no blanks. Exact source reference inventories are checked by the existing chapter parser; no inferred missing data or additional books. Edition ID `tgl-angbiblia1905-v1-2`, locale `tl-PH`, native title Ang Dating Biblia (1905, Tagalog). Local speech may use a compatible installed `fil-PH` device voice only as an explicitly labelled alias; the translation remains Tagalog, not a modern Filipino revision.
+
+## Audio rights and fallback
+
+The public-domain text does not establish a sound recording's rights. [Bible Audios](https://bibleaudios.com/abtag-ang-biblia-tagalog/) lists the ADB text as public domain with listening links; [Audio Power](https://theaudiopower.org/translations/adb/) lists chapter recordings without clear recording-rights/commercial redistribution grant. Some Daily Biblia uploads declare CC0 materials, but a complete rights-holder recording corpus and corresponding chapter text have not been independently established. Later Bible.is/Bible App performances are also not covered by the text's PD status. No audio or music was fetched, transcoded or republished. Device TTS remains the fallback; no prerecorded narration, spoken-text correspondence or measured timings are claimed.
+
+## Reproducible outputs
+
+| Part | Manifest bytes | Manifest SHA-256 | Offline gzip dictionary bytes | Offline gzip SHA-256 |
+| --- | ---: | --- | ---: | --- |
+| OT | 281485 | `147b80a3df392a8574fe1b596cbf120c3f0ac86b08bd1a9a872c745b4b762c3e` | 1089715 | `addf0b89cf359e63e9512da0b32bdb3a5d9585694d3caeb3773d6b4322fa7679` |
+| NT | 79139 | `792892027a494a29388b8e5a9bf70b56a0d857ee90d7354f3e9a447692954dc3` | 360745 | `3c62ca1389b3c17e80862dadd23b2cc96b7d12ca1d7752cd6c95f052f563e318` |
+
+Two complete official SWORD extractions and builds produced identical chapter assets, manifests, offline gzip dictionaries and registry. Independent reverse reconstruction of every original 31,102 identity and text from generated chapter JSON matched the native raw export exactly. Twelve prior English, Spanish, Portuguese, French, Russian and German manifests and all 7,134 prior chapter objects regenerated byte-for-byte against existing app dictionaries. All 24 focused Python tests passed (19 existing text tests plus 5 new SWORD tests). Full GitHub release publication and verification remain pending.
+
+```sh
+# Use SWORD 1.9.0 extraction utilities (e.g. Debian/Ubuntu libsword-utils).
+python3 tools/scripture_sword.py --work build/tagalog --bundle build/tagalog-bundle
+python3 -m unittest discover -s tools -v
+```
+
+The versioned tags `scripture-tgl-angbiblia1905-v1-2-text-ot-v1` and `scripture-tgl-angbiblia1905-v1-2-text-nt-v1` are dedicated to this edition. The new workflow is scoped only to Tagalog; existing text and audio build pipelines remain untouched. After both exact official exports are verified and compared, an internal deterministic VPL ZIP is built solely to reuse the existing immutable chapter writer (its synthetic archive hash is not publisher provenance). Source ZIP, chapter assets and offline dictionaries are not committed to this data repository.
