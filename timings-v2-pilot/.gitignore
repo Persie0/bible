@@ -1,0 +1,14 @@
+/deps/
+/whisper-deps/
+/model/
+/whisper/
+/outputs/
+/inputs/bsb.txt
+/inputs/*.mp3
+/inputs/*_words.json
+*.log
+__pycache__/
+*.part
+/.venv-ctc/
+/.venv-whisper/
+/before.sha

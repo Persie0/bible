@@ -1,0 +1,50 @@
+[
+  {
+    "name": "BSB_01_Gen_001_H.mp3",
+    "bytes": 915636,
+    "sha256": "b1e7182285b43a72e9891f70338ce76c332c293033eaea455accd29e38af8c03",
+    "duration_seconds": 305.136,
+    "source_name": "BSB_01_Gen_001_H.m4a",
+    "source_bytes": 1249134,
+    "source_sha256": "91b4721666ebfec793a463e30a5fc6ed3ce48dc9a1aa2d30469361898adf87eb",
+    "url": "https://github.com/Persie0/bible/releases/download/bsb-audio-ot-v1/BSB_01_Gen_001_H.mp3",
+    "book_number": 1,
+    "chapter": 1
+  },
+  {
+    "name": "BSB_19_Psa_119_H.mp3",
+    "bytes": 3126771,
+    "sha256": "103abf67ab3b509d24608b2b987e5fd70c4697547f696904e1b5b3cd9e4527d0",
+    "duration_seconds": 1042.181,
+    "source_name": "BSB_19_Psa_119_H.m4a",
+    "source_bytes": 4263706,
+    "source_sha256": "38565eb409398e5620295b1e3fe68408c2caab947b3a3f7e1120e495fc0ff261",
+    "url": "https://github.com/Persie0/bible/releases/download/bsb-audio-ot-v1/BSB_19_Psa_119_H.mp3",
+    "book_number": 19,
+    "chapter": 119
+  },
+  {
+    "name": "BSB_40_Mat_025_H.mp3",
+    "bytes": 1222288,
+    "sha256": "6ddce91b1e9d626166a2de5b35ca2da973736ce838db7b63c36c04fa6462d211",
+    "duration_seconds": 407.353,
+    "source_name": "BSB_40_Mat_025_H.m4a",
+    "source_bytes": 1667169,
+    "source_sha256": "e5384f8e1eb0b7e18b9995a9f9246ff9bb81b5e8a6ed9b802d5cc003a787f17a",
+    "url": "https://github.com/Persie0/bible/releases/download/bsb-audio-nt-v1/BSB_40_Mat_025_H.mp3",
+    "book_number": 40,
+    "chapter": 25
+  },
+  {
+    "name": "BSB_43_Jhn_001_H.mp3",
+    "bytes": 1231378,
+    "sha256": "2574bb482556001e633209ef65642dae434092257fea4c0619a72a79708f71ea",
+    "duration_seconds": 410.384,
+    "source_name": "BSB_43_Jhn_001_H.m4a",
+    "source_bytes": 1679536,
+    "source_sha256": "8f8236fa16f907cebe3a2f84dd68d86954b17ddd52f63eeb3ca8b12f07ef452d",
+    "url": "https://github.com/Persie0/bible/releases/download/bsb-audio-nt-v1/BSB_43_Jhn_001_H.mp3",
+    "book_number": 43,
+    "chapter": 1
+  }
+]

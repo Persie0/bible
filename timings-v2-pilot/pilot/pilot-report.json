@@ -1,0 +1,259 @@
+{
+  "pilot": true,
+  "reference_sha256": "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96",
+  "ctc_model": {
+    "url": "https://huggingface.co/MixDirective/wav2vec2-base-960h-onnx/tree/0d4c5dd9249432d9c415ee33d53cad7a28159690",
+    "sha256": "02bcb2e690107934e4636ff883a2623f2f4a186530d42594296df87711789202",
+    "license": "Apache-2.0"
+  },
+  "independent_model": {
+    "url": "https://huggingface.co/Systran/faster-whisper-base.en/tree/3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+    "sha256": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef",
+    "license": "MIT"
+  },
+  "observed_runtime": {
+    "python": "3.12.16",
+    "ffmpeg": "7.1.6",
+    "numpy": "2.6.0",
+    "onnxruntime_ctc": "1.23.2",
+    "faster_whisper": "1.2.1",
+    "ctranslate2": "4.9.5",
+    "cpu_threads_per_model": 4
+  },
+  "chapters": [
+    {
+      "file": "BSB_01_Gen_001_H_words_v2.json",
+      "sha256": "443997c30b00e35d59211d17e53885b9f0012b18ab48b18ba7ef9df36e0834f4",
+      "bytes": 237740,
+      "audio_sha256": "b1e7182285b43a72e9891f70338ce76c332c293033eaea455accd29e38af8c03",
+      "audio_seconds": 305.0739375,
+      "canonical_words": 749,
+      "canonical_verses": 31,
+      "ctc_exact_accepted": 743,
+      "whisper_lexical_lcs": 743,
+      "time_gated_exact_whisper_matches": 726,
+      "status_counts": {
+        "ctc_only": 21,
+        "aligned": 726,
+        "review": 2
+      },
+      "model_disagreement_seconds": {
+        "start_raw": {
+          "median": 0.1425,
+          "p90": 0.3425,
+          "p95": 0.4225,
+          "max": 0.7625
+        },
+        "start_adjusted": {
+          "median": 0.0625,
+          "p90": 0.2425,
+          "p95": 0.3225,
+          "max": 0.6425
+        },
+        "end": {
+          "median": 0.0625,
+          "p90": 0.2025,
+          "p95": 0.2425,
+          "max": 0.4425
+        },
+        "center_raw": {
+          "median": 0.1225,
+          "p90": 0.2325,
+          "p95": 0.2825,
+          "max": 0.4025
+        }
+      },
+      "corroborated_forced_gap_words": 4,
+      "v1": {
+        "words": 681,
+        "canonical_verses": 31,
+        "v1_verses": 31,
+        "missing_verse_ids": [],
+        "same_verse_lcs": 681,
+        "chapter_lcs": 681
+      }
+    },
+    {
+      "file": "BSB_19_Psa_119_H_words_v2.json",
+      "sha256": "2b82e852d8627f7589c6d1262e3d2a63adce407615276527584b298291f86870",
+      "bytes": 727466,
+      "audio_sha256": "103abf67ab3b509d24608b2b987e5fd70c4697547f696904e1b5b3cd9e4527d0",
+      "audio_seconds": 1042.1216875,
+      "canonical_words": 2294,
+      "canonical_verses": 176,
+      "ctc_exact_accepted": 2271,
+      "whisper_lexical_lcs": 2225,
+      "time_gated_exact_whisper_matches": 2176,
+      "status_counts": {
+        "unresolved": 1,
+        "aligned": 2172,
+        "review": 11,
+        "ctc_only": 110
+      },
+      "model_disagreement_seconds": {
+        "start_raw": {
+          "median": 0.1725,
+          "p90": 0.3725,
+          "p95": 0.4725,
+          "max": 0.7525
+        },
+        "start_adjusted": {
+          "median": 0.085,
+          "p90": 0.2725,
+          "p95": 0.3525,
+          "max": 0.6325
+        },
+        "end": {
+          "median": 0.0725,
+          "p90": 0.2525,
+          "p95": 0.3125,
+          "max": 0.4425
+        },
+        "center_raw": {
+          "median": 0.1425,
+          "p90": 0.2525,
+          "p95": 0.2825,
+          "max": 0.4025
+        }
+      },
+      "corroborated_forced_gap_words": 11,
+      "v1": {
+        "words": 1210,
+        "canonical_verses": 176,
+        "v1_verses": 176,
+        "missing_verse_ids": [],
+        "same_verse_lcs": 1208,
+        "chapter_lcs": 1208
+      }
+    },
+    {
+      "file": "BSB_40_Mat_025_H_words_v2.json",
+      "sha256": "1cbc59c8188b369cea9c62bdb50d613f91d1203ec88f2be11a99e7cee46c7701",
+      "bytes": 313116,
+      "audio_sha256": "6ddce91b1e9d626166a2de5b35ca2da973736ce838db7b63c36c04fa6462d211",
+      "audio_seconds": 407.288125,
+      "canonical_words": 987,
+      "canonical_verses": 46,
+      "ctc_exact_accepted": 982,
+      "whisper_lexical_lcs": 987,
+      "time_gated_exact_whisper_matches": 961,
+      "status_counts": {
+        "ctc_only": 26,
+        "aligned": 960,
+        "review": 1
+      },
+      "model_disagreement_seconds": {
+        "start_raw": {
+          "median": 0.1625,
+          "p90": 0.3725,
+          "p95": 0.4625,
+          "max": 0.7525
+        },
+        "start_adjusted": {
+          "median": 0.0825,
+          "p90": 0.2625,
+          "p95": 0.3425,
+          "max": 0.6325
+        },
+        "end": {
+          "median": 0.0625,
+          "p90": 0.2225,
+          "p95": 0.2825,
+          "max": 0.4225
+        },
+        "center_raw": {
+          "median": 0.1325,
+          "p90": 0.2525,
+          "p95": 0.2825,
+          "max": 0.4025
+        }
+      },
+      "corroborated_forced_gap_words": 4,
+      "v1": {
+        "words": 415,
+        "canonical_verses": 46,
+        "v1_verses": 22,
+        "missing_verse_ids": [
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46"
+        ],
+        "same_verse_lcs": 46,
+        "chapter_lcs": 413
+      }
+    },
+    {
+      "file": "BSB_43_Jhn_001_H_words_v2.json",
+      "sha256": "d7bec7669154640487ce285f2c97ebcd362cbd6e4172be6b99d269946db0dc75",
+      "bytes": 297073,
+      "audio_sha256": "2574bb482556001e633209ef65642dae434092257fea4c0619a72a79708f71ea",
+      "audio_seconds": 410.3075,
+      "canonical_words": 939,
+      "canonical_verses": 51,
+      "ctc_exact_accepted": 924,
+      "whisper_lexical_lcs": 933,
+      "time_gated_exact_whisper_matches": 896,
+      "status_counts": {
+        "ctc_only": 37,
+        "aligned": 890,
+        "review": 12
+      },
+      "model_disagreement_seconds": {
+        "start_raw": {
+          "median": 0.1625,
+          "p90": 0.3825,
+          "p95": 0.4735,
+          "max": 0.7225
+        },
+        "start_adjusted": {
+          "median": 0.0825,
+          "p90": 0.2625,
+          "p95": 0.3535,
+          "max": 0.6025
+        },
+        "end": {
+          "median": 0.0825,
+          "p90": 0.2225,
+          "p95": 0.2735,
+          "max": 0.4225
+        },
+        "center_raw": {
+          "median": 0.1325,
+          "p90": 0.2435,
+          "p95": 0.2825,
+          "max": 0.3825
+        }
+      },
+      "corroborated_forced_gap_words": 3,
+      "v1": {
+        "words": 736,
+        "canonical_verses": 51,
+        "v1_verses": 51,
+        "missing_verse_ids": [],
+        "same_verse_lcs": 730,
+        "chapter_lcs": 730
+      }
+    }
+  ]
+}

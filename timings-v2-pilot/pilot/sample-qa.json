@@ -1,0 +1,2336 @@
+{
+  "model_sha": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef",
+  "method": "Unprompted Whisper base.en re-transcription of automatically sliced verse clips from verified published MP3, 0.65 s margins around CTC candidate spans. Beginning of chapter includes heading. Not human listening or ground truth; sample clips may include adjacent words.",
+  "samples": [
+    {
+      "book": "GEN",
+      "chapter": 1,
+      "verse": 1,
+      "clip_start": 0.0,
+      "clip_end": 8.0325,
+      "pcm_sha256": "4b520763ccdad970b0adfaf25f320cc08bbe60b0ed8800c25a8e747c14d39b47",
+      "expected": "In the beginning God created the heavens and the earth.",
+      "unprompted_transcript": "Genesis 1. In the beginning God created the heavens and the earth.",
+      "canonical_tokens": 10,
+      "ordered_exact_matches": 10,
+      "recognized_words": [
+        {
+          "text": " Genesis",
+          "start": 0.0,
+          "end": 1.46,
+          "probability": 0.70019
+        },
+        {
+          "text": " 1.",
+          "start": 1.46,
+          "end": 2.08,
+          "probability": 0.93603
+        },
+        {
+          "text": " In",
+          "start": 3.42,
+          "end": 4.3,
+          "probability": 0.87744
+        },
+        {
+          "text": " the",
+          "start": 4.3,
+          "end": 4.44,
+          "probability": 0.99731
+        },
+        {
+          "text": " beginning",
+          "start": 4.44,
+          "end": 4.76,
+          "probability": 0.98446
+        },
+        {
+          "text": " God",
+          "start": 4.76,
+          "end": 5.5,
+          "probability": 0.42209
+        },
+        {
+          "text": " created",
+          "start": 5.5,
+          "end": 6.08,
+          "probability": 0.99623
+        },
+        {
+          "text": " the",
+          "start": 6.08,
+          "end": 6.3,
+          "probability": 0.99197
+        },
+        {
+          "text": " heavens",
+          "start": 6.3,
+          "end": 6.56,
+          "probability": 0.96476
+        },
+        {
+          "text": " and",
+          "start": 6.56,
+          "end": 6.94,
+          "probability": 0.99586
+        },
+        {
+          "text": " the",
+          "start": 6.94,
+          "end": 7.06,
+          "probability": 0.98506
+        },
+        {
+          "text": " earth.",
+          "start": 7.06,
+          "end": 7.22,
+          "probability": 0.92537
+        }
+      ],
+      "pilot_aligned_words": 9,
+      "pilot_held_words": [
+        "In"
+      ]
+    },
+    {
+      "book": "GEN",
+      "chapter": 1,
+      "verse": 3,
+      "clip_start": 18.1125,
+      "clip_end": 23.2524,
+      "pcm_sha256": "4b6bbfdb4e908ef371910f062542e4a4b3d38625f343a4e15488df41589b3ac5",
+      "expected": "And God said, “Let there be light,” and there was light.",
+      "unprompted_transcript": "And God said, Let there be light, and there was light.",
+      "canonical_tokens": 11,
+      "ordered_exact_matches": 11,
+      "recognized_words": [
+        {
+          "text": " And",
+          "start": 18.1125,
+          "end": 18.8525,
+          "probability": 0.44857
+        },
+        {
+          "text": " God",
+          "start": 18.8525,
+          "end": 19.0325,
+          "probability": 0.98371
+        },
+        {
+          "text": " said,",
+          "start": 19.0325,
+          "end": 19.3325,
+          "probability": 0.99179
+        },
+        {
+          "text": " Let",
+          "start": 20.0125,
+          "end": 20.1325,
+          "probability": 0.29647
+        },
+        {
+          "text": " there",
+          "start": 20.1325,
+          "end": 20.3125,
+          "probability": 0.91096
+        },
+        {
+          "text": " be",
+          "start": 20.3125,
+          "end": 20.4925,
+          "probability": 0.99816
+        },
+        {
+          "text": " light,",
+          "start": 20.4925,
+          "end": 20.7925,
+          "probability": 0.96756
+        },
+        {
+          "text": " and",
+          "start": 21.4325,
+          "end": 21.7525,
+          "probability": 0.87339
+        },
+        {
+          "text": " there",
+          "start": 21.7525,
+          "end": 21.9325,
+          "probability": 0.98844
+        },
+        {
+          "text": " was",
+          "start": 21.9325,
+          "end": 22.0925,
+          "probability": 0.99122
+        },
+        {
+          "text": " light.",
+          "start": 22.0925,
+          "end": 22.4925,
+          "probability": 0.98522
+        }
+      ],
+      "pilot_aligned_words": 10,
+      "pilot_held_words": [
+        "Let"
+      ]
+    },
+    {
+      "book": "GEN",
+      "chapter": 1,
+      "verse": 6,
+      "clip_start": 39.1525,
+      "clip_end": 46.7325,
+      "pcm_sha256": "90c63474eca3a496e4813234e9284da5704d18a53d03acb3954a4a19ed18da4a",
+      "expected": "And God said, “Let there be an expanse between the waters, to separate the waters from the waters.”",
+      "unprompted_transcript": "And God said, let there be an expanse between the waters to separate the waters from the waters.",
+      "canonical_tokens": 18,
+      "ordered_exact_matches": 18,
+      "recognized_words": [
+        {
+          "text": " And",
+          "start": 39.1525,
+          "end": 39.8725,
+          "probability": 0.3952
+        },
+        {
+          "text": " God",
+          "start": 39.8725,
+          "end": 40.0525,
+          "probability": 0.99171
+        },
+        {
+          "text": " said,",
+          "start": 40.0525,
+          "end": 40.3925,
+          "probability": 0.99587
+        },
+        {
+          "text": " let",
+          "start": 40.8325,
+          "end": 41.1125,
+          "probability": 0.24622
+        },
+        {
+          "text": " there",
+          "start": 41.1125,
+          "end": 41.2525,
+          "probability": 0.99049
+        },
+        {
+          "text": " be",
+          "start": 41.2525,
+          "end": 41.4525,
+          "probability": 0.99901
+        },
+        {
+          "text": " an",
+          "start": 41.4525,
+          "end": 41.6725,
+          "probability": 0.99181
+        },
+        {
+          "text": " expanse",
+          "start": 41.6725,
+          "end": 42.1725,
+          "probability": 0.97039
+        },
+        {
+          "text": " between",
+          "start": 42.1725,
+          "end": 42.5925,
+          "probability": 0.99792
+        },
+        {
+          "text": " the",
+          "start": 42.5925,
+          "end": 42.8925,
+          "probability": 0.99769
+        },
+        {
+          "text": " waters",
+          "start": 42.8925,
+          "end": 43.2125,
+          "probability": 0.98497
+        },
+        {
+          "text": " to",
+          "start": 43.2125,
+          "end": 43.8725,
+          "probability": 0.86542
+        },
+        {
+          "text": " separate",
+          "start": 43.8725,
+          "end": 44.2125,
+          "probability": 0.99609
+        },
+        {
+          "text": " the",
+          "start": 44.2125,
+          "end": 44.5125,
+          "probability": 0.99726
+        },
+        {
+          "text": " waters",
+          "start": 44.5125,
+          "end": 44.8125,
+          "probability": 0.99276
+        },
+        {
+          "text": " from",
+          "start": 44.8125,
+          "end": 45.3925,
+          "probability": 0.99466
+        },
+        {
+          "text": " the",
+          "start": 45.3925,
+          "end": 45.5725,
+          "probability": 0.99885
+        },
+        {
+          "text": " waters.",
+          "start": 45.5725,
+          "end": 45.8725,
+          "probability": 0.98987
+        }
+      ],
+      "pilot_aligned_words": 17,
+      "pilot_held_words": [
+        "Let"
+      ]
+    },
+    {
+      "book": "GEN",
+      "chapter": 1,
+      "verse": 25,
+      "clip_start": 211.3725,
+      "clip_end": 224.5725,
+      "pcm_sha256": "3dabb324c1320b3a4bcc3de3ac5345d2a2665bca3faf5112fb8bdae5ff216912",
+      "expected": "God made the beasts of the earth according to their kinds, the livestock according to their kinds, and everything that crawls upon the earth according to its kind. And God saw that it was good.",
+      "unprompted_transcript": "God made the beast of the earth according to their kinds, the livestock according to their kinds, and everything that crawls upon the earth according to its kind, and God saw that it was good.",
+      "canonical_tokens": 35,
+      "ordered_exact_matches": 34,
+      "recognized_words": [
+        {
+          "text": " God",
+          "start": 211.3725,
+          "end": 212.1525,
+          "probability": 0.71478
+        },
+        {
+          "text": " made",
+          "start": 212.1525,
+          "end": 212.4325,
+          "probability": 0.99359
+        },
+        {
+          "text": " the",
+          "start": 212.4325,
+          "end": 212.6325,
+          "probability": 0.99671
+        },
+        {
+          "text": " beast",
+          "start": 212.6325,
+          "end": 212.8325,
+          "probability": 0.89351
+        },
+        {
+          "text": " of",
+          "start": 212.8325,
+          "end": 213.0925,
+          "probability": 0.9972
+        },
+        {
+          "text": " the",
+          "start": 213.0925,
+          "end": 213.2325,
+          "probability": 0.9954
+        },
+        {
+          "text": " earth",
+          "start": 213.2325,
+          "end": 213.4525,
+          "probability": 0.93645
+        },
+        {
+          "text": " according",
+          "start": 213.4525,
+          "end": 213.7725,
+          "probability": 0.99606
+        },
+        {
+          "text": " to",
+          "start": 213.7725,
+          "end": 214.0725,
+          "probability": 0.99703
+        },
+        {
+          "text": " their",
+          "start": 214.0725,
+          "end": 214.2525,
+          "probability": 0.96145
+        },
+        {
+          "text": " kinds,",
+          "start": 214.2525,
+          "end": 214.5325,
+          "probability": 0.92896
+        },
+        {
+          "text": " the",
+          "start": 215.3325,
+          "end": 215.3925,
+          "probability": 0.9928
+        },
+        {
+          "text": " livestock",
+          "start": 215.3925,
+          "end": 215.6525,
+          "probability": 0.98971
+        },
+        {
+          "text": " according",
+          "start": 215.6525,
+          "end": 216.3525,
+          "probability": 0.96679
+        },
+        {
+          "text": " to",
+          "start": 216.3525,
+          "end": 216.6125,
+          "probability": 0.99296
+        },
+        {
+          "text": " their",
+          "start": 216.6125,
+          "end": 216.7925,
+          "probability": 0.99801
+        },
+        {
+          "text": " kinds,",
+          "start": 216.7925,
+          "end": 217.2925,
+          "probability": 0.98291
+        },
+        {
+          "text": " and",
+          "start": 217.9125,
+          "end": 217.9925,
+          "probability": 0.9977
+        },
+        {
+          "text": " everything",
+          "start": 217.9925,
+          "end": 218.3725,
+          "probability": 0.98976
+        },
+        {
+          "text": " that",
+          "start": 218.3725,
+          "end": 218.6525,
+          "probability": 0.99774
+        },
+        {
+          "text": " crawls",
+          "start": 218.6525,
+          "end": 219.0725,
+          "probability": 0.98337
+        },
+        {
+          "text": " upon",
+          "start": 219.0725,
+          "end": 219.2725,
+          "probability": 0.9965
+        },
+        {
+          "text": " the",
+          "start": 219.2725,
+          "end": 219.4725,
+          "probability": 0.99417
+        },
+        {
+          "text": " earth",
+          "start": 219.4725,
+          "end": 219.7325,
+          "probability": 0.98997
+        },
+        {
+          "text": " according",
+          "start": 219.7325,
+          "end": 220.0725,
+          "probability": 0.99736
+        },
+        {
+          "text": " to",
+          "start": 220.0725,
+          "end": 220.4125,
+          "probability": 0.99494
+        },
+        {
+          "text": " its",
+          "start": 220.4125,
+          "end": 220.6125,
+          "probability": 0.97557
+        },
+        {
+          "text": " kind,",
+          "start": 220.6125,
+          "end": 220.9725,
+          "probability": 0.99625
+        },
+        {
+          "text": " and",
+          "start": 221.7525,
+          "end": 222.0325,
+          "probability": 0.99134
+        },
+        {
+          "text": " God",
+          "start": 222.0325,
+          "end": 222.2725,
+          "probability": 0.99552
+        },
+        {
+          "text": " saw",
+          "start": 222.2725,
+          "end": 222.6525,
+          "probability": 0.99841
+        },
+        {
+          "text": " that",
+          "start": 222.6525,
+          "end": 223.1925,
+          "probability": 0.99274
+        },
+        {
+          "text": " it",
+          "start": 223.1925,
+          "end": 223.3125,
+          "probability": 0.99815
+        },
+        {
+          "text": " was",
+          "start": 223.3125,
+          "end": 223.4925,
+          "probability": 0.99864
+        },
+        {
+          "text": " good.",
+          "start": 223.4925,
+          "end": 223.8125,
+          "probability": 0.99578
+        }
+      ],
+      "pilot_aligned_words": 34,
+      "pilot_held_words": [
+        "beasts"
+      ]
+    },
+    {
+      "book": "PSA",
+      "chapter": 119,
+      "verse": 1,
+      "clip_start": 0.0,
+      "clip_end": 10.1725,
+      "pcm_sha256": "97caa076d3e5ee64b3118a987305fa7b64494b21799541651e9a9fbc47854743",
+      "expected": "Blessed are those whose way is blameless, who walk in the Law of the LORD.",
+      "unprompted_transcript": "Psalm 119. Lest are those whose way is blameless, who walk in the law of the Lord.",
+      "canonical_tokens": 15,
+      "ordered_exact_matches": 14,
+      "recognized_words": [
+        {
+          "text": " Psalm",
+          "start": 1.26,
+          "end": 1.84,
+          "probability": 0.92778
+        },
+        {
+          "text": " 119.",
+          "start": 1.84,
+          "end": 2.42,
+          "probability": 0.98713
+        },
+        {
+          "text": " Lest",
+          "start": 4.75,
+          "end": 5.04,
+          "probability": 0.56203
+        },
+        {
+          "text": " are",
+          "start": 5.04,
+          "end": 5.32,
+          "probability": 0.97699
+        },
+        {
+          "text": " those",
+          "start": 5.32,
+          "end": 5.58,
+          "probability": 0.99766
+        },
+        {
+          "text": " whose",
+          "start": 5.58,
+          "end": 6.04,
+          "probability": 0.98626
+        },
+        {
+          "text": " way",
+          "start": 6.04,
+          "end": 6.26,
+          "probability": 0.98005
+        },
+        {
+          "text": " is",
+          "start": 6.26,
+          "end": 6.54,
+          "probability": 0.99618
+        },
+        {
+          "text": " blameless,",
+          "start": 6.54,
+          "end": 6.96,
+          "probability": 0.95406
+        },
+        {
+          "text": " who",
+          "start": 7.6,
+          "end": 7.66,
+          "probability": 0.93413
+        },
+        {
+          "text": " walk",
+          "start": 7.66,
+          "end": 7.96,
+          "probability": 0.9988
+        },
+        {
+          "text": " in",
+          "start": 7.96,
+          "end": 8.32,
+          "probability": 0.99632
+        },
+        {
+          "text": " the",
+          "start": 8.32,
+          "end": 8.44,
+          "probability": 0.99753
+        },
+        {
+          "text": " law",
+          "start": 8.44,
+          "end": 8.7,
+          "probability": 0.89557
+        },
+        {
+          "text": " of",
+          "start": 8.7,
+          "end": 8.96,
+          "probability": 0.99908
+        },
+        {
+          "text": " the",
+          "start": 8.96,
+          "end": 9.12,
+          "probability": 0.99758
+        },
+        {
+          "text": " Lord.",
+          "start": 9.12,
+          "end": 9.38,
+          "probability": 0.9403
+        }
+      ],
+      "pilot_aligned_words": 14,
+      "pilot_held_words": [
+        "Blessed"
+      ]
+    },
+    {
+      "book": "PSA",
+      "chapter": 119,
+      "verse": 21,
+      "clip_start": 112.0724,
+      "clip_end": 117.9125,
+      "pcm_sha256": "7dd72a9839e4f11697b9f84393914d78012490f871cfe5927ad96c86e9af27bb",
+      "expected": "You rebuke the arrogant—the cursed who stray from Your commandments.",
+      "unprompted_transcript": "You rebuke the arrogant, the curse to stray from your commandments.",
+      "canonical_tokens": 11,
+      "ordered_exact_matches": 9,
+      "recognized_words": [
+        {
+          "text": " You",
+          "start": 112.0724,
+          "end": 112.8124,
+          "probability": 0.69893
+        },
+        {
+          "text": " rebuke",
+          "start": 112.8124,
+          "end": 113.1124,
+          "probability": 0.99213
+        },
+        {
+          "text": " the",
+          "start": 113.1124,
+          "end": 113.6324,
+          "probability": 0.98957
+        },
+        {
+          "text": " arrogant,",
+          "start": 113.6324,
+          "end": 113.9124,
+          "probability": 0.93155
+        },
+        {
+          "text": " the",
+          "start": 114.8524,
+          "end": 114.9324,
+          "probability": 0.98544
+        },
+        {
+          "text": " curse",
+          "start": 114.9324,
+          "end": 115.1524,
+          "probability": 0.70996
+        },
+        {
+          "text": " to",
+          "start": 115.1524,
+          "end": 115.4724,
+          "probability": 0.96923
+        },
+        {
+          "text": " stray",
+          "start": 115.4724,
+          "end": 115.7924,
+          "probability": 0.97557
+        },
+        {
+          "text": " from",
+          "start": 115.7924,
+          "end": 116.1524,
+          "probability": 0.99454
+        },
+        {
+          "text": " your",
+          "start": 116.1524,
+          "end": 116.4524,
+          "probability": 0.96313
+        },
+        {
+          "text": " commandments.",
+          "start": 116.4524,
+          "end": 116.8724,
+          "probability": 0.95601
+        }
+      ],
+      "pilot_aligned_words": 9,
+      "pilot_held_words": [
+        "cursed",
+        "who"
+      ]
+    },
+    {
+      "book": "PSA",
+      "chapter": 119,
+      "verse": 84,
+      "clip_start": 483.2525,
+      "clip_end": 490.8925,
+      "pcm_sha256": "a9b286c6855fb89c054c1904dabb15db5d592c18aad1cc0f04bd6838d022f90b",
+      "expected": "How many days must Your servant wait? When will You execute judgment on my persecutors?",
+      "unprompted_transcript": "How many days must your servant wait? When will you execute judgment on my persecutors?",
+      "canonical_tokens": 15,
+      "ordered_exact_matches": 15,
+      "recognized_words": [
+        {
+          "text": " How",
+          "start": 483.2525,
+          "end": 483.9925,
+          "probability": 0.58601
+        },
+        {
+          "text": " many",
+          "start": 483.9925,
+          "end": 484.3325,
+          "probability": 0.97223
+        },
+        {
+          "text": " days",
+          "start": 484.3325,
+          "end": 484.7925,
+          "probability": 0.99831
+        },
+        {
+          "text": " must",
+          "start": 484.7925,
+          "end": 485.2125,
+          "probability": 0.98223
+        },
+        {
+          "text": " your",
+          "start": 485.2125,
+          "end": 485.4925,
+          "probability": 0.99291
+        },
+        {
+          "text": " servant",
+          "start": 485.4925,
+          "end": 485.8325,
+          "probability": 0.98474
+        },
+        {
+          "text": " wait?",
+          "start": 485.8325,
+          "end": 486.1325,
+          "probability": 0.99576
+        },
+        {
+          "text": " When",
+          "start": 487.2725,
+          "end": 487.2725,
+          "probability": 0.98207
+        },
+        {
+          "text": " will",
+          "start": 487.2725,
+          "end": 487.5125,
+          "probability": 0.99737
+        },
+        {
+          "text": " you",
+          "start": 487.5125,
+          "end": 487.6725,
+          "probability": 0.99714
+        },
+        {
+          "text": " execute",
+          "start": 487.6725,
+          "end": 488.1725,
+          "probability": 0.99886
+        },
+        {
+          "text": " judgment",
+          "start": 488.1725,
+          "end": 488.5725,
+          "probability": 0.94695
+        },
+        {
+          "text": " on",
+          "start": 488.5725,
+          "end": 489.0725,
+          "probability": 0.95181
+        },
+        {
+          "text": " my",
+          "start": 489.0725,
+          "end": 489.2725,
+          "probability": 0.66745
+        },
+        {
+          "text": " persecutors?",
+          "start": 489.2725,
+          "end": 490.2925,
+          "probability": 0.97583
+        }
+      ],
+      "pilot_aligned_words": 15,
+      "pilot_held_words": []
+    },
+    {
+      "book": "PSA",
+      "chapter": 119,
+      "verse": 119,
+      "clip_start": 696.0125,
+      "clip_end": 703.6324,
+      "pcm_sha256": "dba4c377c8e21e8ace98bc09a5207124a01c4070b433e8f66fc5cba07bfa180e",
+      "expected": "All the wicked on earth You discard like dross; therefore I love Your testimonies.",
+      "unprompted_transcript": "All the wicked on earth you discard like dross, therefore I love your testimonies.",
+      "canonical_tokens": 14,
+      "ordered_exact_matches": 14,
+      "recognized_words": [
+        {
+          "text": " All",
+          "start": 696.0125,
+          "end": 696.7525,
+          "probability": 0.32243
+        },
+        {
+          "text": " the",
+          "start": 696.7525,
+          "end": 696.9525,
+          "probability": 0.99424
+        },
+        {
+          "text": " wicked",
+          "start": 696.9525,
+          "end": 697.2325,
+          "probability": 0.99292
+        },
+        {
+          "text": " on",
+          "start": 697.2325,
+          "end": 697.5525,
+          "probability": 0.97844
+        },
+        {
+          "text": " earth",
+          "start": 697.5525,
+          "end": 697.9325,
+          "probability": 0.78765
+        },
+        {
+          "text": " you",
+          "start": 697.9325,
+          "end": 698.1925,
+          "probability": 0.96157
+        },
+        {
+          "text": " discard",
+          "start": 698.1925,
+          "end": 698.5925,
+          "probability": 0.97805
+        },
+        {
+          "text": " like",
+          "start": 698.5925,
+          "end": 699.2725,
+          "probability": 0.92573
+        },
+        {
+          "text": " dross,",
+          "start": 699.2725,
+          "end": 699.6925,
+          "probability": 0.49703
+        },
+        {
+          "text": " therefore",
+          "start": 700.3125,
+          "end": 700.8925,
+          "probability": 0.8903
+        },
+        {
+          "text": " I",
+          "start": 700.8925,
+          "end": 701.4125,
+          "probability": 0.94131
+        },
+        {
+          "text": " love",
+          "start": 701.4125,
+          "end": 701.7525,
+          "probability": 0.98278
+        },
+        {
+          "text": " your",
+          "start": 701.7525,
+          "end": 702.0725,
+          "probability": 0.99439
+        },
+        {
+          "text": " testimonies.",
+          "start": 702.0725,
+          "end": 702.5125,
+          "probability": 0.92203
+        }
+      ],
+      "pilot_aligned_words": 13,
+      "pilot_held_words": [
+        "testimonies"
+      ]
+    },
+    {
+      "book": "PSA",
+      "chapter": 119,
+      "verse": 176,
+      "clip_start": 1032.8125,
+      "clip_end": 1040.9325,
+      "pcm_sha256": "4d2645618f9d0ba844a703e3bb0c9b136d50d45d5adb41b9822b5019b36e2104",
+      "expected": "I have strayed like a lost sheep; seek Your servant, for I have not forgotten Your commandments.",
+      "unprompted_transcript": "I have strayed like a lost sheep. Seek your servant, for I have not forgotten your commandments.\"",
+      "canonical_tokens": 17,
+      "ordered_exact_matches": 17,
+      "recognized_words": [
+        {
+          "text": " I",
+          "start": 1032.8125,
+          "end": 1033.4725,
+          "probability": 0.76546
+        },
+        {
+          "text": " have",
+          "start": 1033.4725,
+          "end": 1033.6925,
+          "probability": 0.99138
+        },
+        {
+          "text": " strayed",
+          "start": 1033.6925,
+          "end": 1034.1925,
+          "probability": 0.97277
+        },
+        {
+          "text": " like",
+          "start": 1034.1925,
+          "end": 1034.5925,
+          "probability": 0.95334
+        },
+        {
+          "text": " a",
+          "start": 1034.5925,
+          "end": 1034.7325,
+          "probability": 0.99763
+        },
+        {
+          "text": " lost",
+          "start": 1034.7325,
+          "end": 1034.9925,
+          "probability": 0.98878
+        },
+        {
+          "text": " sheep.",
+          "start": 1034.9925,
+          "end": 1035.3725,
+          "probability": 0.99082
+        },
+        {
+          "text": " Seek",
+          "start": 1036.3725,
+          "end": 1036.4525,
+          "probability": 0.98886
+        },
+        {
+          "text": " your",
+          "start": 1036.4525,
+          "end": 1036.7525,
+          "probability": 0.95588
+        },
+        {
+          "text": " servant,",
+          "start": 1036.7525,
+          "end": 1037.1725,
+          "probability": 0.98328
+        },
+        {
+          "text": " for",
+          "start": 1037.8125,
+          "end": 1037.8725,
+          "probability": 0.97391
+        },
+        {
+          "text": " I",
+          "start": 1037.8725,
+          "end": 1038.1125,
+          "probability": 0.99884
+        },
+        {
+          "text": " have",
+          "start": 1038.1125,
+          "end": 1038.2725,
+          "probability": 0.99832
+        },
+        {
+          "text": " not",
+          "start": 1038.2725,
+          "end": 1038.4925,
+          "probability": 0.99886
+        },
+        {
+          "text": " forgotten",
+          "start": 1038.4925,
+          "end": 1038.8325,
+          "probability": 0.99726
+        },
+        {
+          "text": " your",
+          "start": 1038.8325,
+          "end": 1039.4925,
+          "probability": 0.9658
+        },
+        {
+          "text": " commandments.\"",
+          "start": 1039.4925,
+          "end": 1040.6925,
+          "probability": 0.7284
+        }
+      ],
+      "pilot_aligned_words": 10,
+      "pilot_held_words": [
+        "for",
+        "I",
+        "have",
+        "not",
+        "forgotten",
+        "Your",
+        "commandments"
+      ]
+    },
+    {
+      "book": "MAT",
+      "chapter": 25,
+      "verse": 2,
+      "clip_start": 12.2925,
+      "clip_end": 16.9124,
+      "pcm_sha256": "98983ba61fc87871b61bb95eae0896a100957af8b8aef0cfc741ec009a9bbf09",
+      "expected": "Five of them were foolish, and five were wise.",
+      "unprompted_transcript": "5 of them were foolish, and 5 were wise.",
+      "canonical_tokens": 9,
+      "ordered_exact_matches": 7,
+      "recognized_words": [
+        {
+          "text": " 5",
+          "start": 12.2925,
+          "end": 13.1125,
+          "probability": 0.6351
+        },
+        {
+          "text": " of",
+          "start": 13.1125,
+          "end": 13.2725,
+          "probability": 0.97713
+        },
+        {
+          "text": " them",
+          "start": 13.2725,
+          "end": 13.4525,
+          "probability": 0.99488
+        },
+        {
+          "text": " were",
+          "start": 13.4525,
+          "end": 13.7725,
+          "probability": 0.99279
+        },
+        {
+          "text": " foolish,",
+          "start": 13.7725,
+          "end": 14.1925,
+          "probability": 0.98924
+        },
+        {
+          "text": " and",
+          "start": 14.8125,
+          "end": 15.0325,
+          "probability": 0.97869
+        },
+        {
+          "text": " 5",
+          "start": 15.0325,
+          "end": 15.3725,
+          "probability": 0.96798
+        },
+        {
+          "text": " were",
+          "start": 15.3725,
+          "end": 15.6725,
+          "probability": 0.99673
+        },
+        {
+          "text": " wise.",
+          "start": 15.6725,
+          "end": 16.0725,
+          "probability": 0.99753
+        }
+      ],
+      "pilot_aligned_words": 9,
+      "pilot_held_words": []
+    },
+    {
+      "book": "MAT",
+      "chapter": 25,
+      "verse": 15,
+      "clip_start": 96.8724,
+      "clip_end": 109.4725,
+      "pcm_sha256": "67185b3fcf46a95857eb10a3914c1a0ba4ed9f32c697613182fd7a898f8e2e57",
+      "expected": "To one he gave five talents, to another two talents, and to another one talent—each according to his own ability. And he went on his journey.",
+      "unprompted_transcript": "To one, he gave five talents, to another two talents, and to another one talent, each according according to his own ability, and he went on his journey.",
+      "canonical_tokens": 27,
+      "ordered_exact_matches": 27,
+      "recognized_words": [
+        {
+          "text": " To",
+          "start": 96.8724,
+          "end": 97.5924,
+          "probability": 0.65938
+        },
+        {
+          "text": " one,",
+          "start": 97.5924,
+          "end": 97.8924,
+          "probability": 0.96489
+        },
+        {
+          "text": " he",
+          "start": 98.2924,
+          "end": 98.4324,
+          "probability": 0.971
+        },
+        {
+          "text": " gave",
+          "start": 98.4324,
+          "end": 98.6324,
+          "probability": 0.997
+        },
+        {
+          "text": " five",
+          "start": 98.6324,
+          "end": 99.1324,
+          "probability": 0.97192
+        },
+        {
+          "text": " talents,",
+          "start": 99.1324,
+          "end": 99.4124,
+          "probability": 0.99565
+        },
+        {
+          "text": " to",
+          "start": 100.2724,
+          "end": 100.3124,
+          "probability": 0.96334
+        },
+        {
+          "text": " another",
+          "start": 100.3124,
+          "end": 100.6524,
+          "probability": 0.99636
+        },
+        {
+          "text": " two",
+          "start": 100.6524,
+          "end": 101.0324,
+          "probability": 0.99052
+        },
+        {
+          "text": " talents,",
+          "start": 101.0324,
+          "end": 101.5124,
+          "probability": 0.99854
+        },
+        {
+          "text": " and",
+          "start": 102.1924,
+          "end": 102.3324,
+          "probability": 0.99753
+        },
+        {
+          "text": " to",
+          "start": 102.3324,
+          "end": 102.6124,
+          "probability": 0.99419
+        },
+        {
+          "text": " another",
+          "start": 102.6124,
+          "end": 102.9724,
+          "probability": 0.9981
+        },
+        {
+          "text": " one",
+          "start": 102.9724,
+          "end": 103.4724,
+          "probability": 0.99875
+        },
+        {
+          "text": " talent,",
+          "start": 103.4724,
+          "end": 103.8724,
+          "probability": 0.99779
+        },
+        {
+          "text": " each",
+          "start": 104.6124,
+          "end": 104.7124,
+          "probability": 0.99596
+        },
+        {
+          "text": " according",
+          "start": 104.7124,
+          "end": 105.2324,
+          "probability": 0.99736
+        },
+        {
+          "text": " according",
+          "start": 105.2324,
+          "end": 105.4124,
+          "probability": 0.21307
+        },
+        {
+          "text": " to",
+          "start": 105.4124,
+          "end": 105.5724,
+          "probability": 0.9928
+        },
+        {
+          "text": " his",
+          "start": 105.5724,
+          "end": 105.7524,
+          "probability": 0.99358
+        },
+        {
+          "text": " own",
+          "start": 105.7524,
+          "end": 105.9324,
+          "probability": 0.9877
+        },
+        {
+          "text": " ability,",
+          "start": 105.9324,
+          "end": 106.3524,
+          "probability": 0.99404
+        },
+        {
+          "text": " and",
+          "start": 106.9524,
+          "end": 107.4524,
+          "probability": 0.99502
+        },
+        {
+          "text": " he",
+          "start": 107.4524,
+          "end": 107.5924,
+          "probability": 0.9891
+        },
+        {
+          "text": " went",
+          "start": 107.5924,
+          "end": 107.8524,
+          "probability": 0.99797
+        },
+        {
+          "text": " on",
+          "start": 107.8524,
+          "end": 108.1924,
+          "probability": 0.99722
+        },
+        {
+          "text": " his",
+          "start": 108.1924,
+          "end": 108.3524,
+          "probability": 0.9978
+        },
+        {
+          "text": " journey.",
+          "start": 108.3524,
+          "end": 108.7524,
+          "probability": 0.99446
+        }
+      ],
+      "pilot_aligned_words": 27,
+      "pilot_held_words": []
+    },
+    {
+      "book": "MAT",
+      "chapter": 25,
+      "verse": 17,
+      "clip_start": 117.2124,
+      "clip_end": 122.2525,
+      "pcm_sha256": "b05d286c70756860616104f1514cfa110a7ea6feaeed094677d91181c52ab770",
+      "expected": "Likewise, the one with the two talents gained two more.",
+      "unprompted_transcript": "Likewise, the one with the two talents gained two more.",
+      "canonical_tokens": 10,
+      "ordered_exact_matches": 10,
+      "recognized_words": [
+        {
+          "text": " Likewise,",
+          "start": 117.2124,
+          "end": 118.1124,
+          "probability": 0.93532
+        },
+        {
+          "text": " the",
+          "start": 118.7524,
+          "end": 118.8324,
+          "probability": 0.99414
+        },
+        {
+          "text": " one",
+          "start": 118.8324,
+          "end": 119.0524,
+          "probability": 0.97793
+        },
+        {
+          "text": " with",
+          "start": 119.0524,
+          "end": 119.2724,
+          "probability": 0.9978
+        },
+        {
+          "text": " the",
+          "start": 119.2724,
+          "end": 119.4324,
+          "probability": 0.96397
+        },
+        {
+          "text": " two",
+          "start": 119.4324,
+          "end": 119.7324,
+          "probability": 0.93629
+        },
+        {
+          "text": " talents",
+          "start": 119.7324,
+          "end": 120.1124,
+          "probability": 0.96211
+        },
+        {
+          "text": " gained",
+          "start": 120.1124,
+          "end": 120.6324,
+          "probability": 0.99466
+        },
+        {
+          "text": " two",
+          "start": 120.6324,
+          "end": 121.1324,
+          "probability": 0.90627
+        },
+        {
+          "text": " more.",
+          "start": 121.1324,
+          "end": 121.5124,
+          "probability": 0.99963
+        }
+      ],
+      "pilot_aligned_words": 10,
+      "pilot_held_words": []
+    },
+    {
+      "book": "MAT",
+      "chapter": 25,
+      "verse": 46,
+      "clip_start": 399.2125,
+      "clip_end": 406.3725,
+      "pcm_sha256": "1fcfc78cb1bbef78fa8434ff2a6681728879c3950b2ff0b5e46cce8089ea1720",
+      "expected": "And they will go away into eternal punishment, but the righteous into eternal life.”",
+      "unprompted_transcript": "and they will go away into eternal punishment, but the righteous into eternal life.",
+      "canonical_tokens": 14,
+      "ordered_exact_matches": 14,
+      "recognized_words": [
+        {
+          "text": " and",
+          "start": 399.2125,
+          "end": 399.9125,
+          "probability": 0.26174
+        },
+        {
+          "text": " they",
+          "start": 399.9125,
+          "end": 400.1325,
+          "probability": 0.97898
+        },
+        {
+          "text": " will",
+          "start": 400.1325,
+          "end": 400.3525,
+          "probability": 0.9956
+        },
+        {
+          "text": " go",
+          "start": 400.3525,
+          "end": 400.5525,
+          "probability": 0.99738
+        },
+        {
+          "text": " away",
+          "start": 400.5525,
+          "end": 400.9325,
+          "probability": 0.99529
+        },
+        {
+          "text": " into",
+          "start": 400.9325,
+          "end": 401.4125,
+          "probability": 0.9945
+        },
+        {
+          "text": " eternal",
+          "start": 401.4125,
+          "end": 401.8525,
+          "probability": 0.99404
+        },
+        {
+          "text": " punishment,",
+          "start": 401.8525,
+          "end": 402.4925,
+          "probability": 0.9978
+        },
+        {
+          "text": " but",
+          "start": 403.1325,
+          "end": 403.3525,
+          "probability": 0.99576
+        },
+        {
+          "text": " the",
+          "start": 403.3525,
+          "end": 403.4925,
+          "probability": 0.94856
+        },
+        {
+          "text": " righteous",
+          "start": 403.4925,
+          "end": 403.7725,
+          "probability": 0.95879
+        },
+        {
+          "text": " into",
+          "start": 403.7725,
+          "end": 404.6125,
+          "probability": 0.92314
+        },
+        {
+          "text": " eternal",
+          "start": 404.6125,
+          "end": 405.1525,
+          "probability": 0.9983
+        },
+        {
+          "text": " life.",
+          "start": 405.1525,
+          "end": 405.6125,
+          "probability": 0.9836
+        }
+      ],
+      "pilot_aligned_words": 13,
+      "pilot_held_words": [
+        "into"
+      ]
+    },
+    {
+      "book": "JHN",
+      "chapter": 1,
+      "verse": 1,
+      "clip_start": 0.0,
+      "clip_end": 11.0725,
+      "pcm_sha256": "8096b39e17fbefbc14f23468df09c495f74afe8cc25914b4185e17655383973b",
+      "expected": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+      "unprompted_transcript": "John 1 In the beginning was the Word, and the Word was with God, and the Word was God.",
+      "canonical_tokens": 17,
+      "ordered_exact_matches": 17,
+      "recognized_words": [
+        {
+          "text": " John",
+          "start": 0.0,
+          "end": 1.32,
+          "probability": 0.33529
+        },
+        {
+          "text": " 1",
+          "start": 1.32,
+          "end": 1.72,
+          "probability": 0.94243
+        },
+        {
+          "text": " In",
+          "start": 1.72,
+          "end": 4.2,
+          "probability": 0.52519
+        },
+        {
+          "text": " the",
+          "start": 4.2,
+          "end": 4.34,
+          "probability": 0.99421
+        },
+        {
+          "text": " beginning",
+          "start": 4.34,
+          "end": 4.68,
+          "probability": 0.98963
+        },
+        {
+          "text": " was",
+          "start": 4.68,
+          "end": 5.2,
+          "probability": 0.91397
+        },
+        {
+          "text": " the",
+          "start": 5.2,
+          "end": 5.46,
+          "probability": 0.99332
+        },
+        {
+          "text": " Word,",
+          "start": 5.46,
+          "end": 5.78,
+          "probability": 0.77027
+        },
+        {
+          "text": " and",
+          "start": 6.54,
+          "end": 6.58,
+          "probability": 0.97556
+        },
+        {
+          "text": " the",
+          "start": 6.58,
+          "end": 6.72,
+          "probability": 0.99642
+        },
+        {
+          "text": " Word",
+          "start": 6.72,
+          "end": 6.98,
+          "probability": 0.95249
+        },
+        {
+          "text": " was",
+          "start": 6.98,
+          "end": 7.38,
+          "probability": 0.99909
+        },
+        {
+          "text": " with",
+          "start": 7.38,
+          "end": 7.62,
+          "probability": 0.9958
+        },
+        {
+          "text": " God,",
+          "start": 7.62,
+          "end": 7.98,
+          "probability": 0.99534
+        },
+        {
+          "text": " and",
+          "start": 8.56,
+          "end": 8.94,
+          "probability": 0.99417
+        },
+        {
+          "text": " the",
+          "start": 8.94,
+          "end": 9.1,
+          "probability": 0.9977
+        },
+        {
+          "text": " Word",
+          "start": 9.1,
+          "end": 9.36,
+          "probability": 0.96748
+        },
+        {
+          "text": " was",
+          "start": 9.36,
+          "end": 9.9,
+          "probability": 0.99746
+        },
+        {
+          "text": " God.",
+          "start": 9.9,
+          "end": 10.22,
+          "probability": 0.99157
+        }
+      ],
+      "pilot_aligned_words": 16,
+      "pilot_held_words": [
+        "In"
+      ]
+    },
+    {
+      "book": "JHN",
+      "chapter": 1,
+      "verse": 21,
+      "clip_start": 149.0925,
+      "clip_end": 159.8925,
+      "pcm_sha256": "fca6523985bf66b14558a61f550c9fe2626d1ed8af808d1f0b3e6448640d440f",
+      "expected": "“Then who are you?” they inquired. “Are you Elijah?” He said, “I am not.” “Are you the Prophet?” He answered, “No.”",
+      "unprompted_transcript": "Then who are you? They inquired. Are you Elijah? He said, I am not. Are you the prophet? He answered, no.",
+      "canonical_tokens": 21,
+      "ordered_exact_matches": 21,
+      "recognized_words": [
+        {
+          "text": " Then",
+          "start": 149.0925,
+          "end": 149.8525,
+          "probability": 0.09263
+        },
+        {
+          "text": " who",
+          "start": 149.8525,
+          "end": 150.0725,
+          "probability": 0.78115
+        },
+        {
+          "text": " are",
+          "start": 150.0725,
+          "end": 150.2925,
+          "probability": 0.99572
+        },
+        {
+          "text": " you?",
+          "start": 150.2925,
+          "end": 150.5925,
+          "probability": 0.98784
+        },
+        {
+          "text": " They",
+          "start": 150.9325,
+          "end": 150.9925,
+          "probability": 0.75825
+        },
+        {
+          "text": " inquired.",
+          "start": 150.9925,
+          "end": 151.2325,
+          "probability": 0.98623
+        },
+        {
+          "text": " Are",
+          "start": 152.3525,
+          "end": 152.4325,
+          "probability": 0.50008
+        },
+        {
+          "text": " you",
+          "start": 152.4325,
+          "end": 152.6725,
+          "probability": 0.99433
+        },
+        {
+          "text": " Elijah?",
+          "start": 152.6725,
+          "end": 152.9325,
+          "probability": 0.9284
+        },
+        {
+          "text": " He",
+          "start": 154.0325,
+          "end": 154.2125,
+          "probability": 0.96577
+        },
+        {
+          "text": " said,",
+          "start": 154.2125,
+          "end": 154.4525,
+          "probability": 0.99867
+        },
+        {
+          "text": " I",
+          "start": 154.9325,
+          "end": 155.1925,
+          "probability": 0.38424
+        },
+        {
+          "text": " am",
+          "start": 155.1925,
+          "end": 155.3125,
+          "probability": 0.9874
+        },
+        {
+          "text": " not.",
+          "start": 155.3125,
+          "end": 155.5125,
+          "probability": 0.97389
+        },
+        {
+          "text": " Are",
+          "start": 156.3525,
+          "end": 156.6325,
+          "probability": 0.95259
+        },
+        {
+          "text": " you",
+          "start": 156.6325,
+          "end": 156.8325,
+          "probability": 0.99246
+        },
+        {
+          "text": " the",
+          "start": 156.8325,
+          "end": 156.9725,
+          "probability": 0.99427
+        },
+        {
+          "text": " prophet?",
+          "start": 156.9725,
+          "end": 157.2725,
+          "probability": 0.82225
+        },
+        {
+          "text": " He",
+          "start": 158.0525,
+          "end": 158.2525,
+          "probability": 0.96467
+        },
+        {
+          "text": " answered,",
+          "start": 158.2525,
+          "end": 158.6125,
+          "probability": 0.99911
+        },
+        {
+          "text": " no.",
+          "start": 159.0725,
+          "end": 159.1525,
+          "probability": 0.61403
+        }
+      ],
+      "pilot_aligned_words": 18,
+      "pilot_held_words": [
+        "inquired",
+        "Elijah",
+        "I"
+      ]
+    },
+    {
+      "book": "JHN",
+      "chapter": 1,
+      "verse": 42,
+      "clip_start": 317.0925,
+      "clip_end": 329.0125,
+      "pcm_sha256": "a70f064c23db2ef1932ca1d5158f6367ba74055311d40ead9cac9e9a7d398a7c",
+      "expected": "Andrew brought him to Jesus, who looked at him and said, “You are Simon son of John. You will be called Cephas” (which is translated as Peter).",
+      "unprompted_transcript": "Andrew brought him to Jesus, who looked at him and said, You are Simon, son of John. You will be called Cephas, which is translated as Peter.",
+      "canonical_tokens": 27,
+      "ordered_exact_matches": 27,
+      "recognized_words": [
+        {
+          "text": " Andrew",
+          "start": 317.0925,
+          "end": 317.9725,
+          "probability": 0.77295
+        },
+        {
+          "text": " brought",
+          "start": 317.9725,
+          "end": 318.2525,
+          "probability": 0.9907
+        },
+        {
+          "text": " him",
+          "start": 318.2525,
+          "end": 318.5525,
+          "probability": 0.97813
+        },
+        {
+          "text": " to",
+          "start": 318.5525,
+          "end": 318.6925,
+          "probability": 0.99774
+        },
+        {
+          "text": " Jesus,",
+          "start": 318.6925,
+          "end": 318.9925,
+          "probability": 0.99904
+        },
+        {
+          "text": " who",
+          "start": 319.4525,
+          "end": 319.6525,
+          "probability": 0.9879
+        },
+        {
+          "text": " looked",
+          "start": 319.6525,
+          "end": 319.8725,
+          "probability": 0.99181
+        },
+        {
+          "text": " at",
+          "start": 319.8725,
+          "end": 320.0925,
+          "probability": 0.99754
+        },
+        {
+          "text": " him",
+          "start": 320.0925,
+          "end": 320.2925,
+          "probability": 0.89051
+        },
+        {
+          "text": " and",
+          "start": 320.2925,
+          "end": 320.5925,
+          "probability": 0.97952
+        },
+        {
+          "text": " said,",
+          "start": 320.5925,
+          "end": 320.9325,
+          "probability": 0.99835
+        },
+        {
+          "text": " You",
+          "start": 321.7725,
+          "end": 321.8125,
+          "probability": 0.07456
+        },
+        {
+          "text": " are",
+          "start": 321.8125,
+          "end": 322.1525,
+          "probability": 0.99216
+        },
+        {
+          "text": " Simon,",
+          "start": 322.1525,
+          "end": 322.4925,
+          "probability": 0.97423
+        },
+        {
+          "text": " son",
+          "start": 323.0525,
+          "end": 323.1325,
+          "probability": 0.39627
+        },
+        {
+          "text": " of",
+          "start": 323.1325,
+          "end": 323.2925,
+          "probability": 0.99872
+        },
+        {
+          "text": " John.",
+          "start": 323.2925,
+          "end": 323.5125,
+          "probability": 0.99342
+        },
+        {
+          "text": " You",
+          "start": 324.3725,
+          "end": 324.5925,
+          "probability": 0.98679
+        },
+        {
+          "text": " will",
+          "start": 324.5925,
+          "end": 324.7525,
+          "probability": 0.99746
+        },
+        {
+          "text": " be",
+          "start": 324.7525,
+          "end": 324.9125,
+          "probability": 0.99906
+        },
+        {
+          "text": " called",
+          "start": 324.9125,
+          "end": 325.2125,
+          "probability": 0.99881
+        },
+        {
+          "text": " Cephas,",
+          "start": 325.2125,
+          "end": 325.9725,
+          "probability": 0.68853
+        },
+        {
+          "text": " which",
+          "start": 326.4525,
+          "end": 326.6925,
+          "probability": 0.99362
+        },
+        {
+          "text": " is",
+          "start": 326.6925,
+          "end": 326.8525,
+          "probability": 0.99587
+        },
+        {
+          "text": " translated",
+          "start": 326.8525,
+          "end": 327.3725,
+          "probability": 0.99903
+        },
+        {
+          "text": " as",
+          "start": 327.3725,
+          "end": 327.8725,
+          "probability": 0.99708
+        },
+        {
+          "text": " Peter.",
+          "start": 327.8725,
+          "end": 328.1325,
+          "probability": 0.98523
+        }
+      ],
+      "pilot_aligned_words": 25,
+      "pilot_held_words": [
+        "You",
+        "Cephas"
+      ]
+    },
+    {
+      "book": "JHN",
+      "chapter": 1,
+      "verse": 45,
+      "clip_start": 343.1325,
+      "clip_end": 355.8325,
+      "pcm_sha256": "698f2f3eadaa9c7666d7b08de29a4d845c8ac8803659bf473d55b13a7da03025",
+      "expected": "Philip found Nathanael and told him, “We have found the One Moses wrote about in the Law, the One the prophets foretold—Jesus of Nazareth, the son of Joseph.”",
+      "unprompted_transcript": "Philip found Nathaniel and told him we have found the one Moses wrote about in the law, the one the prophets foretold, Jesus of Nathareth, the son of Joseph.",
+      "canonical_tokens": 29,
+      "ordered_exact_matches": 27,
+      "recognized_words": [
+        {
+          "text": " Philip",
+          "start": 343.1325,
+          "end": 343.9925,
+          "probability": 0.81504
+        },
+        {
+          "text": " found",
+          "start": 343.9925,
+          "end": 344.3725,
+          "probability": 0.99179
+        },
+        {
+          "text": " Nathaniel",
+          "start": 344.3725,
+          "end": 344.6925,
+          "probability": 0.87815
+        },
+        {
+          "text": " and",
+          "start": 344.6925,
+          "end": 345.6125,
+          "probability": 0.73016
+        },
+        {
+          "text": " told",
+          "start": 345.6125,
+          "end": 345.8725,
+          "probability": 0.9973
+        },
+        {
+          "text": " him",
+          "start": 345.8725,
+          "end": 346.2125,
+          "probability": 0.9942
+        },
+        {
+          "text": " we",
+          "start": 346.2125,
+          "end": 346.9325,
+          "probability": 0.16538
+        },
+        {
+          "text": " have",
+          "start": 346.9325,
+          "end": 347.1725,
+          "probability": 0.87604
+        },
+        {
+          "text": " found",
+          "start": 347.1725,
+          "end": 347.4725,
+          "probability": 0.99606
+        },
+        {
+          "text": " the",
+          "start": 347.4725,
+          "end": 347.6525,
+          "probability": 0.99371
+        },
+        {
+          "text": " one",
+          "start": 347.6525,
+          "end": 347.8925,
+          "probability": 0.92106
+        },
+        {
+          "text": " Moses",
+          "start": 347.8925,
+          "end": 348.4325,
+          "probability": 0.98599
+        },
+        {
+          "text": " wrote",
+          "start": 348.4325,
+          "end": 348.7325,
+          "probability": 0.99519
+        },
+        {
+          "text": " about",
+          "start": 348.7325,
+          "end": 349.0525,
+          "probability": 0.99894
+        },
+        {
+          "text": " in",
+          "start": 349.0525,
+          "end": 349.3325,
+          "probability": 0.99488
+        },
+        {
+          "text": " the",
+          "start": 349.3325,
+          "end": 349.4525,
+          "probability": 0.99556
+        },
+        {
+          "text": " law,",
+          "start": 349.4525,
+          "end": 349.7325,
+          "probability": 0.83746
+        },
+        {
+          "text": " the",
+          "start": 350.3525,
+          "end": 350.4325,
+          "probability": 0.96483
+        },
+        {
+          "text": " one",
+          "start": 350.4325,
+          "end": 350.6925,
+          "probability": 0.9811
+        },
+        {
+          "text": " the",
+          "start": 350.6925,
+          "end": 350.8925,
+          "probability": 0.98328
+        },
+        {
+          "text": " prophets",
+          "start": 350.8925,
+          "end": 351.2325,
+          "probability": 0.99111
+        },
+        {
+          "text": " foretold,",
+          "start": 351.2325,
+          "end": 351.8725,
+          "probability": 0.98336
+        },
+        {
+          "text": " Jesus",
+          "start": 352.4525,
+          "end": 352.9125,
+          "probability": 0.97409
+        },
+        {
+          "text": " of",
+          "start": 352.9125,
+          "end": 353.1525,
+          "probability": 0.96692
+        },
+        {
+          "text": " Nathareth,",
+          "start": 353.1525,
+          "end": 353.6525,
+          "probability": 0.33013
+        },
+        {
+          "text": " the",
+          "start": 354.1525,
+          "end": 354.1925,
+          "probability": 0.98211
+        },
+        {
+          "text": " son",
+          "start": 354.1925,
+          "end": 354.4325,
+          "probability": 0.59788
+        },
+        {
+          "text": " of",
+          "start": 354.4325,
+          "end": 354.6325,
+          "probability": 0.99814
+        },
+        {
+          "text": " Joseph.",
+          "start": 354.6325,
+          "end": 354.8925,
+          "probability": 0.83135
+        }
+      ],
+      "pilot_aligned_words": 26,
+      "pilot_held_words": [
+        "Nathanael",
+        "and",
+        "We"
+      ]
+    },
+    {
+      "book": "JHN",
+      "chapter": 1,
+      "verse": 51,
+      "clip_start": 397.5525,
+      "clip_end": 409.2525,
+      "pcm_sha256": "e212d6e8cf628e9e2dd6f8f56eb6c75a50b3552c7cca1fbff992af523b2f3052",
+      "expected": "Then He declared, “Truly, truly, I tell you, you will all see heaven open and the angels of God ascending and descending on the Son of Man.”",
+      "unprompted_transcript": "Then he declared, truly, truly, I tell you, you will all see heaven open, and the angels of God ascending and descending on the Son of Man.",
+      "canonical_tokens": 27,
+      "ordered_exact_matches": 27,
+      "recognized_words": [
+        {
+          "text": " Then",
+          "start": 397.5525,
+          "end": 398.3125,
+          "probability": 0.56637
+        },
+        {
+          "text": " he",
+          "start": 398.3125,
+          "end": 398.5125,
+          "probability": 0.81039
+        },
+        {
+          "text": " declared,",
+          "start": 398.5125,
+          "end": 398.7725,
+          "probability": 0.99783
+        },
+        {
+          "text": " truly,",
+          "start": 399.5925,
+          "end": 399.7325,
+          "probability": 0.06188
+        },
+        {
+          "text": " truly,",
+          "start": 400.0325,
+          "end": 400.3925,
+          "probability": 0.98466
+        },
+        {
+          "text": " I",
+          "start": 400.3925,
+          "end": 400.7325,
+          "probability": 0.99356
+        },
+        {
+          "text": " tell",
+          "start": 400.7325,
+          "end": 401.0525,
+          "probability": 0.99673
+        },
+        {
+          "text": " you,",
+          "start": 401.0525,
+          "end": 401.2525,
+          "probability": 0.9921
+        },
+        {
+          "text": " you",
+          "start": 401.7725,
+          "end": 401.8325,
+          "probability": 0.89765
+        },
+        {
+          "text": " will",
+          "start": 401.8325,
+          "end": 402.0125,
+          "probability": 0.97836
+        },
+        {
+          "text": " all",
+          "start": 402.0125,
+          "end": 402.3725,
+          "probability": 0.9911
+        },
+        {
+          "text": " see",
+          "start": 402.3725,
+          "end": 402.7125,
+          "probability": 0.99227
+        },
+        {
+          "text": " heaven",
+          "start": 402.7125,
+          "end": 403.2725,
+          "probability": 0.89645
+        },
+        {
+          "text": " open,",
+          "start": 403.2725,
+          "end": 403.5725,
+          "probability": 0.9969
+        },
+        {
+          "text": " and",
+          "start": 404.1525,
+          "end": 404.2125,
+          "probability": 0.99379
+        },
+        {
+          "text": " the",
+          "start": 404.2125,
+          "end": 404.3725,
+          "probability": 0.99349
+        },
+        {
+          "text": " angels",
+          "start": 404.3725,
+          "end": 404.7125,
+          "probability": 0.96607
+        },
+        {
+          "text": " of",
+          "start": 404.7125,
+          "end": 404.9925,
+          "probability": 0.9994
+        },
+        {
+          "text": " God",
+          "start": 404.9925,
+          "end": 405.2325,
+          "probability": 0.99491
+        },
+        {
+          "text": " ascending",
+          "start": 405.2325,
+          "end": 405.9325,
+          "probability": 0.92059
+        },
+        {
+          "text": " and",
+          "start": 405.9325,
+          "end": 406.5725,
+          "probability": 0.92852
+        },
+        {
+          "text": " descending",
+          "start": 406.5725,
+          "end": 407.0325,
+          "probability": 0.99475
+        },
+        {
+          "text": " on",
+          "start": 407.0325,
+          "end": 407.7125,
+          "probability": 0.91273
+        },
+        {
+          "text": " the",
+          "start": 407.7125,
+          "end": 407.8725,
+          "probability": 0.99606
+        },
+        {
+          "text": " Son",
+          "start": 407.8725,
+          "end": 408.0725,
+          "probability": 0.8964
+        },
+        {
+          "text": " of",
+          "start": 408.0725,
+          "end": 408.2325,
+          "probability": 0.99863
+        },
+        {
+          "text": " Man.",
+          "start": 408.2325,
+          "end": 408.5125,
+          "probability": 0.82533
+        }
+      ],
+      "pilot_aligned_words": 27,
+      "pilot_held_words": []
+    }
+  ]
+}

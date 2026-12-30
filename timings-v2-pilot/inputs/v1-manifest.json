@@ -1,0 +1,114 @@
+[
+  {
+    "name": "BSB_01_Gen_001_H_words.json",
+    "bytes": 45729,
+    "sha256": "ac9101abb710f3063206fa4dde67e7b0b8b13c995bfdf3ee6bdc69ac66b31619",
+    "audio_sha256": "b1e7182285b43a72e9891f70338ce76c332c293033eaea455accd29e38af8c03",
+    "quality": {
+      "words": 681,
+      "low_score_words": 0,
+      "very_short_words": 12,
+      "long_words": 2,
+      "boundary_clipped_words": 0
+    },
+    "alignment": {
+      "offset_seconds": 0.058125,
+      "min_correlation": 0.98863,
+      "window_offsets_seconds": [
+        0.058125,
+        0.058125,
+        0.058125,
+        0.058125,
+        0.058125
+      ],
+      "window_count": 5,
+      "reference_seconds": 305.00325,
+      "decoded_mp3_seconds": 305.073875
+    },
+    "url": "https://github.com/Persie0/bible/releases/download/bsb-timings-ot-v1/BSB_01_Gen_001_H_words.json"
+  },
+  {
+    "name": "BSB_19_Psa_119_H_words.json",
+    "bytes": 81540,
+    "sha256": "6c9156bb61b93b829d9cb22357f37e5000ec8cc8ddec175b8f42f06e2e531f0b",
+    "audio_sha256": "103abf67ab3b509d24608b2b987e5fd70c4697547f696904e1b5b3cd9e4527d0",
+    "quality": {
+      "words": 1210,
+      "low_score_words": 299,
+      "very_short_words": 42,
+      "long_words": 85,
+      "boundary_clipped_words": 0
+    },
+    "alignment": {
+      "offset_seconds": 0.058125,
+      "min_correlation": 0.98894,
+      "window_offsets_seconds": [
+        0.058125,
+        0.058125,
+        0.058125,
+        0.058125,
+        0.058125
+      ],
+      "window_count": 5,
+      "reference_seconds": 1042.047625,
+      "decoded_mp3_seconds": 1042.12175
+    },
+    "url": "https://github.com/Persie0/bible/releases/download/bsb-timings-ot-v1/BSB_19_Psa_119_H_words.json"
+  },
+  {
+    "name": "BSB_40_Mat_025_H_words.json",
+    "bytes": 28099,
+    "sha256": "ff9c64c8b703967ada10ee6fc028cc59a61ad3a0b26ad4abe7c7c24c0bfd4d30",
+    "audio_sha256": "6ddce91b1e9d626166a2de5b35ca2da973736ce838db7b63c36c04fa6462d211",
+    "quality": {
+      "words": 415,
+      "low_score_words": 111,
+      "very_short_words": 21,
+      "long_words": 8,
+      "boundary_clipped_words": 0
+    },
+    "alignment": {
+      "offset_seconds": 0.058125,
+      "min_correlation": 0.9883,
+      "window_offsets_seconds": [
+        0.058125,
+        0.058125,
+        0.058125,
+        0.058125,
+        0.058125
+      ],
+      "window_count": 5,
+      "reference_seconds": 407.196125,
+      "decoded_mp3_seconds": 407.288125
+    },
+    "url": "https://github.com/Persie0/bible/releases/download/bsb-timings-nt-v1/BSB_40_Mat_025_H_words.json"
+  },
+  {
+    "name": "BSB_43_Jhn_001_H_words.json",
+    "bytes": 49373,
+    "sha256": "50aaaa066c6edf3d928c36837dcf7173de461022cf69338c1a035d940fe54d54",
+    "audio_sha256": "2574bb482556001e633209ef65642dae434092257fea4c0619a72a79708f71ea",
+    "quality": {
+      "words": 736,
+      "low_score_words": 29,
+      "very_short_words": 33,
+      "long_words": 11,
+      "boundary_clipped_words": 0
+    },
+    "alignment": {
+      "offset_seconds": 0.058125,
+      "min_correlation": 0.98598,
+      "window_offsets_seconds": [
+        0.058125,
+        0.058125,
+        0.058125,
+        0.058125,
+        0.058125
+      ],
+      "window_count": 5,
+      "reference_seconds": 410.2305,
+      "decoded_mp3_seconds": 410.3075
+    },
+    "url": "https://github.com/Persie0/bible/releases/download/bsb-timings-nt-v1/BSB_43_Jhn_001_H_words.json"
+  }
+]
