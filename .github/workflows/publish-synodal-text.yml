@@ -1,0 +1,42 @@
+name: Publish licensed Russian Synodal 1876 text
+on:
+  push:
+    branches: [main]
+    paths:
+      - editions/rus-synodal1876-20251212.json
+      - tools/scripture_offline_bundle.py
+      - tools/test_scripture_russian.py
+      - .github/workflows/publish-synodal-text.yml
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish verified drafts (unchecked = validation only)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: scripture-text-rus-synodal1876-20251212
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate repository and tests
+        run: |
+          test "$GITHUB_REPOSITORY" = Persie0/bible
+          test "$GITHUB_REF" = refs/heads/main
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 -m unittest discover -s tools -v
+      - name: Build and verify immutable Russian Synodal 1876 text only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+        run: |
+          args=(--edition rus-synodal1876-20251212 --work "$RUNNER_TEMP/synodal-text")
+          if [ "$PUBLISH" = true ]; then args+=(--publish); fi
+          python3 tools/scripture_text.py "${args[@]}"
