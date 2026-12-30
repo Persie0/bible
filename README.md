@@ -23,3 +23,14 @@ python3 tools/publish.py --work work
 ```
 
 The 66-book Protestant Bible is represented; no additional deuterocanonical books or verse-level audio alignment is supplied.
+
+## Word-level narration timings
+
+AudioTreasure's M4A chapter pages and sampled original files supply audio, not embedded word timestamps. The separate [BSB-publishing/bsb-align](https://github.com/BSB-publishing/bsb-align) project contains automatic word alignment for all 1,189 chapters of the Hays narration. The exact upstream commit is `bdb859afc427b215b78e12ee4a7798c32b7b91e0`; its MIT notice is retained, and the original BSB text and Hays audio are CC0. We do not represent the automatic timing estimates as independently human-verified.
+
+- [Old Testament word timing files](https://github.com/Persie0/bible/releases/tag/bsb-timings-ot-v1)
+- [New Testament word timing files](https://github.com/Persie0/bible/releases/tag/bsb-timings-nt-v1)
+
+Individual JSON files match the audio basename, e.g. `BSB_01_Gen_001_H_words.json` for `BSB_01_Gen_001_H.mp3`. Each has `book`, `chapter`, `verses` (verse number to ordered word records), `audio` (exact MP3 URL + SHA256), `reference` (upstream source, digest and waveform matching metrics), and `quality` (word count plus counts of low scores, very short/long intervals and boundary clipping). Each word has `text`, `start`, `end` in seconds from decoded audio start and the original `score` if provided. No separate word-level audio. JSON is compact UTF-8. These estimates can highlight approximate word/verse position, but low-confidence or unusual durations warrant caution. Playback libraries should respect MP3 gapless metadata. No exact timing claim for a word that wasn't spoken or an unmatched text variant.
+
+The timing workflow checks every chapter against the exact published MP3 asset digest and the original Hays recording downloaded from the publisher. A consistent multi-window waveform offset transfers the timestamps to the compressed audio's decoded timebase; failing audio/duration/schema checks are excluded and explicitly listed by `timing-index.json`, not substituted with guessed times. The per-chapter release manifests record matching statistics, quality and file hashes. Source and intermediate audio are not released a second time.

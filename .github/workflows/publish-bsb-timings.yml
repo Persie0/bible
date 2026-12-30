@@ -1,0 +1,34 @@
+name: Publish BSB word timing JSONs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-bsb-timings.yml'
+permissions:
+  contents: write
+# Run after the audio publisher so both jobs do not contend for release/API limits.
+concurrency:
+  group: publish-bsb-audio-v1
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install numerical validation tools
+        run: |
+          test "$GITHUB_REPOSITORY" = Persie0/bible
+          test "$GITHUB_REF" = refs/heads/main
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 -m venv "$RUNNER_TEMP/timing-venv"
+          "$RUNNER_TEMP/timing-venv/bin/pip" install numpy==2.3.5 scipy==1.17.0
+          PYTHONPATH=tools "$RUNNER_TEMP/timing-venv/bin/python" -m unittest discover -s timing-tests -v
+      - name: Match source timings to the published MP3 waveforms and publish JSON files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          "$RUNNER_TEMP/timing-venv/bin/python" tools/timings.py --work "$RUNNER_TEMP/bsb-timings" --publish
