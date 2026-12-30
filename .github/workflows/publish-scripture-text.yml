@@ -34,6 +34,7 @@ jobs:
         run: |
           test "$GITHUB_REPOSITORY" = Persie0/bible
           test "$GITHUB_REF" = refs/heads/main
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           python3 -m unittest discover -s tools -v
       - name: Build and verify licensed text
         env:
