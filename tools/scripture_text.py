@@ -30,6 +30,17 @@ CHAPTER_COUNTS = (50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,
 COUNTS = {"ot": 929, "nt": 260}
 SECTIONS = tuple(COUNTS)
 ROW = re.compile(r"([A-Z0-9]{3}) ([1-9][0-9]*):([1-9][0-9]*) (.*)")
+BSB_BOOKS = (
+    "Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|"
+    "1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalm|Proverbs|"
+    "Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|"
+    "Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|"
+    "Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|"
+    "Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|"
+    "James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation"
+).split("|")
+BSB_IDS = dict(zip(BSB_BOOKS, SOURCE_IDS))
+BSB_ROW = re.compile(r"(.+) ([1-9][0-9]*):([1-9][0-9]*)\t([^\t]*)")
 
 
 def require(ok, message):
@@ -58,8 +69,16 @@ def load_spec(edition):
     require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", edition), "invalid edition ID")
     spec = json.loads((ROOT / "editions" / f"{edition}.json").read_text())
     require(spec["id"] == edition, "edition ID mismatch")
-    require(spec["sourceUrl"].startswith("https://ebible.org/Scriptures/"), "unsupported source host")
-    require(spec["licenseUrl"].startswith("https://ebible.org/details.php?id="), "missing primary license")
+    fmt = spec.get("sourceFormat", "ebible-vpl-zip")
+    if fmt == "ebible-vpl-zip":
+        require(spec["sourceUrl"].startswith("https://ebible.org/Scriptures/"), "unsupported source host")
+        require(spec["licenseUrl"].startswith("https://ebible.org/details.php?id="), "missing primary license")
+    elif fmt == "bsb-tsv":
+        require(edition == "eng-bsb" and spec["sourceUrl"] == "https://bereanbible.com/bsb.txt",
+                "unsupported BSB source")
+        require(spec["licenseUrl"] == "https://berean.bible/terms.htm", "missing BSB primary license")
+    else:
+        raise ValueError(f"unsupported source format: {fmt}")
     require(spec["license"] in ("Public Domain", "CC0-1.0", "CC-BY-4.0"), "license not allowlisted")
     require(re.fullmatch(r"[0-9a-f]{64}", spec["sourceSha256"]), "invalid source hash")
     require(0 < spec["sourceBytes"] < 100_000_000, "invalid source size")
@@ -67,13 +86,17 @@ def load_spec(edition):
 
 
 def read_pinned_source(archive, spec):
-    require(archive.stat().st_size <= 100_000_000, "oversized source archive")
-    with zipfile.ZipFile(archive) as source:
-        members = [item for item in source.infolist() if item.filename == spec["sourceMember"]]
-        require(len(members) == 1, "source member missing or duplicated")
-        member = members[0]
-        require(member.file_size == spec["sourceBytes"], "source member size changed")
-        data = source.read(member)
+    require(archive.stat().st_size <= 100_000_000, "oversized source")
+    if spec.get("sourceFormat", "ebible-vpl-zip") == "bsb-tsv":
+        require(archive.stat().st_size == spec["sourceBytes"], "source file size changed")
+        data = archive.read_bytes()
+    else:
+        with zipfile.ZipFile(archive) as source:
+            members = [item for item in source.infolist() if item.filename == spec["sourceMember"]]
+            require(len(members) == 1, "source member missing or duplicated")
+            member = members[0]
+            require(member.file_size == spec["sourceBytes"], "source member size changed")
+            data = source.read(member)
     require(sha(data) == spec["sourceSha256"], "source content changed; review and version explicitly")
     return data
 
@@ -109,6 +132,22 @@ def parse_vpl(data, spec, canon=None):
     return chapters
 
 
+def parse_bsb(data, spec, canon=None):
+    """Preserve the exact third-printing TSV text after the reference separator."""
+    lines = data.decode("utf-8-sig").splitlines()
+    require(len(lines) > 3 and lines[0].startswith("The Holy Bible, Berean Standard Bible, BSB ")
+            and lines[1].startswith("This text of God's Word has been dedicated to the public domain.")
+            and lines[2] == "Verse\tBerean Standard Bible", "unexpected BSB metadata/header")
+    normalized = []
+    for line in lines[3:]:
+        match = BSB_ROW.fullmatch(line)
+        require(match is not None, "malformed BSB TSV verse")
+        book, chapter, verse, content = match.groups()
+        require(book in BSB_IDS, f"unknown BSB book {book}")
+        normalized.append(f"{BSB_IDS[book]} {chapter}:{verse} {content}")
+    return parse_vpl(("\n".join(normalized) + "\n").encode("utf-8"), spec, canon=canon)
+
+
 def put(directory, name, data):
     path = directory / name
     path.write_bytes(data)
@@ -116,7 +155,9 @@ def put(directory, name, data):
 
 
 def build(spec, archive, work):
-    chapters = parse_vpl(read_pinned_source(archive, spec), spec)
+    data = read_pinned_source(archive, spec)
+    parser = parse_bsb if spec.get("sourceFormat") == "bsb-tsv" else parse_vpl
+    chapters = parser(data, spec)
     results = {}
     for section in SECTIONS:
         dest = work / section
@@ -186,12 +227,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--edition", default="spa-rv1909")
     parser.add_argument("--work", type=Path, required=True)
-    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--archive", "--source", dest="archive", type=Path, help="Local exact source archive or TSV")
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
     spec = load_spec(args.edition)
     args.work.mkdir(parents=True, exist_ok=True)
-    archive = args.archive or args.work / "source.zip"
+    archive = args.archive or args.work / ("source.tsv" if spec.get("sourceFormat") == "bsb-tsv" else "source.zip")
     if args.archive is None and not archive.exists():
         part = archive.with_suffix(".part")
         subprocess.run(["curl", "--fail", "--location", "--proto", "=https",
