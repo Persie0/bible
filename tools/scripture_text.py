@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Build a versioned chapter JSON edition from a pinned, licensed VPL source."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = "Persie0/bible"
+SOURCE_IDS = (
+    "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB "
+    "PSA PRO ECC SOL ISA JER LAM EZE DAN HOS JOE AMO OBA JON MIC NAH HAB ZEP HAG "
+    "ZEC MAL MAT MAR LUK JOH ACT ROM 1CO 2CO GAL EPH PHI COL 1TH 2TH 1TI 2TI TIT "
+    "PHM HEB JAM 1PE 2PE 1JO 2JO 3JO JUD REV"
+).split()
+USFM_IDS = dict(zip(SOURCE_IDS, (
+    "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB "
+    "PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG "
+    "ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT "
+    "PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV"
+).split()))
+CHAPTER_COUNTS = (50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,
+                  12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,
+                  28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,
+                  5,5,3,5,1,1,1,22)
+COUNTS = {"ot": 929, "nt": 260}
+SECTIONS = tuple(COUNTS)
+ROW = re.compile(r"([A-Z0-9]{3}) ([1-9][0-9]*):([1-9][0-9]*) (.*)")
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def json_bytes(obj):
+    return (json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+
+
+def tag(spec, section):
+    return f"scripture-{spec['id']}-text-{section}-v1"
+
+
+def edition_metadata(spec):
+    return {key: spec[key] for key in ("id", "language", "name", "license",
+                                        "sourceUrl", "licenseUrl", "sourceSha256")}
+
+
+def load_spec(edition):
+    require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", edition), "invalid edition ID")
+    spec = json.loads((ROOT / "editions" / f"{edition}.json").read_text())
+    require(spec["id"] == edition, "edition ID mismatch")
+    require(spec["sourceUrl"].startswith("https://ebible.org/Scriptures/"), "unsupported source host")
+    require(spec["licenseUrl"].startswith("https://ebible.org/details.php?id="), "missing primary license")
+    require(spec["license"] in ("Public Domain", "CC0-1.0", "CC-BY-4.0"), "license not allowlisted")
+    require(re.fullmatch(r"[0-9a-f]{64}", spec["sourceSha256"]), "invalid source hash")
+    require(0 < spec["sourceBytes"] < 100_000_000, "invalid source size")
+    return spec
+
+
+def read_pinned_source(archive, spec):
+    require(archive.stat().st_size <= 100_000_000, "oversized source archive")
+    with zipfile.ZipFile(archive) as source:
+        members = [item for item in source.infolist() if item.filename == spec["sourceMember"]]
+        require(len(members) == 1, "source member missing or duplicated")
+        member = members[0]
+        require(member.file_size == spec["sourceBytes"], "source member size changed")
+        data = source.read(member)
+    require(sha(data) == spec["sourceSha256"], "source content changed; review and version explicitly")
+    return data
+
+
+def parse_vpl(data, spec, canon=None):
+    """Preserve the exact VPL text after its reference separator, including blank rows."""
+    canon = canon or tuple(zip(SOURCE_IDS, CHAPTER_COUNTS))
+    expected = [(book, chapter) for book, last in canon for chapter in range(1, last + 1)]
+    chapters = {}
+    blank = []
+    previous = None
+    verses = 0
+    for line in data.decode("utf-8-sig").splitlines():
+        match = ROW.fullmatch(line)
+        require(match is not None, "malformed VPL line")
+        book, chapter, verse, content = match.groups()
+        chapter, verse = int(chapter), int(verse)
+        key = book, chapter
+        if key != previous:
+            require(key not in chapters and len(chapters) < len(expected)
+                    and expected[len(chapters)] == key, f"out-of-order/unexpected chapter {key}")
+            chapters[key] = []
+            previous = key
+        require(verse == len(chapters[key]) + 1, f"gap or duplicate verse in {key}")
+        require(not content or content.strip() == content, f"unexpected surrounding whitespace {key}")
+        if not content:
+            blank.append(f"{book} {chapter}:{verse}")
+        chapters[key].append({"verse": verse, "text": content})
+        verses += 1
+    require(list(chapters) == expected, "incomplete canon")
+    require(verses == spec["expectedVerses"], "verse count mismatch")
+    require(blank == spec["blankVerses"], "unexpected empty verse")
+    return chapters
+
+
+def put(directory, name, data):
+    path = directory / name
+    path.write_bytes(data)
+    return {"name": name, "bytes": len(data), "sha256": sha(data)}
+
+
+def build(spec, archive, work):
+    chapters = parse_vpl(read_pinned_source(archive, spec), spec)
+    results = {}
+    for section in SECTIONS:
+        dest = work / section
+        dest.mkdir(parents=True, exist_ok=True)
+        url = f"https://github.com/{REPO}/releases/download/{tag(spec, section)}/"
+        entries, records = [], []
+        for (book, chapter), verses in chapters.items():
+            number = SOURCE_IDS.index(book) + 1
+            if (number <= 39) != (section == "ot"):
+                continue
+            identity = {"book": number, "bookId": USFM_IDS[book], "chapter": chapter}
+            payload = {"schemaVersion": 1, "edition": spec["id"], "language": spec["language"],
+                       **identity, "verses": verses}
+            name = f"{spec['id']}_{number:02}_{chapter:03}.json"
+            record = put(dest, name, json_bytes(payload))
+            records.append(record)
+            entries.append({**identity, "text": {"url": url + name, "sha256": record["sha256"],
+                           "bytes": record["bytes"]}, "audio": None, "timing": None})
+        require(len(entries) == COUNTS[section], "incorrect testament coverage")
+        manifest = {"schemaVersion": 1, "edition": edition_metadata(spec), "part": section,
+                    "narration": {"mode": "device-tts", "language": spec["language"]},
+                    "chapters": entries}
+        records.append(put(dest, "chapters.json", json_bytes(manifest)))
+        require(len(records) < 1000, "release asset limit exceeded")
+        require(set(p.name for p in dest.iterdir()) == {r["name"] for r in records}, "unexpected output")
+        results[section] = records
+        print(section, len(entries), "chapters; manifest", records[-1], flush=True)
+    return results
+
+
+def draft(spec, section, api, pages, base):
+    current_tag = tag(spec, section)
+    marker = f"Managed by tools/scripture_text.py; edition {spec['id']}; schema 1."
+    found = [r for r in pages(base + "/releases") if r["tag_name"] == current_tag]
+    require(len(found) <= 1, "duplicate release tag")
+    if found:
+        require(marker in (found[0].get("body") or ""), "unrelated release")
+        return found[0]
+    part = "Old Testament" if section == "ot" else "New Testament"
+    return api("POST", base + "/releases", {
+        "tag_name": current_tag, "target_commitish": os.environ["GITHUB_SHA"],
+        "name": f"{spec['name']} — {part} (text v1)",
+        "body": (f"{COUNTS[section]} chapters. {spec['license']}. Publisher: {spec['licenseUrl']}\n"
+                 f"Source: {spec['sourceUrl']}\n"
+                 "Canon-only verse text; publisher versification placeholders preserved. "
+                 "No prerecorded audio or timing; device TTS fallback.\n\n" + marker),
+        "draft": True, "prerelease": False})
+
+
+def publish(spec, work, results):
+    # Reuse the English project's strict asset SHA256/size reconciliation unchanged.
+    from publish import api, pages, upload_all, BASE
+    require(os.environ.get("GITHUB_REPOSITORY") == REPO, "wrong target repository")
+    require(os.environ.get("GITHUB_REF") == "refs/heads/main", "publication only from main")
+    releases = {s: draft(spec, s, api, pages, BASE) for s in SECTIONS}
+    for section in SECTIONS:
+        upload_all(section, releases[section], results[section], work)
+    # Both draft inventories must pass before either is published.
+    for section, release in releases.items():
+        if release["draft"]:
+            api("PATCH", BASE + f"/releases/{release['id']}",
+                {"draft": False, "make_latest": "false"})
+        print("Verified published release", tag(spec, section), flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--edition", default="spa-rv1909")
+    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--publish", action="store_true")
+    args = parser.parse_args()
+    spec = load_spec(args.edition)
+    args.work.mkdir(parents=True, exist_ok=True)
+    archive = args.archive or args.work / "source.zip"
+    if args.archive is None and not archive.exists():
+        part = archive.with_suffix(".part")
+        subprocess.run(["curl", "--fail", "--location", "--proto", "=https",
+                        "--retry", "4", "--connect-timeout", "20", "--max-time", "180",
+                        "--max-filesize", "100000000", "--output", str(part), spec["sourceUrl"]], check=True)
+        part.replace(archive)
+    results = build(spec, archive, args.work)
+    if args.publish:
+        publish(spec, args.work, results)
+
+
+if __name__ == "__main__":
+    main()

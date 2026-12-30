@@ -1,0 +1,46 @@
+name: Publish licensed multilingual Scripture text
+on:
+  push:
+    branches: [main]
+    paths:
+      - editions/spa-rv1909.json
+      - .github/workflows/publish-scripture-text.yml
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: Reviewed edition ID from editions/
+        type: choice
+        options:
+          - spa-rv1909
+        default: spa-rv1909
+      publish:
+        description: Publish verified drafts (unchecked = validation only)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: scripture-text-${{ inputs.edition || 'spa-rv1909' }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate repository and tests
+        run: |
+          test "$GITHUB_REPOSITORY" = Persie0/bible
+          test "$GITHUB_REF" = refs/heads/main
+          python3 -m unittest discover -s tools -v
+      - name: Build and verify licensed text
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDITION: ${{ inputs.edition || 'spa-rv1909' }}
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+        run: |
+          args=(--edition "$EDITION" --work "$RUNNER_TEMP/scripture-text")
+          if [ "$PUBLISH" = true ]; then args+=(--publish); fi
+          python3 tools/scripture_text.py "${args[@]}"
