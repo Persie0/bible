@@ -49,6 +49,43 @@ class TextTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "source content changed"):
                 s.read_pinned_source(path, self.spec)
 
+    def test_bsb_tsv_preserves_punctuation_and_blank_verses(self):
+        spec = {"expectedVerses": 3, "blankVerses": ["GEN 2:1"]}
+        fixture = ("\ufeffThe Holy Bible, Berean Standard Bible, BSB test\t\r\n"
+                   "This text of God's Word has been dedicated to the public domain.\t\r\n"
+                   "Verse\tBerean Standard Bible\r\n"
+                   "Genesis 1:1\tAnd God said, “Let there be light.”\r\n"
+                   "Genesis 1:2\tA source—dash.\r\n"
+                   "Genesis 2:1\t\r\n").encode("utf-8")
+        chapters = s.parse_bsb(fixture, spec, self.canon)
+        self.assertEqual(chapters["GEN", 1][0]["text"], "And God said, “Let there be light.”")
+        self.assertEqual(chapters["GEN", 1][1]["text"], "A source—dash.")
+        self.assertEqual(chapters["GEN", 2], [{"verse": 1, "text": ""}])
+        for bad in (fixture.replace(b"Berean Standard Bible\r", b"Another Bible\r"),
+                    fixture.replace(b"Genesis 1:1", b"Unknown 1:1"),
+                    fixture.replace(b"1:2", b"1:1"),
+                    fixture.replace(b"Genesis 2:1\t", b"Genesis 2:1\tInvented"),
+                    fixture.replace(b"source", b"source\t"),
+                    fixture.rsplit(b"Genesis", 1)[0]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                s.parse_bsb(bad, spec, self.canon)
+
+    def test_bsb_pinned_raw_member(self):
+        spec = s.load_spec("eng-bsb")
+        self.assertEqual(spec["sourceFormat"], "bsb-tsv")
+        self.assertEqual(spec["expectedVerses"], 31102)
+        self.assertEqual(len(spec["blankVerses"]), 16)
+        self.assertEqual(len(s.BSB_IDS), 66)
+        sample = b"example-source-bytes"
+        spec.update(sourceBytes=len(sample), sourceSha256=hashlib.sha256(sample).hexdigest())
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "bsb.txt"
+            path.write_bytes(sample)
+            self.assertEqual(s.read_pinned_source(path, spec), sample)
+            path.write_bytes(b"X" + sample[1:])
+            with self.assertRaisesRegex(ValueError, "source content changed"):
+                s.read_pinned_source(path, spec)
+
     def test_deterministic_canonical_id_scheme(self):
         spec = s.load_spec("spa-rv1909")
         self.assertEqual(s.tag(spec, "ot"), "scripture-spa-rv1909-text-ot-v1")
