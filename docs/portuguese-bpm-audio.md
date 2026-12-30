@@ -29,3 +29,7 @@ Local validation (downloads both official archives, approximately 1.64 GB, requi
 python3 -m unittest discover -s tools -v
 python3 tools/scripture_bpm_audio.py --work work/bpm-audio
 ```
+
+### Resuming interrupted release uploads
+
+A transport disconnect can occur after GitHub has accepted a file but before its acknowledgement reaches the runner. The Portuguese-only publisher now retries the existing full integrity reconciler at most four passes (2, 4 and 8 seconds of backoff). Before each repeated pass it re-reads the same release ID, tag, management marker, upload URL and current draft flag. The reconciler relists the complete asset collection, skips exact already-uploaded SHA-256/size matches, uploads only absent assets and may remove only the existing empty error/starter entries in a draft. It rejects changed releases, non-empty mismatched assets and published mismatches; it never blindly resends an ambiguous POST. Nontransport errors and integrity/authorization failures are not retried by this wrapper. A verified already-public release remains read-only. Source conversion, archive/member checks, digests and licensing remain unchanged, and the shared upload helper and other editions are not modified.

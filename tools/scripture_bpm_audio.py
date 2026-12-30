@@ -3,12 +3,16 @@
 import argparse
 from array import array
 import concurrent.futures
+import http.client
 import json
 import math
 import os
 from pathlib import Path
 import re
 import subprocess
+import ssl
+import time
+import urllib.error
 import tempfile
 import zipfile
 
@@ -204,6 +208,54 @@ def draft(section):
                "draft":True,"prerelease":False})
 
 
+
+# A lost HTTP response may mean GitHub already accepted an asset. Retry the
+# whole existing reconciler, never the ambiguous POST itself.
+UPLOAD_PASSES = 4
+TRANSPORT_ERRORS = (ConnectionError, TimeoutError, http.client.RemoteDisconnected,
+                    http.client.IncompleteRead, ssl.SSLEOFError)
+
+
+def retryable_transport(error):
+    # HTTPError is a URLError subclass; an HTTP status or TLS certificate
+    # failure is not an ambiguous transport interruption.
+    return (isinstance(error, TRANSPORT_ERRORS)
+            or (isinstance(error, urllib.error.URLError)
+                and not isinstance(error, urllib.error.HTTPError)
+                and isinstance(error.reason, TRANSPORT_ERRORS)))
+
+
+def upload_reconciled(section, release, records, work):
+    release_id = release["id"]
+    marker = f"Managed by tools/scripture_bpm_audio.py; edition {AUDIO_EDITION}; schema 1."
+    current = release
+    for attempt in range(UPLOAD_PASSES):
+        try:
+            if attempt:
+                # The draft may have become public while that response was
+                # missing. Recheck the same ID/tag, rather than creating a
+                # replacement release or using stale draft permissions.
+                current = api("GET", BASE+f"/releases/{release_id}")
+                require(current.get("id") == release_id
+                        and current.get("tag_name") == tag(section)
+                        and marker in (current.get("body") or "")
+                        and current.get("upload_url") == release["upload_url"]
+                        and isinstance(current.get("draft"), bool),
+                        "release identity changed during upload recovery")
+            upload_all(section, current, records, work)
+            return current
+        except (ConnectionError, TimeoutError, http.client.IncompleteRead,
+                ssl.SSLEOFError, urllib.error.URLError) as error:
+            if not retryable_transport(error) or attempt + 1 == UPLOAD_PASSES:
+                raise
+            delay = 2 ** (attempt + 1)
+            # Do not log request URLs or response data; upload URLs may include
+            # sensitive transient state. The original reconciler relists all
+            # assets and only accepts exact uploaded digests/lengths.
+            print(section, "upload transport interrupted:", type(error).__name__,
+                  f"reconciling draft again in {delay}s", flush=True)
+            time.sleep(delay)
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work",type=Path,required=True)
@@ -216,7 +268,7 @@ def main():
     require(os.environ.get("GITHUB_REPOSITORY")==REPO and os.environ.get("GITHUB_REF")=="refs/heads/main",
             "publication only from intended main")
     releases={s:draft(s) for s in SECTIONS}
-    for section in SECTIONS:upload_all(section,releases[section],results[section],args.work)
+    for section in SECTIONS:releases[section]=upload_reconciled(section,releases[section],results[section],args.work)
     for section,release in releases.items():
         if release["draft"]:
             result=api("PATCH",BASE+f"/releases/{release['id']}",{"draft":False,"make_latest":"false"})
