@@ -3,6 +3,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 import zipfile
 import zlib
 
@@ -18,6 +19,40 @@ class AudioTests(unittest.TestCase):
                          {"book": 41, "bookId": "MRK", "chapter": 1})
         self.assertEqual(a.identity("66_Apo022.mp3"),
                          {"book": 66, "bookId": "REV", "chapter": 22})
+
+    def test_known_bad_chapter_is_exactly_pinned_not_generic_skip(self):
+        index = a.load_index()
+        entry = next(r for r in index["ot"]["entries"] if r["name"] == "23_Isa005.mp3")
+        expected = a.KNOWN_UNAVAILABLE[entry["name"]]
+        self.assertEqual(a.identity(entry["name"]), {"book": 23, "bookId": "ISA", "chapter": 5})
+        self.assertEqual(set(a.KNOWN_UNAVAILABLE), {"23_Isa005.mp3"})
+        with tempfile.TemporaryDirectory() as work:
+            source = Path(work) / entry["name"]
+            source.write_bytes(b"\x00" * expected["sourceBytes"])
+            with self.assertRaisesRegex(ValueError, "identity changed"):
+                a.unavailable(source, entry)
+            with patch.object(a, "sha", return_value=expected["sourceSha256"]):
+                result = a.unavailable(source, entry)
+                self.assertEqual(result["unavailableReason"], "source-mp3-corrupt-frame-stream")
+                self.assertEqual(result["sourceSha256"], expected["sourceSha256"])
+                descriptor = a.chapter_descriptor("ot", a.identity(entry["name"]), None, result)
+                self.assertEqual(descriptor["chapter"], 5)
+                self.assertIsNone(descriptor["audio"])
+                self.assertIsNone(descriptor["timing"])
+                self.assertEqual(descriptor["sourceCrc32"], "37cfb06d")
+                self.assertEqual(descriptor["unavailableReason"], "source-mp3-corrupt-frame-stream")
+                with self.assertRaisesRegex(ValueError, "must not have"):
+                    a.chapter_descriptor("ot", a.identity(entry["name"]), {"name": "invalid.mp3"}, result)
+                with self.assertRaisesRegex(ValueError, "identity changed"):
+                    a.unavailable(source, {**entry, "crc32": "00000000"})
+            self.assertIsNone(a.unavailable(source, {"name": "23_Isa006.mp3"}))
+
+    def test_known_bad_chapter_still_counts_in_canon(self):
+        index = a.load_index()
+        self.assertEqual(len(a.names("ot")), 929)
+        self.assertEqual(len(a.names("nt")), 260)
+        self.assertEqual(sum(r["name"] not in a.KNOWN_UNAVAILABLE
+                             for r in index["ot"]["entries"]), 928)
 
     def test_reject_invalid_names(self):
         for name in ("../01_Gen001.mp3", "01_Gen051.mp3", "00_Gen001.mp3",
