@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - editions/spa-rv1909-audio-index.json
+      - tools/scripture_audio.py
       - .github/workflows/publish-scripture-audio.yml
   workflow_dispatch:
     inputs:

@@ -17,6 +17,17 @@ from publish import api, pages, upload_all, BASE, sha, probe
 PRODUCER = "https://www.publicdomainaudiobibles.com/RVA1909.html"
 LEGAL = "https://www.publicdomainaudiobibles.com/Legal.html"
 ENCODING = "MP3 mono 22050 Hz 24 kbps CBR"
+# Source defect independently diagnosed against the pinned ZIP member's CRC and SHA.
+# Do not silently skip any different member or transient conversion error.
+KNOWN_UNAVAILABLE = {
+    "23_Isa005.mp3": {
+        "sourceSha256": "998ffbfdb9c323433df5602ddeb8c732d20152a2353fb422d3072012f346d3ba",
+        "sourceBytes": 1549588,
+        "sourceCrc32": "37cfb06d",
+        "unavailableReason": "source-mp3-corrupt-frame-stream",
+        "evidence": "MP3 frame chain interrupted at byte 1072948; strict FFmpeg decoder reports Header missing / invalid data",
+    },
+}
 PREFIXES = ("Gen Exo Lev Num Deu Jos Jue Rut 1Sam 2Sam 1Rey 2Rey 1Cron 2Cron Esd Neh "
             "Est Job Sal Pro Ecl Can Isa Jer Lam Eze Dan Ose Joel Amos Abd Jon Miq Nah Hab "
             "Sof Hag Zac Mal Mat Mar Luc Juan Hec Rom 1Cor 2Cor Gal Efe Fil Col 1Tes 2Tes "
@@ -53,6 +64,11 @@ def load_index():
                 "unexpected source host")
         require([e["name"] for e in spec["entries"]] == names(section), "source index coverage mismatch")
         require(len(spec["entries"]) == COUNTS[section], "invalid chapter count")
+        for entry in spec["entries"]:
+            known = KNOWN_UNAVAILABLE.get(entry["name"])
+            if known:
+                require(entry["bytes"] == known["sourceBytes"] and entry["crc32"] == known["sourceCrc32"],
+                        "known corrupt source identity changed; review before publication")
     return index
 
 
@@ -63,6 +79,19 @@ def verify_archive(path, spec):
         actual = [(e.filename, e.file_size, f"{e.CRC:08x}") for e in entries]
         expected = [(e["name"], e["bytes"], e["crc32"]) for e in spec["entries"]]
         require(actual == expected, "source archive entry inventory changed")
+
+
+def unavailable(source, publisher_record):
+    """Only exempt the exact independently diagnosed malformed source byte sequence."""
+    known = KNOWN_UNAVAILABLE.get(publisher_record["name"])
+    if known is None:
+        return None
+    require(publisher_record["bytes"] == known["sourceBytes"]
+            and publisher_record["crc32"] == known["sourceCrc32"]
+            and source.stat().st_size == known["sourceBytes"]
+            and sha(source) == known["sourceSha256"],
+            "known corrupt source identity changed; review before publication")
+    return known.copy()
 
 
 def convert(source, dest):
@@ -79,13 +108,30 @@ def convert(source, dest):
             and int(after["sample_rate"]) == 22050 and int(after["bit_rate"]) == 24000,
             "wrong compressed MP3 format")
     require(abs(float(after["duration"]) - float(before["duration"])) < 0.15,
-            "converted duration changed")
+            f"converted duration changed: source={before['duration']}s output={after['duration']}s")
     subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", str(temp),
                     "-f", "null", "-"], check=True)
     temp.replace(dest)
     return {"name": dest.name, "bytes": dest.stat().st_size, "sha256": sha(dest),
             "durationMs": round(float(after["duration"]) * 1000),
             "sourceSha256": sha(source), "sourceBytes": source.stat().st_size}
+
+
+def chapter_descriptor(section, ident, record, skipped=None):
+    if skipped is not None:
+        require(record is None, "unavailable chapter must not have an audio asset")
+        return {**ident, "audio": None, "timing": None,
+                "unavailableReason": skipped["unavailableReason"],
+                "sourceSha256": skipped["sourceSha256"],
+                "sourceBytes": skipped["sourceBytes"],
+                "sourceCrc32": skipped["sourceCrc32"]}
+    return {**ident,
+            "audio": {"url": f"https://github.com/{REPO}/releases/download/{tag(section)}/{record['name']}",
+                      "sha256": record["sha256"], "bytes": record["bytes"],
+                      "durationMs": record["durationMs"],
+                      "sourceSha256": record["sourceSha256"],
+                      "sourceBytes": record["sourceBytes"]},
+            "timing": None}
 
 
 def build(section, spec, work):
@@ -116,28 +162,42 @@ def build(section, spec, work):
         name = record["name"]
         ident = identity(name)
         out = dest / f"spa-rv1909_{ident['book']:02}_{ident['chapter']:03}.mp3"
-        return ident, convert(temp / name, out)
+        source_path = temp / name
+        skipped = unavailable(source_path, record)
+        if skipped:
+            require(not out.exists(), "stale output for known unavailable chapter")
+            print(f"{section} unavailable {name}: {skipped['unavailableReason']} "
+                  f"(source SHA256 {skipped['sourceSha256']})", flush=True)
+            return ident, None, skipped
+        try:
+            converted = convert(source_path, out)
+        except (ValueError, subprocess.CalledProcessError) as error:
+            raise RuntimeError(f"{section} chapter {name} failed strict conversion: {error}") from error
+        return ident, converted, None
 
     records, chapters = [], []
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 2)) as pool:
-        for i, (ident, record) in enumerate(pool.map(one, spec["entries"]), 1):
-            records.append(record)
-            chapters.append({**ident,
-                             "audio": {"url": f"https://github.com/{REPO}/releases/download/{tag(section)}/{record['name']}",
-                                       "sha256": record["sha256"], "bytes": record["bytes"],
-                                       "durationMs": record["durationMs"],
-                                       "sourceSha256": record["sourceSha256"],
-                                       "sourceBytes": record["sourceBytes"]},
-                             "timing": None})
+        for i, (ident, record, skipped) in enumerate(pool.map(one, spec["entries"]), 1):
+            chapters.append(chapter_descriptor(section, ident, record, skipped))
+            if record is not None:
+                records.append(record)
             if i % 50 == 0 or i == len(spec["entries"]):
-                print(section, "validated", i, flush=True)
-    require(len(records) == COUNTS[section], "wrong converted chapter count")
+                print(section, "processed", i, "recordings validated", len(records), flush=True)
+    expected_missing = {name for name in names(section) if name in KNOWN_UNAVAILABLE}
+    actual_missing = {names(section)[i] for i, row in enumerate(chapters) if row["audio"] is None}
+    require(len(chapters) == COUNTS[section] and actual_missing == expected_missing
+            and len(records) + len(actual_missing) == COUNTS[section], "wrong converted chapter coverage")
     manifest = {"schemaVersion": 1, "edition": "spa-rv1909", "language": "es", "part": section,
                 "narration": {"mode": "recorded", "kind": "synthetic-tts", "quality": "not-human-reviewed",
                               "sourceUrl": PRODUCER, "license": "Public Domain", "licenseUrl": PRODUCER,
                               "legalUrl": LEGAL, "sourceArchive": spec["url"],
                               "sourceSha256": archive_hash, "encoding": ENCODING,
-                              "alignment": "chapter-only; exact verse matching not verified"},
+                              "alignment": "chapter-only; exact verse matching not verified",
+                              "sourceYear": 2017,
+                              "availableChapterCount": len(records),
+                              "totalChapterCount": COUNTS[section],
+                              "coverage": "partial" if actual_missing else "complete",
+                              "unavailableFallback": "device-tts"},
                 "chapters": chapters}
     records.append(put(dest, "chapters.json", json_bytes(manifest)))
     require(set(p.name for p in dest.iterdir()) == {r["name"] for r in records}, "unexpected output")
@@ -154,10 +214,14 @@ def draft(section):
         require(marker in (found[0].get("body") or ""), "unrelated release")
         return found[0]
     part = "Old Testament" if section == "ot" else "New Testament"
+    missing = [name for name in names(section) if name in KNOWN_UNAVAILABLE]
+    coverage = (f"{COUNTS[section] - len(missing)}/{COUNTS[section]} chapters available; "
+                + ("Unavailable corrupt source chapters: " + ", ".join(missing)
+                   + ". Use licensed text/device TTS. " if missing else ""))
     return api("POST", BASE + "/releases", {
         "tag_name": current, "target_commitish": os.environ["GITHUB_SHA"],
         "name": f"Reina-Valera 1909 — {part} (synthetic MP3 v1)",
-        "body": (f"{COUNTS[section]} chapters; synthetic male TTS released into the public domain in 2017 "
+        "body": (coverage + "Historical synthetic male TTS released into the public domain in 2017 "
                  f"by the producer; {ENCODING}. Transcoded, not quality-enhanced. "
                  f"Source and express commercial permission: {PRODUCER}\nDisclaimer: {LEGAL}\n"
                  "Chapter-level correspondence only. No verified verse timings.\n\n" + marker),
