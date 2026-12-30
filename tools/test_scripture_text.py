@@ -86,6 +86,39 @@ class TextTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "source content changed"):
                 s.read_pinned_source(path, spec)
 
+    def test_bpm_core_scope_and_exact_placeholders(self):
+        # A noncanonical book's verse-number gap is not relabelled; it is excluded.
+        core = [f"{book} {chapter}:1 text" for book, last in zip(s.SOURCE_IDS, s.CHAPTER_COUNTS)
+                for chapter in range(1, last + 1)]
+        core[0] = "GEN 1:1 "
+        extra = ["TOB 1:1 text", "TOB 1:3 text"]
+        sample = ("\n".join(core[:929] + extra + core[929:]) + "\n").encode()
+        spec = {"expectedVerses": 1189, "blankVerses": ["GEN 1:1"],
+                "sourceBlankVerses": ["GEN 1:1"], "canon": {
+                    "includedBooks": 66, "sourceBookCount": 67, "sourceChapterCount": 1190,
+                    "sourceVerseCount": 1191,
+                    "excludedBooks": [{"id": "TOB", "chapters": 1, "verses": 2}]}}
+        chapters = s.parse_bpm_core(sample, spec)
+        self.assertEqual(len(chapters), 1189)
+        self.assertEqual(chapters["GEN", 1], [{"verse": 1, "text": ""}])
+        self.assertNotIn(("TOB", 1), chapters)
+        for bad in (sample.replace(b"TOB 1:3 text\n", b""),
+                    sample.replace(b"TOB 1:3", b"TOB 2:3"),
+                    sample.replace(b"GEN 1:1 ", b"GEN 1:2 "),
+                    sample.replace(b"GEN 1:1 ", b"GEN 1:1 fabricated"),
+                    sample.replace(b"TOB 1:3 text", b"JDT 1:3 text")):
+            with self.subTest(bad=bad[:100]), self.assertRaises(ValueError):
+                s.parse_bpm_core(bad, spec)
+
+    def test_bpm_recovered_manifest_pins(self):
+        spec = s.load_spec("por-bpm-20261008")
+        self.assertEqual(spec["canon"]["sourceBookCount"], 81)
+        self.assertEqual(spec["expectedVerses"], 31103)
+        self.assertEqual(sum(b["verses"] for b in spec["canon"]["excludedBooks"]), 6955)
+        self.assertEqual(s.edition_metadata(spec)["canon"], spec["canon"])
+        self.assertEqual(s.tag(spec, "ot"), "scripture-por-bpm-20261008-text-ot-v1")
+        self.assertEqual(len(spec["blankVerses"]), 5)
+
     def test_deterministic_canonical_id_scheme(self):
         spec = s.load_spec("spa-rv1909")
         self.assertEqual(s.tag(spec, "ot"), "scripture-spa-rv1909-text-ot-v1")

@@ -61,8 +61,11 @@ def tag(spec, section):
 
 
 def edition_metadata(spec):
-    return {key: spec[key] for key in ("id", "language", "name", "license",
+    result = {key: spec[key] for key in ("id", "language", "name", "license",
                                         "sourceUrl", "licenseUrl", "sourceSha256")}
+    if "canon" in spec:
+        result["canon"] = spec["canon"]
+    return result
 
 
 def load_spec(edition):
@@ -91,6 +94,8 @@ def read_pinned_source(archive, spec):
         require(archive.stat().st_size == spec["sourceBytes"], "source file size changed")
         data = archive.read_bytes()
     else:
+        if "sourceArchiveSha256" in spec:
+            require(sha(archive.read_bytes()) == spec["sourceArchiveSha256"], "source ZIP changed")
         with zipfile.ZipFile(archive) as source:
             members = [item for item in source.infolist() if item.filename == spec["sourceMember"]]
             require(len(members) == 1, "source member missing or duplicated")
@@ -132,6 +137,56 @@ def parse_vpl(data, spec, canon=None):
     return chapters
 
 
+def parse_bpm_core(data, spec):
+    """Validate the entire pinned BPM edition, then select disclosed 66-book scope."""
+    scope = spec["canon"]
+    extras = scope["excludedBooks"]
+    extra_ids = [entry["id"] for entry in extras]
+    require(len(extra_ids) == len(set(extra_ids)) and not set(extra_ids).intersection(SOURCE_IDS),
+            "invalid excluded book inventory")
+    core = tuple(zip(SOURCE_IDS, CHAPTER_COUNTS))
+    full_canon = (*core[:39], *((entry["id"], entry["chapters"]) for entry in extras), *core[39:])
+    require(len(full_canon) == scope["sourceBookCount"] and scope["includedBooks"] == len(core)
+            and sum(count for _, count in full_canon) == scope["sourceChapterCount"],
+            "invalid canon scope")
+    # Excluded books retain their publisher-specific reference conventions.
+    # Validate their inventory and order without requiring a different versification.
+    core_lines = []
+    observed = {}
+    seen_chapters = {}
+    source_blanks = []
+    previous = None
+    for line in data.decode("utf-8-sig").splitlines():
+        match = ROW.fullmatch(line)
+        require(match is not None, "malformed VPL line")
+        book, chapter, verse, content = match.groups()
+        chapter, verse = int(chapter), int(verse)
+        if book != previous:
+            require(book not in observed, "non-contiguous source book")
+            observed[book] = 0
+            seen_chapters[book] = set()
+            previous = book
+        observed[book] += 1
+        seen_chapters[book].add(chapter)
+        if not content:
+            source_blanks.append(f"{book} {chapter}:{verse}")
+        if book in SOURCE_IDS:
+            core_lines.append(line)
+    require(list(observed) == [book for book, _ in full_canon]
+            and all(seen_chapters[book] == set(range(1, count+1)) for book, count in full_canon)
+            and sum(observed.values()) == scope["sourceVerseCount"]
+            and source_blanks == spec["sourceBlankVerses"], "source inventory changed")
+    for entry in extras:
+        require(observed[entry["id"]] == entry["verses"], "excluded book row count changed")
+    result = parse_vpl(("\n".join(core_lines) + "\n").encode("utf-8"), spec)
+    require(sum(len(verses) for verses in result.values()) == spec["expectedVerses"],
+            "canonical verse count mismatch")
+    blanks = [f"{book} {chapter}:{row['verse']}" for (book, chapter), verses in result.items()
+              for row in verses if not row["text"]]
+    require(blanks == spec["blankVerses"], "unexpected canonical empty verse")
+    return result
+
+
 def parse_bsb(data, spec, canon=None):
     """Preserve the exact third-printing TSV text after the reference separator."""
     lines = data.decode("utf-8-sig").splitlines()
@@ -156,7 +211,8 @@ def put(directory, name, data):
 
 def build(spec, archive, work):
     data = read_pinned_source(archive, spec)
-    parser = parse_bsb if spec.get("sourceFormat") == "bsb-tsv" else parse_vpl
+    parser = (parse_bsb if spec.get("sourceFormat") == "bsb-tsv"
+              else parse_bpm_core if spec["id"] == "por-bpm-20261008" else parse_vpl)
     chapters = parser(data, spec)
     results = {}
     for section in SECTIONS:
@@ -181,6 +237,9 @@ def build(spec, archive, work):
                     "narration": {"mode": "device-tts", "language": spec["language"]},
                     "chapters": entries}
         records.append(put(dest, "chapters.json", json_bytes(manifest)))
+        if "manifestSha256" in spec:
+            require(records[-1]["sha256"] == spec["manifestSha256"][section],
+                    "manifest does not match app-pinned edition")
         require(len(records) < 1000, "release asset limit exceeded")
         require(set(p.name for p in dest.iterdir()) == {r["name"] for r in records}, "unexpected output")
         results[section] = records
