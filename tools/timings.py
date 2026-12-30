@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Align precomputed BSB word time facts to the actual published MP3 chapter files."""
-import argparse, concurrent.futures, hashlib, json, math, os, pathlib, shutil, subprocess, tempfile, time, zipfile
+import argparse, concurrent.futures, hashlib, json, math, os, pathlib, shutil, subprocess, tempfile, time, zipfile, re, zlib
 import numpy as np
 from scipy.signal import correlate
 import publish as release_api
@@ -10,6 +10,7 @@ UPSTREAM='https://github.com/BSB-publishing/bsb-align.git'
 UPSTREAM_SHA='bdb859afc427b215b78e12ee4a7798c32b7b91e0'
 REFERENCE='https://openbible.com/audio/hays/BSB_00_Chapters_Hays.zip'
 REFERENCE_SIZE=4017984927
+REFERENCE_SHA="e63eea6120ccbb6aac4b3fed8857a22c9e6cb91e909a6806160c89ff0e86164b"
 REPO=release_api.REPO
 BASE=release_api.BASE
 RATE=8000
@@ -109,11 +110,29 @@ def audio_assets():
     return result
 
 
+def extract_reference(archive,name,dest):
+    # All publisher MP3s use Deflate64 (ZIP method 9), which Python's
+    # zipfile can inspect but cannot decompress. Info-ZIP supports method 9.
+    require(re.fullmatch(r'BSB_[0-9]{2}_[A-Za-z0-9]{3}_[0-9]{3}_H\.mp3',name),'invalid exact reference chapter name')
+    with zipfile.ZipFile(archive) as z:
+        info=z.getinfo(name)
+        require(not info.is_dir() and 0<info.file_size<=64*1024*1024,'invalid reference chapter size')
+        require(info.compress_type in (0,8,9),'unsupported reference ZIP method')
+        # No shell, wildcard, or extraction to member-controlled path.
+        if info.compress_type==9:
+            r=subprocess.run(['unzip','-p',str(archive),name],capture_output=True,timeout=60)
+            require(r.returncode==0,'Deflate64 extraction failed')
+            data=r.stdout
+        else:data=z.read(info)
+        require(len(data)==info.file_size and zlib.crc32(data)==info.CRC,'reference ZIP member length/CRC mismatch')
+        dest.write_bytes(data)
+
+
 def chapter(name,asset,reference_zip,upstream_dir,out):
     # The reference audio member is exact named publisher chapter (not user-provided archives).
     with tempfile.TemporaryDirectory() as td:
         td=pathlib.Path(td);ref=td/'source.mp3';target=td/'published.mp3'
-        with zipfile.ZipFile(reference_zip) as z:ref.write_bytes(z.read(name))
+        extract_reference(reference_zip,name,ref)
         require(ref.stat().st_size>0,'empty reference audio')
         hays_sha=release_api.sha(ref);asset_sha=asset['digest'].split(':',1)[1]
         download(asset['browser_download_url'],target,asset['size'],asset_sha)
@@ -143,10 +162,10 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--work',type=pathlib.Path,required=True);p.add_argument('--publish',action='store_true');args=p.parse_args();work=args.work;work.mkdir(parents=True,exist_ok=True)
     require(os.environ.get('GITHUB_REPOSITORY')==REPO and os.environ.get('GITHUB_REF')=='refs/heads/main','publication target must be main in Persie0/bible')
     assets=audio_assets();u=upstream(work);ref=work/'reference.zip'
-    if not ref.exists() or ref.stat().st_size!=REFERENCE_SIZE:download(REFERENCE,ref,REFERENCE_SIZE)
+    if not ref.exists() or ref.stat().st_size!=REFERENCE_SIZE:download(REFERENCE,ref,REFERENCE_SIZE,REFERENCE_SHA)
     with zipfile.ZipFile(ref) as z:
         names=z.namelist();expected={n for a in assets.values() for n in a};require(len(names)==len(expected) and set(names)==expected,'source reference ZIP chapter mismatch')
-    ref_sha=release_api.sha(ref);print('Publisher reference archive SHA256:',ref_sha,flush=True)
+    ref_sha=release_api.sha(ref);require(ref_sha==REFERENCE_SHA,'publisher reference archive SHA256 mismatch');print('Publisher reference archive SHA256:',ref_sha,flush=True)
     results={};failed={}
     for section,group in assets.items():
         out=work/section;out.mkdir(exist_ok=True)
