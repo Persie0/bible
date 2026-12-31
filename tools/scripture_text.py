@@ -337,14 +337,22 @@ def build(spec, archive, work):
     return results
 
 
-def draft(spec, section, api, pages, base):
+def managed_release(spec, section, inventory):
     current_tag = tag(spec, section)
     marker = f"Managed by tools/scripture_text.py; edition {spec['id']}; schema 1."
-    found = [r for r in pages(base + "/releases") if r["tag_name"] == current_tag]
+    found = [r for r in inventory if r["tag_name"] == current_tag]
     require(len(found) <= 1, "duplicate release tag")
     if found:
         require(marker in (found[0].get("body") or ""), "unrelated release")
         return found[0]
+
+
+def draft(spec, section, api, pages, base):
+    current_tag = tag(spec, section)
+    marker = f"Managed by tools/scripture_text.py; edition {spec['id']}; schema 1."
+    found = managed_release(spec, section, pages(base + "/releases"))
+    if found is not None:
+        return found
     part = "Old Testament" if section == "ot" else "New Testament"
     licensing = sharealike_metadata(spec)
     notice = "\n".join(licensing.values()) + "\n" if licensing else ""
@@ -363,7 +371,13 @@ def publish(spec, work, results):
     from publish import api, pages, upload_reconciled, refresh_managed_release, BASE
     require(os.environ.get("GITHUB_REPOSITORY") == REPO, "wrong target repository")
     require(os.environ.get("GITHUB_REF") == "refs/heads/main", "publication only from main")
-    releases = {s: draft(spec, s, api, pages, BASE) for s in SECTIONS}
+    # Validate both exact target tags against one complete authenticated
+    # inventory before any POST. A freshly created OT draft can otherwise
+    # shift offset-based release pagination during the second lookup.
+    inventory = pages(BASE + "/releases")
+    for section in SECTIONS:
+        managed_release(spec, section, inventory)
+    releases = {s: draft(spec, s, api, lambda _: inventory, BASE) for s in SECTIONS}
     marker = f"Managed by tools/scripture_text.py; edition {spec['id']}; schema 1."
     for section in SECTIONS:
         releases[section] = upload_reconciled(section, releases[section], results[section], work,
