@@ -1,0 +1,27 @@
+{
+  "id": "ita-riveduta1927-20191217",
+  "language": "it-IT",
+  "name": "Riveduta Bibbia 1927 (Italiano)",
+  "license": "Public Domain",
+  "sourceUrl": "https://ebible.org/Scriptures/ita1927_vpl.zip",
+  "licenseUrl": "https://ebible.org/details.php?id=ita1927",
+  "sourceSha256": "50a63dca8b8164c13812fec073ff2dd50ebdd07e589d7ebf6e2db89a2f82fc80",
+  "sourceArchiveSha256": "85e1ee1413fffb68b9d0d6e04d7bd79373a283a86eb10344f58a10769c4f7fec",
+  "sourceArchiveBytes": 4664573,
+  "sourceMember": "ita1927_vpl.txt",
+  "sourceBytes": 4476379,
+  "sourcePublished": "1927",
+  "sourceDigitizationDate": "2019-12-17",
+  "sourceArchiveGenerationDate": "2026-12-25",
+  "publisher": "eBible.org",
+  "expectedVerses": 31102,
+  "blankVerses": [],
+  "sourceRowSha256": "453ad51508b0bd9ea1efbdaf340daf5ab6bd735ed2f3accae462e562ab03ea30",
+  "contributor": "Bible Society in Italy",
+  "manifestSha256": {
+    "ot": "11f68f16a65433a3099dc2992f6c46ea021da7fcb96fedc03c3aceaa81f00db8",
+    "nt": "39235f072002a7fc178674d500636f84621a7aec5162b4f8b002e79a22035a0c"
+  },
+  "sourceXmlMember": "ita1927_vpl.xml",
+  "sourceXmlSha256": "4eac8055ef88863eb6497da3825dfb44f2f898cf07228b4bfe993207c36b35a8"
+}
