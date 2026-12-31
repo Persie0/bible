@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "action": "publish",
+  "audioEdition": "hat-bsa2023-audio20261229",
+  "textEdition": "hat-bsa2023-20261229",
+  "sourceArchiveSha256": "12f1cbb86b1d3ffda163a007256b0738e73e4f5b135e9c875409de66fe8fc9cd",
+  "textManifestSha256": {
+    "ot": "6cd776aa95391725d0b85dcfe315b5fd4344ff3cc0a2f72dff7c22e5e0fefd25",
+    "nt": "44d8bdf070ef8268cf3a7bd918447aaa143dc4a8f8268e77083db10ddfa5b07f"
+  }
+}
