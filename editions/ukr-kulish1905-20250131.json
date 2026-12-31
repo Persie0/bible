@@ -1,0 +1,30 @@
+{
+  "id": "ukr-kulish1905-20250131",
+  "language": "uk-UA",
+  "name": "Біблія Куліша та Пулюя 1905 (Українська)",
+  "license": "Public Domain",
+  "sourceUrl": "https://ebible.org/Scriptures/ukr1871_vpl.zip",
+  "licenseUrl": "https://ebible.org/details.php?id=ukr1871",
+  "sourceSha256": "1d2230822492a230c04fbea34f1b5ede7073a9d19c23a461d9738c87b85c2ec1",
+  "sourceArchiveSha256": "2b9bf7d8e26c94bad7e40a013b911ae0464a1f22b34e6eecbb8b263665b5c0e6",
+  "sourceArchiveBytes": 5310235,
+  "sourceMember": "ukr1871_vpl.txt",
+  "sourceBytes": 6314852,
+  "sourcePublished": "1905",
+  "sourceDigitizationDate": "2025-01-31",
+  "sourceArchiveGenerationDate": "2026-12-25",
+  "publisher": "eBible.org",
+  "expectedVerses": 31082,
+  "blankVerses": [],
+  "sourceRowSha256": "511f82594cc6d2d36a37eb4e3a3e4b112aa27f7dd714572de893b2449638a5c6",
+  "contributor": "Panteleimon Kulish; Ivan Semenovych Nechui-Levytsky; Ivan Pavlovych Puluj",
+  "sourceXmlMember": "ukr1871_vpl.xml",
+  "sourceXmlSha256": "32e52721ee4034e08b66fe6e080cbbaf40e7c2e0a4a8f6bbcb2a6c5a860000eb",
+  "sourceFileDate": "2026-09-02",
+  "sourceNoticeMember": "ukr1871_about.htm",
+  "sourceNoticeSha256": "b6ab669cc69af24c7fa90fde7a7ee0d9e4575eadb63ba10cd08046e4ed4ee0cd",
+  "manifestSha256": {
+    "ot": "7833fb940bbc3bd8c2a3672835959de8a54b40c860bf701dded0aee0f77cabfa",
+    "nt": "e66d2df1c2ee6396242b63ab105d463df7bce3a84784af7759c4d9993fc5eadf"
+  }
+}
