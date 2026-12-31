@@ -87,6 +87,31 @@ YORUBA_MISSING_IDS = [
 SHAREALIKE_METADATA = ("copyright", "attribution", "licenseDeed", "formatNotice", "publisher")
 
 def sharealike_metadata(spec):
+    if spec.get("id") == "nya-occl2016-20250520":
+        require(spec.get("license") == "CC-BY-SA-4.0" and
+                spec.get("language") == "ny-MW" and
+                spec.get("name") == "Biblica® Tsekulani Mawu a Mulungu mu Chichewa Chalero" and
+                spec.get("sourceUrl") == "https://ebible.org/Scriptures/nya_vpl.zip" and
+                spec.get("licenseUrl") == "https://ebible.org/details.php?id=nya" and
+                spec.get("licenseDeed") == "https://creativecommons.org/licenses/by-sa/4.0/" and
+                spec.get("copyright") == "Copyright © 2002, 2016 by Biblica, Inc." and
+                spec.get("publisher") == "Biblica, Inc. / eBible.org" and
+                spec.get("attribution") == "Biblica® Tsekulani Mawu a Mulungu mu Chichewa Chalero™ (Biblica® Open Godʼs Word in Contemporary Chichewa™); translation by Biblica, Inc. Mwini © 2002, 2016 ndi Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible." and
+                spec.get("formatNotice") == "Canon-only publisher VPL text converted to JSON and gzip; no verse wording, punctuation, editorial brackets or numbering changed. All redistributed text assets and their format conversion are offered under CC BY-SA 4.0. Publisher mark retained only in original-source identification; no images, audio or trademark rights are granted. No endorsement implied." and
+                spec.get("contributor") == "Biblica, Inc." and
+                spec.get("translator") == "Biblica, Inc." and
+                spec.get("sourceSha256") == "181d43962458c39d2014349009f8c1b40803c81b84cddfe5097a9ec5f1805c1a" and
+                spec.get("sourceArchiveSha256") == "e6e1a62acc26e1e726f5e8be4c969b90dd349c20dffe1471133e6e782c87e14f" and
+                spec.get("sourceMember") == "nya_vpl.txt" and
+                spec.get("sourceBytes") == 4512014 and
+                spec.get("sourceArchiveBytes") == 4368921 and
+                spec.get("expectedVerses") == 31104 and
+                spec.get("blankVerses") == [] and
+                spec.get("sourceNoticeSha256") == "69eb2849da4dc0afdbc196942467ef2f4b4aa9df776d866595431b84d544fdcf" and
+                spec.get("sourceXmlSha256") == "e614821e73243ebcacf6bd4e045d846ad4e12e9190b0d01fb69ebbe490df4b44" and
+                spec.get("sourceRowSha256") == "7aba431f07952730801cfc7caf8bc7705681958e2a24bcf9626e8884c9ef05c5",
+                "unreviewed Chichewa ShareAlike edition or copyright notice")
+        return {key:spec[key] for key in SHAREALIKE_METADATA}
     if spec.get("id") == YORUBA_EDITION:
         require(spec.get("license") == "CC-BY-SA-4.0" and
                 spec.get("language") == "yo-NG" and
