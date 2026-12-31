@@ -1,0 +1,36 @@
+{
+  "id": "ceb-ulb2019-20200608",
+  "language": "ceb-PH",
+  "name": "Balaan nga Bibliya",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://ebible.org/Scriptures/cebulb_vpl.zip",
+  "licenseUrl": "https://ebible.org/details.php?id=cebulb",
+  "sourceSha256": "d60ffb97d0d5816d00396c62812ec469bf7d9880de41ed392c6d8a9254661509",
+  "sourceArchiveSha256": "c346a2fbf00575879cde2a38cee60446623ce6c642d40f7166cd536e62759676",
+  "sourceArchiveBytes": 4742856,
+  "sourceMember": "cebulb_vpl.txt",
+  "sourceBytes": 5260820,
+  "sourcePublished": "2019",
+  "sourceNoticeDate": "2020-06-08",
+  "sourceArchiveGenerationDate": "2026-12-25",
+  "publisher": "Door43 World Missions Community / eBible.org",
+  "expectedVerses": 31103,
+  "blankVerses": [],
+  "missingVerseIds": [
+    "MAT 23:14"
+  ],
+  "sourceRowSha256": "472def89d36613e49ce12fb3582d4d77eefac37260376e78f7923b1fbd4f1286",
+  "contributor": "Aida Espelita, Aira Amaran, Alma Mae Llorca, Amelina Emboc, Analine Tanog, Bernaly Mansiwagan, Carwelene Amper, Chally Lou Lacaran, Charity Guinita, Dan Bongcalas, Darryl Lasquite, Divine Grace Leparto, Elsie Lacubay, Ernilyn Balindong, Gem Lalaan, Helen Thundas, Jerome Resomadero, Jeryl Tumundog, Johnny Ray Lumawan, Loreto Socias Jr., Luthero Pulao Jr., Lymae Belle Ednalgan, Marilyn Lay-um, Mark Kevin Atab, Marth Anthony Atab, Miracle Marcojos, Molly, Noel Dalumatao, Rico Barrios, Ricky Mansabid, Romeo Lumasay, Roselle Lay-um, Steven Lubosan, Jeffrey, Johanna, Junette, Benny, and Racquel",
+  "sourceXmlMember": "cebulb_vpl.xml",
+  "sourceXmlSha256": "5e61580584239560e39ec52ba5959f22fc17ed8af2493f0cff023e7edd3b64a6",
+  "sourceNoticeMember": "cebulb_about.htm",
+  "sourceNoticeSha256": "1a2b46c5e132e26822bd7c0b067b56c2038b6bfd8edc50be5eb1e1e839dc686c",
+  "licenseDeed": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "copyright": "Copyright © 2019 Door43 World Missions Community",
+  "attribution": "Balaan nga Bibliya (Unlocked Literal Bible in the Cebuano language of the Republic of the Philippines); translation by Door43 World Missions Community (https://door43.org/). Contributors: Aida Espelita, Aira Amaran, Alma Mae Llorca, Amelina Emboc, Analine Tanog, Bernaly Mansiwagan, Carwelene Amper, Chally Lou Lacaran, Charity Guinita, Dan Bongcalas, Darryl Lasquite, Divine Grace Leparto, Elsie Lacubay, Ernilyn Balindong, Gem Lalaan, Helen Thundas, Jerome Resomadero, Jeryl Tumundog, Johnny Ray Lumawan, Loreto Socias Jr., Luthero Pulao Jr., Lymae Belle Ednalgan, Marilyn Lay-um, Mark Kevin Atab, Marth Anthony Atab, Miracle Marcojos, Molly, Noel Dalumatao, Rico Barrios, Ricky Mansabid, Romeo Lumasay, Roselle Lay-um, Steven Lubosan, Jeffrey, Johanna, Junette, Benny, and Racquel. Distributed by eBible.org.",
+  "formatNotice": "Canon-only publisher VPL text converted to JSON and gzip; no verse wording, punctuation, editorial brackets or numbering changed. Verse 14 is absent from this edition (Matthew 23). All redistributed text assets and their format conversion are offered under CC BY-SA 4.0. No images, audio or trademark rights are granted. No endorsement implied.",
+  "manifestSha256": {
+    "ot": "b928686fec60ab9f2cec1314e6053746d003174a52d86d9cc0fbf5f17849e33e",
+    "nt": "266179b435c711de4059903b10af17348eead8a6c08f8f91e3ec2036d2d4e139"
+  }
+}
