@@ -90,6 +90,34 @@ YORUBA_MISSING_IDS = [
 SHAREALIKE_METADATA = ("copyright", "attribution", "licenseDeed", "formatNotice", "publisher")
 
 def sharealike_metadata(spec):
+    if spec.get("id") == "hat-bsa2023-20261229":
+        require(spec.get('id') == 'hat-bsa2023-20261229' and
+                spec.get('language') == 'ht-HT' and
+                spec.get('name') == 'Bib Sen An' and
+                spec.get('license') == 'CC-BY-SA-4.0' and
+                spec.get('sourceUrl') == 'https://ebible.org/Scriptures/hatbsa_vpl.zip' and
+                spec.get('licenseUrl') == 'https://ebible.org/details.php?id=hatbsa' and
+                spec.get('sourceSha256') == 'c423f2e43fd8a159135a6b1f43756f202ba6ed6a74eba304dc7f5cbf57d9f4b7' and
+                spec.get('sourceArchiveSha256') == '6a48e9fbb7e6c6302c60cb35cc5e0ad06f3031c56a5cccc42659f3b63037b621' and
+                spec.get('sourceArchiveBytes') == 4267450 and
+                spec.get('sourceMember') == 'hatbsa_vpl.txt' and
+                spec.get('sourceBytes') == 4202330 and
+                spec.get('publisher') == 'Ron Smith / eBible.org' and
+                spec.get('expectedVerses') == 31103 and
+                spec.get('blankVerses') == [] and
+                spec.get('sourceRowSha256') == 'e912416162aa8ad9f3a5f0d3f15d826354ea262e82c0cfab73cb4c47a4c1517c' and
+                spec.get('translator') == 'Ron Smith' and
+                spec.get('contributor') == 'Felix Nixon' and
+                spec.get('sourceXmlMember') == 'hatbsa_vpl.xml' and
+                spec.get('sourceXmlSha256') == 'f84852eb835a8b74bf6c0ea0021fe1b5fbb7e8ce5be908c933bb1d8aab62e3fe' and
+                spec.get('sourceNoticeMember') == 'hatbsa_about.htm' and
+                spec.get('sourceNoticeSha256') == '50cdb83c6674ca366fa16bcb3d911d3afb956f6cc70157ff4a4b41c1a7874c98' and
+                spec.get('licenseDeed') == 'https://creativecommons.org/licenses/by-sa/4.0/' and
+                spec.get('copyright') == 'Copyright © 2017-2023 Ron Smith' and
+                spec.get('attribution') == 'Bib Sen An (The Holy Bible in Haitian Creole, 2023 update); translated by Ron Smith, contributor Felix Nixon. Distributed by eBible.org.' and
+                spec.get('formatNotice') == 'Canon-only publisher VPL text converted to JSON and gzip; no verse wording, punctuation or numbering changed. The unnumbered USFX introduction is not a canonical book or verse and is not included in the publisher canon-only VPL. All redistributed text assets and their format conversion are offered under CC BY-SA 4.0. No images or audio rights are granted. No endorsement implied.',
+                "unreviewed Haitian Creole ShareAlike edition or copyright notice")
+        return {key:spec[key] for key in SHAREALIKE_METADATA}
     if spec.get("id") == OROMO_EDITION:
         require(spec.get('id') == 'gaz-nocv2022-20250502' and
                 spec.get('language') == 'om-Latn-ET' and
@@ -391,9 +419,10 @@ def parse_vpl(data, spec, canon=None):
         require(actual == YORUBA_CHAPTER_IDS, "incomplete Yoruba omission chapter inventory")
     if oromo:
         validate_oromo_range_inventory(chapters)
+    if oromo or spec.get("id") == "hat-bsa2023-20261229":
         rows = [[USFM_IDS[b],c,row["verse"],row["text"]] for (b,c),values in chapters.items() for row in values]
         require(sha(json.dumps(rows,ensure_ascii=False,separators=(",",":")).encode()) == spec["sourceRowSha256"],
-                "Western Oromo exact source row inventory differs")
+                "exact source row inventory differs")
     require(verses == spec["expectedVerses"], "verse count mismatch")
     require(blank == spec["blankVerses"], "unexpected empty verse")
     return chapters
