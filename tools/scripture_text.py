@@ -68,6 +68,30 @@ CEBUANO_MAT23_IDS = tuple(range(1, 14)) + tuple(range(15, 40))
 SHAREALIKE_METADATA = ("copyright", "attribution", "licenseDeed", "formatNotice", "publisher")
 
 def sharealike_metadata(spec):
+    if spec.get("id") == "sna-ocb2017-20250521":
+        require(spec.get("license") == "CC-BY-SA-4.0" and
+                spec.get("language") == "sn-ZW" and
+                spec.get("name") == "Biblica® Bhaibheri Dzvene Rakasununguka MuChiShona Chanhasi 2017" and
+                spec.get("sourceUrl") == "https://ebible.org/Scriptures/sna_vpl.zip" and
+                spec.get("licenseUrl") == "https://ebible.org/details.php?id=sna" and
+                spec.get("licenseDeed") == "https://creativecommons.org/licenses/by-sa/4.0/" and
+                spec.get("copyright") == "Copyright © 2005, 2018 by Biblica, Inc." and
+                spec.get("publisher") == "Biblica, Inc. / eBible.org" and
+                spec.get("attribution") == "Biblica® Bhaibheri Dzvene Rakasununguka MuChiShona Chanhasi™ (Biblica® Open Shona Contemporary Bible™); translation by Biblica, Inc. Kopakodzero © 2005, 2018 ne Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible." and
+                spec.get("formatNotice") == "Canon-only publisher VPL text converted to JSON and gzip; no verse wording, punctuation or numbering changed. All redistributed text assets and their format conversion are offered under CC BY-SA 4.0. Publisher mark retained only in original-source identification; no images, audio or trademark rights are granted. No endorsement implied." and
+                spec.get("contributor") == "Biblica, Inc." and
+                spec.get("translator") == "Biblica, Inc." and
+                spec.get("sourceSha256") == "556efeb40005cf766e4d8c096a4670456575fb00b4989c1b6bff312c4f8a3fc9" and
+                spec.get("sourceArchiveSha256") == "1c9260c3bbf735fb654c6b870f55ad0021c5a2d3d74676a1a2afa6904e684ddd" and
+                spec.get("sourceMember") == "sna_vpl.txt" and
+                spec.get("sourceBytes") == 4254487 and
+                spec.get("sourceArchiveBytes") == 4273719 and
+                spec.get("expectedVerses") == 31103 and
+                spec.get("blankVerses") == [] and
+                spec.get("sourceNoticeSha256") == "0de224827c6d11cd7c1cfbbcf571b9529d04fcee4fcb2a52631a60f94c3043d9" and
+                spec.get("sourceXmlSha256") == "fe2cc7640325c155a26bff1e428c474f7263c290c9fbbb4a8c32107c8d11fa21",
+                "unreviewed Shona ShareAlike edition or copyright notice")
+        return {key:spec[key] for key in SHAREALIKE_METADATA}
     if spec.get("license") != "CC-BY-SA-4.0":
         return {}
     if spec.get("id") == CEBUANO_EDITION:
