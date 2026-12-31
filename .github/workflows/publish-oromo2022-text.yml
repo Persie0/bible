@@ -1,0 +1,41 @@
+name: Publish licensed Western Oromo New Contemporary Version 2022 text
+on:
+  push:
+    branches: [main]
+    paths:
+      - editions/gaz-nocv2022-20250502.json
+      - tools/test_scripture_oromo.py
+      - .github/workflows/publish-oromo2022-text.yml
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish verified drafts (unchecked = validation only)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: scripture-text-gaz-nocv2022-20250502
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate repository and tests
+        run: |
+          test "$GITHUB_REPOSITORY" = Persie0/bible
+          test "$GITHUB_REF" = refs/heads/main
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 -m unittest discover -s tools -v
+      - name: Build and verify immutable Western Oromo New Contemporary Version 2022 text only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+        run: |
+          args=(--edition gaz-nocv2022-20250502 --work "$RUNNER_TEMP/oromo2022-text")
+          if [ "$PUBLISH" = true ]; then args+=(--publish); fi
+          python3 tools/scripture_text.py "${args[@]}"

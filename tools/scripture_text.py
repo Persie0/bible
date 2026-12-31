@@ -66,6 +66,9 @@ def tag(spec, section):
 SHAREALIKE_EDITION = "swh-neno2015-20250521"
 CEBUANO_EDITION = "ceb-ulb2019-20200608"
 CEBUANO_MAT23_IDS = tuple(range(1, 14)) + tuple(range(15, 40))
+OROMO_EDITION = "gaz-nocv2022-20250502"
+OROMO_MAT2_IDS = tuple(v for v in range(1, 24) if v != 6)
+
 YORUBA_EDITION = "yor-oycb2017-20250625"
 # Source USFM chapter endpoints and omitted IDs explicitly attested by
 # original publisher annotations. No other edition may use this policy.
@@ -87,6 +90,41 @@ YORUBA_MISSING_IDS = [
 SHAREALIKE_METADATA = ("copyright", "attribution", "licenseDeed", "formatNotice", "publisher")
 
 def sharealike_metadata(spec):
+    if spec.get("id") == OROMO_EDITION:
+        require(spec.get('id') == 'gaz-nocv2022-20250502' and
+                spec.get('language') == 'om-Latn-ET' and
+                spec.get('name') == 'Kitaaba Qulqulluu, Biblica® Hiikkaa Ammayyaa Banamaa Haaraa, Loqoda Dhiʼaa' and
+                spec.get('license') == 'CC-BY-SA-4.0' and
+                spec.get('sourceUrl') == 'https://ebible.org/Scriptures/gaz_vpl.zip' and
+                spec.get('licenseUrl') == 'https://ebible.org/details.php?id=gaz' and
+                spec.get('sourceSha256') == '08046617a2d6bccba3a372a5500cb7daea71f35ebabf0318daa705306cee47b1' and
+                spec.get('sourceArchiveSha256') == '052547fda9bc2768a555809cdf29d179031e51aaea8c6aa17324f228cf0d5829' and
+                spec.get('sourceArchiveBytes') == 4522824 and
+                spec.get('sourceMember') == 'gaz_vpl.txt' and
+                spec.get('sourceBytes') == 4690378 and
+                spec.get('publisher') == 'Biblica, Inc. / eBible.org' and
+                spec.get('expectedVerses') == 31102 and
+                spec.get('blankVerses') == [] and
+                spec.get('sourceRowSha256') == 'd7b70ae6f7e6acd1e23d011fe20ff5e5092287ddc1a8d2ff6cf863a696c7435b' and
+                spec.get('translator') == 'Biblica, Inc.' and
+                spec.get('contributor') == 'Biblica, Inc.' and
+                spec.get('sourceXmlMember') == 'gaz_vpl.xml' and
+                spec.get('sourceXmlSha256') == '5af178b293863a8e136cded6e46843123cefbd3d5a2746053931bbbc2d766309' and
+                spec.get('sourceNoticeMember') == 'gaz_about.htm' and
+                spec.get('sourceNoticeSha256') == 'e0587f9f0b6394afb26bd0f30733070013cf88553a38479893d8e987b015083b' and
+                spec.get('licenseDeed') == 'https://creativecommons.org/licenses/by-sa/4.0/' and
+                spec.get('copyright') == 'Copyright © 2022 by Biblica, Inc.' and
+                spec.get('attribution') == 'Biblica® Hiikkaa Ammayyaa Banamaa Haaraa™, Loqoda Dhiʼaa (Biblica® Open New Oromo Contemporary Version™, Western); translation by Biblica, Inc. Mirgi seeraan eegama © 2022 Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.' and
+                spec.get('formatNotice') == 'Canon-only publisher VPL text converted to JSON and gzip; no verse wording, punctuation, editorial brackets or numbering changed. Matthew 2:5–6 is one original combined verse record, represented once with its ending number; range attested by official VPL XML and USFX. All redistributed text assets and their format conversion are offered under CC BY-SA 4.0. Publisher mark retained only in original-source identification; no images, audio or trademark rights are granted. No endorsement implied.' and
+                spec.get('sourceRange') == {'bookId': 'MAT', 'chapter': 2, 'verse': 5, 'verseEnd': 6, 'textSha256': '1a75df136ff62859940d36037ab402ec4c71b05059f620e305ee66e989112aac'} and
+                spec.get('sourceRangeUrl') == 'https://ebible.org/Scriptures/gaz_usfx.zip' and
+                spec.get('sourceRangeArchiveBytes') == 1692440 and
+                spec.get('sourceRangeArchiveSha256') == '58dd57a94710dabbf309753b5f39ee503e7e96819bc41bb4953d100d8b4512b4' and
+                spec.get('sourceRangeMember') == 'gaz_usfx.xml' and
+                spec.get('sourceRangeMemberBytes') == 6692223 and
+                spec.get('sourceRangeMemberSha256') == 'ed2b05b3d5844893e5596f5ca914c5b0019ea3f672967ca6a05ccfa4e16edecf',
+                "unreviewed Western Oromo ShareAlike edition or source range")
+        return {key:spec[key] for key in SHAREALIKE_METADATA}
     if spec.get("id") == "nya-occl2016-20250520":
         require(spec.get("license") == "CC-BY-SA-4.0" and
                 spec.get("language") == "ny-MW" and
@@ -277,7 +315,14 @@ def read_pinned_source(archive, spec):
 
 
 def _validate_vpl_omission(spec):
-    """Only this publisher-pinned edition can declare the known absent verse."""
+    """Only the publisher-pinned editions can declare reviewed omissions/ranges."""
+    if spec.get("id") == OROMO_EDITION:
+        require("missingVerseIds" not in spec and
+                spec.get("sourceRange") == {"bookId":"MAT","chapter":2,"verse":5,"verseEnd":6,
+                  "textSha256":"1a75df136ff62859940d36037ab402ec4c71b05059f620e305ee66e989112aac"},
+                "unexpected Western Oromo source range")
+    else:
+        require("sourceRange" not in spec, "unreviewed source range")
     if spec.get("id") == CEBUANO_EDITION:
         require(spec.get("missingVerseIds") == ["MAT 23:14"],
                 "unexpected Cebuano omitted verse inventory")
@@ -294,6 +339,7 @@ def parse_vpl(data, spec, canon=None):
     """Preserve the exact VPL text after its reference separator, including blank rows."""
     cebuano = _validate_vpl_omission(spec)
     yoruba = spec.get("id") == YORUBA_EDITION
+    oromo = spec.get("id") == OROMO_EDITION
     canon = canon or tuple(zip(SOURCE_IDS, CHAPTER_COUNTS))
     expected = [(book, chapter) for book, last in canon for chapter in range(1, last + 1)]
     chapters = {}
@@ -311,7 +357,11 @@ def parse_vpl(data, spec, canon=None):
                     and expected[len(chapters)] == key, f"out-of-order/unexpected chapter {key}")
             chapters[key] = []
             previous = key
-        if cebuano and key == ("MAT", 23):
+        if oromo and key == ("MAT", 2):
+            index = len(chapters[key])
+            require(index < len(OROMO_MAT2_IDS) and verse == OROMO_MAT2_IDS[index],
+                    "Western Oromo Matthew 2 must preserve the publisher's combined 5–6 record")
+        elif cebuano and key == ("MAT", 23):
             index = len(chapters[key])
             require(index < len(CEBUANO_MAT23_IDS) and verse == CEBUANO_MAT23_IDS[index],
                     "Cebuano Matthew 23 must preserve publisher verse numbering without verse 14")
@@ -325,7 +375,11 @@ def parse_vpl(data, spec, canon=None):
         require(not content or content.strip() == content, f"unexpected surrounding whitespace {key}")
         if not content:
             blank.append(f"{book} {chapter}:{verse}")
-        chapters[key].append({"verse": verse, "text": content})
+        row = {"verse": verse, "text": content}
+        if oromo and key == ("MAT", 2) and verse == 5:
+            require(sha(content.encode()) == spec["sourceRange"]["textSha256"], "Western Oromo combined text differs")
+            row["verseEnd"] = 6
+        chapters[key].append(row)
         verses += 1
     require(list(chapters) == expected, "incomplete canon")
     if cebuano:
@@ -335,6 +389,11 @@ def parse_vpl(data, spec, canon=None):
         actual = {(USFM_IDS[b],c):tuple(row["verse"] for row in rows)
                   for (b,c),rows in chapters.items() if (USFM_IDS[b],c) in YORUBA_CHAPTER_IDS}
         require(actual == YORUBA_CHAPTER_IDS, "incomplete Yoruba omission chapter inventory")
+    if oromo:
+        validate_oromo_range_inventory(chapters)
+        rows = [[USFM_IDS[b],c,row["verse"],row["text"]] for (b,c),values in chapters.items() for row in values]
+        require(sha(json.dumps(rows,ensure_ascii=False,separators=(",",":")).encode()) == spec["sourceRowSha256"],
+                "Western Oromo exact source row inventory differs")
     require(verses == spec["expectedVerses"], "verse count mismatch")
     require(blank == spec["blankVerses"], "unexpected empty verse")
     return chapters
@@ -470,19 +529,79 @@ def read_yoruba_notes(archive, spec, chapters):
     return extract_yoruba_notes(data, chapters, spec["sourceNotesSha256"])
 
 
+def validate_oromo_range_inventory(chapters):
+    records = chapters.get(("MAT", 2), [])
+    require(tuple(row["verse"] for row in records) == OROMO_MAT2_IDS,
+            "incomplete Western Oromo Matthew 2 inventory")
+    ranges = [(b,c,row["verse"],row["verseEnd"]) for (b,c),rows in chapters.items()
+              for row in rows if "verseEnd" in row]
+    require(ranges == [("MAT",2,5,6)], "unexpected Western Oromo range inventory")
+
+
+def oromo_markers(chapters):
+    return [(USFM_IDS[b],c,f"{row['verse']}-{row['verseEnd']}" if "verseEnd" in row else str(row["verse"]))
+            for (b,c),rows in chapters.items() for row in rows]
+
+
+def validate_oromo_xml(raw, chapters):
+    root = ET.fromstring(raw)
+    actual = [(element.get("b"),int(element.get("c")),element.get("v")) for element in root]
+    require(actual == oromo_markers(chapters), "Western Oromo VPL XML range/identity inventory differs")
+    merged = [element for element in root if element.get("v") == "5-6"]
+    require(len(merged) == 1 and "".join(merged[0].itertext()).strip() == chapters[("MAT",2)][4]["text"],
+            "Western Oromo VPL XML combined text differs")
+
+
+def validate_oromo_usfx(raw, chapters):
+    root = ET.fromstring(raw)
+    require(root.tag == "usfx", "unexpected Western Oromo USFX format")
+    books = root.findall("book")
+    require([book.get("id") for book in books] == list(USFM_IDS.values()),
+            "unexpected Western Oromo USFX book inventory")
+    actual = [(v.get("bcv"),v.get("id")) for book in books for v in book.iter("v")]
+    expected = [(f"{b}.{c}.{v.split('-')[0]}",v) for b,c,v in oromo_markers(chapters)]
+    require(actual == expected, "Western Oromo USFX marker/range inventory differs")
+
+
+def verify_oromo_sources(archive, range_archive, spec, chapters):
+    require(range_archive is not None, "Western Oromo requires the pinned independent USFX range archive")
+    with zipfile.ZipFile(archive) as source:
+        for member_key,hash_key in (("sourceXmlMember","sourceXmlSha256"),("sourceNoticeMember","sourceNoticeSha256")):
+            members = [item for item in source.infolist() if item.filename == spec[member_key]]
+            require(len(members) == 1, "Western Oromo VPL evidence missing or duplicated")
+            raw = source.read(members[0])
+            require(sha(raw) == spec[hash_key], "Western Oromo VPL evidence changed")
+            if member_key == "sourceXmlMember":
+                validate_oromo_xml(raw, chapters)
+    require(range_archive.stat().st_size == spec["sourceRangeArchiveBytes"]
+            and sha(range_archive.read_bytes()) == spec["sourceRangeArchiveSha256"],
+            "Western Oromo USFX archive changed")
+    with zipfile.ZipFile(range_archive) as source:
+        members = [item for item in source.infolist() if item.filename == spec["sourceRangeMember"]]
+        require(len(members) == 1 and members[0].file_size == spec["sourceRangeMemberBytes"],
+                "Western Oromo USFX member missing/changed")
+        raw = source.read(members[0])
+    require(sha(raw) == spec["sourceRangeMemberSha256"], "Western Oromo USFX member changed")
+    validate_oromo_usfx(raw, chapters)
+
+
 def put(directory, name, data):
     path = directory / name
     path.write_bytes(data)
     return {"name": name, "bytes": len(data), "sha256": sha(data)}
 
 
-def build(spec, archive, work, source_notes_archive=None):
+def build(spec, archive, work, source_notes_archive=None, source_range_archive=None):
     data = read_pinned_source(archive, spec)
     parser = (parse_bsb if spec.get("sourceFormat") == "bsb-tsv"
               else parse_bpm_core if spec["id"] == "por-bpm-20261008" else parse_vpl)
     chapters = parser(data, spec)
     results = {}
     licensing = sharealike_metadata(spec)
+    if spec["id"] == OROMO_EDITION:
+        verify_oromo_sources(archive, source_range_archive, spec, chapters)
+    else:
+        require(source_range_archive is None, "unreviewed source range archive")
     if spec["id"] == YORUBA_EDITION:
         source_notes = read_yoruba_notes(source_notes_archive, spec, chapters)
     else:
@@ -588,6 +707,7 @@ def main():
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--archive", "--source", dest="archive", type=Path, help="Local exact source archive or TSV")
     parser.add_argument("--notes-archive", type=Path, help="Local exact publisher USFX archive (reviewed Yoruba edition only)")
+    parser.add_argument("--range-archive", type=Path, help="Local exact publisher USFX archive (reviewed Western Oromo edition only)")
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
     spec = load_spec(args.edition)
@@ -609,7 +729,17 @@ def main():
                             "--max-filesize", str(spec["sourceNotesArchiveBytes"]),
                             "--output", str(part), spec["sourceNotesUrl"]], check=True)
             part.replace(notes_archive)
-    results = build(spec, archive, args.work, notes_archive)
+    range_archive = args.range_archive
+    if spec["id"] == OROMO_EDITION and range_archive is None:
+        range_archive = args.work / "source-range.zip"
+        if not range_archive.exists():
+            part = range_archive.with_suffix(".part")
+            subprocess.run(["curl", "--fail", "--location", "--proto", "=https",
+                            "--retry", "4", "--connect-timeout", "20", "--max-time", "180",
+                            "--max-filesize", str(spec["sourceRangeArchiveBytes"]),
+                            "--output", str(part), spec["sourceRangeUrl"]], check=True)
+            part.replace(range_archive)
+    results = build(spec, archive, args.work, notes_archive, range_archive)
     if args.publish:
         publish(spec, args.work, results)
 
