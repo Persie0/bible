@@ -287,12 +287,45 @@ def sharealike_metadata(spec):
     return {key:spec[key] for key in SHAREALIKE_METADATA}
 
 
+def arabic_metadata(spec):
+    require(spec.get('id') == 'arb-vandyck1865-20261222' and
+            spec.get('language') == 'ar' and
+            spec.get('name') == 'الكتاب المقدس باللغة العربية، فان دايك' and
+            spec.get('license') == 'Public Domain' and
+            spec.get('sourceUrl') == 'https://ebible.org/Scriptures/arb-vd_vpl.zip' and
+            spec.get('licenseUrl') == 'https://ebible.org/details.php?id=arb-vd' and
+            spec.get('sourceSha256') == 'd4c5f88685286f43d1bbd406883adda836d7ca2a69febe5af7b0d3c2d5841e93' and
+            spec.get('sourceArchiveSha256') == '2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304' and
+            spec.get('sourceArchiveBytes') == 5269201 and
+            spec.get('sourceMember') == 'arb-vd_vpl.txt' and
+            spec.get('sourceBytes') == 7741224 and
+            spec.get('publisher') == 'eBible.org' and
+            spec.get('expectedVerses') == 31104 and
+            spec.get('blankVerses') == [] and
+            spec.get('sourceRowSha256') == '4948f0c0c0e10b627e5d1e4c25e3ee53aebdb4e389aca3e514b84b8d3a43081c' and
+            spec.get('translator') == 'Syrian Mission (Eli Smith and Cornelius Van Alen Van Dyck)' and
+            spec.get('contributor') == 'American Bible Society' and
+            spec.get('sourceXmlMember') == 'arb-vd_vpl.xml' and
+            spec.get('sourceXmlSha256') == '1d4891b3768636c3c449bb4abfef4c3e7090c8e996e8a15aa2493c436f562c34' and
+            spec.get('sourceNoticeMember') == 'arb-vd_about.htm' and
+            spec.get('sourceNoticeSha256') == '37791b956f1160b48a395359624f53d39969041bc157da6bd948a0e7c970abb4' and
+            spec.get('attribution') == 'Arabic Van Dyck translation of the Holy Bible (1865), translated by the Syrian Mission, contributor American Bible Society; distributed by eBible.org.' and
+            spec.get('formatNotice') == 'Canon-only publisher VPL text converted to JSON and gzip; no verse wording, Arabic diacritics, punctuation or numbering changed. Historical Public Domain text only; no recording or image rights assumed.' and
+            spec.get('sourcePublished') == '1865' and
+            spec.get('sourceFileDate') == '2026-12-22' and
+            spec.get('sourceNoticeDate') == '2026-12-22',
+            "unreviewed Arabic Van Dyck Public Domain edition or source notice")
+    return {key:spec[key] for key in ("attribution","formatNotice","publisher","translator","contributor","sourcePublished","sourceFileDate")}
+
+
 def edition_metadata(spec):
     result = {key: spec[key] for key in ("id", "language", "name", "license",
                                         "sourceUrl", "licenseUrl", "sourceSha256")}
     if "canon" in spec:
         result["canon"] = spec["canon"]
     result.update(sharealike_metadata(spec))
+    if spec.get("id") == "arb-vandyck1865-20261222":
+        result.update(arabic_metadata(spec))
     return result
 
 
@@ -312,6 +345,8 @@ def load_spec(edition):
         raise ValueError(f"unsupported source format: {fmt}")
     require(spec["license"] in ("Public Domain", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0"), "license not allowlisted")
     sharealike_metadata(spec)
+    if edition == "arb-vandyck1865-20261222":
+        arabic_metadata(spec)
     _validate_vpl_omission(spec)
     if edition == CEBUANO_EDITION:
         require(spec["license"] == "CC-BY-SA-4.0"
@@ -419,7 +454,7 @@ def parse_vpl(data, spec, canon=None):
         require(actual == YORUBA_CHAPTER_IDS, "incomplete Yoruba omission chapter inventory")
     if oromo:
         validate_oromo_range_inventory(chapters)
-    if oromo or spec.get("id") == "hat-bsa2023-20261229":
+    if oromo or spec.get("id") in ("hat-bsa2023-20261229", "arb-vandyck1865-20261222"):
         rows = [[USFM_IDS[b],c,row["verse"],row["text"]] for (b,c),values in chapters.items() for row in values]
         require(sha(json.dumps(rows,ensure_ascii=False,separators=(",",":")).encode()) == spec["sourceRowSha256"],
                 "exact source row inventory differs")
@@ -627,6 +662,8 @@ def build(spec, archive, work, source_notes_archive=None, source_range_archive=N
     chapters = parser(data, spec)
     results = {}
     licensing = sharealike_metadata(spec)
+    if spec["id"] == "arb-vandyck1865-20261222":
+        licensing = arabic_metadata(spec)
     if spec["id"] == OROMO_EDITION:
         verify_oromo_sources(archive, source_range_archive, spec, chapters)
     else:
@@ -691,6 +728,8 @@ def draft(spec, section, api, pages, base):
         return found
     part = "Old Testament" if section == "ot" else "New Testament"
     licensing = sharealike_metadata(spec)
+    if spec["id"] == "arb-vandyck1865-20261222":
+        licensing = arabic_metadata(spec)
     notice = "\n".join(licensing.values()) + "\n" if licensing else ""
     return api("POST", base + "/releases", {
         "tag_name": current_tag, "target_commitish": os.environ["GITHUB_SHA"],
