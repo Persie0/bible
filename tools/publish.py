@@ -105,23 +105,46 @@ def api(method,url,payload=None,ctype='application/json'):
         except urllib.error.HTTPError as e:
             status=e.code;headers=e.headers
             if status not in (403,429,500,502,503,504):raise
-            # Upload failures might create an asset. Caller reconciles instead of blindly resubmitting.
-            if method=='POST' and url.startswith('https://uploads.github.com/') and status>=500:raise
+            # An ambiguous write may already have created an asset or draft.
+            # Reconcile the managed inventory on a future run; never replay it blindly.
+            if method=='POST' and status>=500 and (url==BASE+'/releases' or url.startswith('https://uploads.github.com/')):raise
             retry=headers.get('Retry-After')
             if retry is not None: delay=max(1,int(retry))
             elif headers.get('X-RateLimit-Remaining')=='0':delay=max(1,int(headers.get('X-RateLimit-Reset','0'))-int(time.time())+5)
             elif status in (403,429):delay=min(3600,60*2**attempt)
             else:delay=min(60,2**attempt)
             print('GitHub API response',status,'retry after',delay,'seconds',flush=True);time.sleep(delay)
+        except (ConnectionError,TimeoutError,http.client.IncompleteRead,ssl.SSLEOFError,urllib.error.URLError) as error:
+            # GET is read-only. Retry a lost/truncated response, but never infer
+            # that an interrupted POST/PATCH did not commit or retry its write.
+            if method!='GET' or not retryable_transport(error) or attempt>=3:raise
+            delay=2**(attempt+1)
+            print('GitHub GET transport interrupted:',type(error).__name__,f'retrying in {delay}s',flush=True);time.sleep(delay)
     raise RuntimeError('GitHub API retry limit exceeded')
 
 
 def pages(url):
+    # A release embeds its entire asset list (up to 1,000 per release), so
+    # a default 100-release page grows to tens of MB and can be truncated.
+    # Scan all small pages, including authenticated drafts. A tag-only lookup
+    # could miss an existing draft or a duplicate tag on another page.
+    releases=url==BASE+'/releases'
+    size=2 if releases else 100
+    max_pages=250 if releases else 99
     result=[]
-    for page in range(1,100):
-        items=api('GET',url+('?' if '?' not in url else '&')+f'per_page=100&page={page}')
+    seen=set()
+    for page in range(1,max_pages+1):
+        items=api('GET',url+('?' if '?' not in url else '&')+f'per_page={size}&page={page}')
+        require(isinstance(items,list) and len(items)<=size,'invalid paginated response')
+        if releases:
+            for item in items:
+                require(isinstance(item,dict) and type(item.get('id')) is int
+                        and item['id']>0 and isinstance(item.get('tag_name'),str)
+                        and bool(item['tag_name']), 'invalid release inventory')
+                require(item['id'] not in seen,'unstable release inventory')
+                seen.add(item['id'])
         result.extend(items)
-        if len(items)<100:return result
+        if len(items)<size:return result
     raise RuntimeError('unexpectedly large collection')
 
 
