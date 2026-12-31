@@ -1,0 +1,434 @@
+{
+  "source": "https://open.bible/bibles/biblica-open-igbo-contemporary-bible-audio-edition",
+  "observed": "2026-12-31",
+  "publisherRevision": 4,
+  "publisherUpdated": "2023-05-19",
+  "sourceProvider": "Davar Audio Bibles",
+  "publisherAudioCopyright": "Copyright ℗ 2022 by Biblica, Inc.; Davar Partners International; and Hosanna",
+  "publisherTextCopyright": "Copyright © 1980, 1988, 2019, 2020 by Biblica, Inc.",
+  "license": "CC-BY-SA-4.0",
+  "status": "Public publisher links observed in expanded catalog; link content and format not verified. Timing and 3 John direct HTTP GET returned 403; no audio or timing content downloaded.",
+  "books": [
+    {
+      "book": 1,
+      "testament": "ot",
+      "label": "Genesis",
+      "url": "https://api.open.bible/artifactContent/fe3dd2ed-e304-478e-8eb1-be976f944f8a"
+    },
+    {
+      "book": 2,
+      "testament": "ot",
+      "label": "Exodus",
+      "url": "https://api.open.bible/artifactContent/c0f83d7f-547a-4e45-9f0f-08a4a1f3a97a"
+    },
+    {
+      "book": 3,
+      "testament": "ot",
+      "label": "Leviticus",
+      "url": "https://api.open.bible/artifactContent/1562f3c0-9398-44c2-8de8-ddfc8f88037b"
+    },
+    {
+      "book": 4,
+      "testament": "ot",
+      "label": "Numbers",
+      "url": "https://api.open.bible/artifactContent/e1f7108f-7b94-4e95-8b04-196826e66d17"
+    },
+    {
+      "book": 5,
+      "testament": "ot",
+      "label": "Deuteronomy",
+      "url": "https://api.open.bible/artifactContent/b3d22544-77f2-4293-b6af-fb1338cb9015"
+    },
+    {
+      "book": 6,
+      "testament": "ot",
+      "label": "Joshua",
+      "url": "https://api.open.bible/artifactContent/b941768d-de4d-4590-8256-0a9eca419109"
+    },
+    {
+      "book": 7,
+      "testament": "ot",
+      "label": "Judges",
+      "url": "https://api.open.bible/artifactContent/284d12ac-b492-46c2-96ed-01ddc33d3fa8"
+    },
+    {
+      "book": 8,
+      "testament": "ot",
+      "label": "Ruth",
+      "url": "https://api.open.bible/artifactContent/91adf22d-fb2b-4f5d-a28d-4c0214c754c8"
+    },
+    {
+      "book": 9,
+      "testament": "ot",
+      "label": "1 Samuel",
+      "url": "https://api.open.bible/artifactContent/2134d47c-87ed-4243-823f-55d9ecc7b695"
+    },
+    {
+      "book": 10,
+      "testament": "ot",
+      "label": "2 Samuel",
+      "url": "https://api.open.bible/artifactContent/193661b7-7ca2-48f8-a798-db6cc70d2ec8"
+    },
+    {
+      "book": 11,
+      "testament": "ot",
+      "label": "1 Kings",
+      "url": "https://api.open.bible/artifactContent/91787627-d968-4afc-90c5-80f35e45ca2b"
+    },
+    {
+      "book": 12,
+      "testament": "ot",
+      "label": "2 Kings",
+      "url": "https://api.open.bible/artifactContent/fa3cce5e-5452-4be4-811c-b40474552b08"
+    },
+    {
+      "book": 13,
+      "testament": "ot",
+      "label": "1 Chronicles",
+      "url": "https://api.open.bible/artifactContent/1ae65612-5280-4fdb-8367-e1014e0030f4"
+    },
+    {
+      "book": 14,
+      "testament": "ot",
+      "label": "2 Chronicles",
+      "url": "https://api.open.bible/artifactContent/b6066286-18d1-4e50-b2d2-9c8044ee6185"
+    },
+    {
+      "book": 15,
+      "testament": "ot",
+      "label": "Ezra",
+      "url": "https://api.open.bible/artifactContent/c88b9a85-8fd1-4b2e-8fcd-e8408abb0472"
+    },
+    {
+      "book": 16,
+      "testament": "ot",
+      "label": "Nehemiah",
+      "url": "https://api.open.bible/artifactContent/cea41e63-0bf2-4f5a-9eae-ae74a1f6b3a8"
+    },
+    {
+      "book": 17,
+      "testament": "ot",
+      "label": "Esther",
+      "url": "https://api.open.bible/artifactContent/c4d02755-63a9-4bd7-84b6-b03c3cd104aa"
+    },
+    {
+      "book": 18,
+      "testament": "ot",
+      "label": "Job",
+      "url": "https://api.open.bible/artifactContent/93989376-17b0-471a-b74d-c6a08fd1827f"
+    },
+    {
+      "book": 19,
+      "testament": "ot",
+      "label": "Psalms",
+      "url": "https://api.open.bible/artifactContent/367db7ec-810c-4b27-8636-5d69a637e1fa"
+    },
+    {
+      "book": 20,
+      "testament": "ot",
+      "label": "Proverbs",
+      "url": "https://api.open.bible/artifactContent/48564a98-1332-43f6-9b2b-0d02be829541"
+    },
+    {
+      "book": 21,
+      "testament": "ot",
+      "label": "Ecclesiastes",
+      "url": "https://api.open.bible/artifactContent/7f432f4d-4ae8-4002-835c-a1acc89145ad"
+    },
+    {
+      "book": 22,
+      "testament": "ot",
+      "label": "Song of Songs",
+      "url": "https://api.open.bible/artifactContent/1fe8d5ef-0d03-4958-82bd-142e2e018b5a"
+    },
+    {
+      "book": 23,
+      "testament": "ot",
+      "label": "Isaiah",
+      "url": "https://api.open.bible/artifactContent/ad91bd6b-7304-4759-b244-4e277bcd5e6e"
+    },
+    {
+      "book": 24,
+      "testament": "ot",
+      "label": "Jeremiah",
+      "url": "https://api.open.bible/artifactContent/12036c58-fba8-44f3-b58b-8ac02f39e47e"
+    },
+    {
+      "book": 25,
+      "testament": "ot",
+      "label": "Lamentations",
+      "url": "https://api.open.bible/artifactContent/fb2c6df5-33e3-4986-8a59-e071e5735f80"
+    },
+    {
+      "book": 26,
+      "testament": "ot",
+      "label": "Ezekiel",
+      "url": "https://api.open.bible/artifactContent/b162933e-1a4a-473f-ba6b-05a57637aa53"
+    },
+    {
+      "book": 27,
+      "testament": "ot",
+      "label": "Daniel",
+      "url": "https://api.open.bible/artifactContent/0b008753-4d81-4faf-a973-e3d07305683e"
+    },
+    {
+      "book": 28,
+      "testament": "ot",
+      "label": "Hosea",
+      "url": "https://api.open.bible/artifactContent/449a762d-1828-4c46-b406-b3ce77d488d4"
+    },
+    {
+      "book": 29,
+      "testament": "ot",
+      "label": "Joel",
+      "url": "https://api.open.bible/artifactContent/067d5188-fc05-42de-89a9-c2d3ddd2e698"
+    },
+    {
+      "book": 30,
+      "testament": "ot",
+      "label": "Amos",
+      "url": "https://api.open.bible/artifactContent/9a8d209d-6441-4d46-a707-1949c2745133"
+    },
+    {
+      "book": 31,
+      "testament": "ot",
+      "label": "Obadiah",
+      "url": "https://api.open.bible/artifactContent/4b122e97-0e1a-4883-8938-2cb05804bbea"
+    },
+    {
+      "book": 32,
+      "testament": "ot",
+      "label": "Jonah",
+      "url": "https://api.open.bible/artifactContent/d6c7b993-3bdd-4201-96e7-4f642093be2d"
+    },
+    {
+      "book": 33,
+      "testament": "ot",
+      "label": "Micah",
+      "url": "https://api.open.bible/artifactContent/56d9cffd-92f4-4995-858b-3caa9aa12456"
+    },
+    {
+      "book": 34,
+      "testament": "ot",
+      "label": "Nahum",
+      "url": "https://api.open.bible/artifactContent/d83f1985-5693-4030-8df0-4fd3d82dd6df"
+    },
+    {
+      "book": 35,
+      "testament": "ot",
+      "label": "Habakkuk",
+      "url": "https://api.open.bible/artifactContent/9c84155b-eed3-4554-a946-f149f4e5424e"
+    },
+    {
+      "book": 36,
+      "testament": "ot",
+      "label": "Zephaniah",
+      "url": "https://api.open.bible/artifactContent/c0af49cd-a157-4b80-9f00-3d7227482f2c"
+    },
+    {
+      "book": 37,
+      "testament": "ot",
+      "label": "Haggai",
+      "url": "https://api.open.bible/artifactContent/7aab035c-7d19-4e70-8a66-cd06ea7c7d0f"
+    },
+    {
+      "book": 38,
+      "testament": "ot",
+      "label": "Zechariah",
+      "url": "https://api.open.bible/artifactContent/5b1f3487-a319-45a8-a7d6-103d085e3ebb"
+    },
+    {
+      "book": 39,
+      "testament": "ot",
+      "label": "Malachi",
+      "url": "https://api.open.bible/artifactContent/90e097fb-26ef-4dca-bf9f-8c932223b371"
+    },
+    {
+      "book": 40,
+      "testament": "nt",
+      "label": "Matthew",
+      "url": "https://api.open.bible/artifactContent/21ed4e77-1c1c-43fa-a6a2-e706a6861a40"
+    },
+    {
+      "book": 41,
+      "testament": "nt",
+      "label": "Mark",
+      "url": "https://api.open.bible/artifactContent/fd4ae874-daaf-4134-91aa-48fff9e68e88"
+    },
+    {
+      "book": 42,
+      "testament": "nt",
+      "label": "Luke",
+      "url": "https://api.open.bible/artifactContent/67decd56-5b88-4534-ace3-9163d6226606"
+    },
+    {
+      "book": 43,
+      "testament": "nt",
+      "label": "John",
+      "url": "https://api.open.bible/artifactContent/8d85ab89-f017-4059-a6a3-1d498023d7a5"
+    },
+    {
+      "book": 44,
+      "testament": "nt",
+      "label": "Acts",
+      "url": "https://api.open.bible/artifactContent/f3123a59-0402-49a9-871f-8f7af3b4b119"
+    },
+    {
+      "book": 45,
+      "testament": "nt",
+      "label": "Romans",
+      "url": "https://api.open.bible/artifactContent/4b73e83e-4c30-4052-9c40-b0bf6c8550e9"
+    },
+    {
+      "book": 46,
+      "testament": "nt",
+      "label": "1 Corinthians",
+      "url": "https://api.open.bible/artifactContent/84bb42fd-7b2e-4229-8b71-086a8e8396f5"
+    },
+    {
+      "book": 47,
+      "testament": "nt",
+      "label": "2 Corinthians",
+      "url": "https://api.open.bible/artifactContent/4f3fda03-33e6-4e97-8d39-2d815536f48a"
+    },
+    {
+      "book": 48,
+      "testament": "nt",
+      "label": "Galatians",
+      "url": "https://api.open.bible/artifactContent/8117ad96-82bc-4398-9ebc-324e05c4cb24"
+    },
+    {
+      "book": 49,
+      "testament": "nt",
+      "label": "Ephesians",
+      "url": "https://api.open.bible/artifactContent/af6c8a7a-a799-4360-84eb-66cae020f966"
+    },
+    {
+      "book": 50,
+      "testament": "nt",
+      "label": "Philippians",
+      "url": "https://api.open.bible/artifactContent/bf92943d-7bb4-49b0-86df-4861ec031d4c"
+    },
+    {
+      "book": 51,
+      "testament": "nt",
+      "label": "Colossians",
+      "url": "https://api.open.bible/artifactContent/a55cd354-fc8f-4668-9e14-9b30b823cd20"
+    },
+    {
+      "book": 52,
+      "testament": "nt",
+      "label": "1 Thessalonians",
+      "url": "https://api.open.bible/artifactContent/0aa615e5-1654-466f-9be5-2ddfef304373"
+    },
+    {
+      "book": 53,
+      "testament": "nt",
+      "label": "2 Thessalonians",
+      "url": "https://api.open.bible/artifactContent/14e9ad42-58f2-4cf2-b6ea-ae9fa8b04c6b"
+    },
+    {
+      "book": 54,
+      "testament": "nt",
+      "label": "1 Timothy",
+      "url": "https://api.open.bible/artifactContent/2065149f-f8d0-4ef9-a42b-4de0fc3d4cf6"
+    },
+    {
+      "book": 55,
+      "testament": "nt",
+      "label": "2 Timothy",
+      "url": "https://api.open.bible/artifactContent/19fb3ff8-b28a-4630-b08e-18b8d155feee"
+    },
+    {
+      "book": 56,
+      "testament": "nt",
+      "label": "Titus",
+      "url": "https://api.open.bible/artifactContent/2ec5b958-c3af-4a66-9629-fe3acf5d3041"
+    },
+    {
+      "book": 57,
+      "testament": "nt",
+      "label": "Philemon",
+      "url": "https://api.open.bible/artifactContent/7ea8b24c-0887-4256-b28d-296c43af3acd"
+    },
+    {
+      "book": 58,
+      "testament": "nt",
+      "label": "Hebrews",
+      "url": "https://api.open.bible/artifactContent/3d049557-75a3-4eec-b0ca-65ae69b3f85f"
+    },
+    {
+      "book": 59,
+      "testament": "nt",
+      "label": "James",
+      "url": "https://api.open.bible/artifactContent/d643ebcc-0840-40a4-affb-197a5326d5c3"
+    },
+    {
+      "book": 60,
+      "testament": "nt",
+      "label": "1 Peter",
+      "url": "https://api.open.bible/artifactContent/a96429bb-4686-4f0a-a365-b07ad5cdeb53"
+    },
+    {
+      "book": 61,
+      "testament": "nt",
+      "label": "2 Peter",
+      "url": "https://api.open.bible/artifactContent/39e3b33d-2d13-4d16-8f33-aefa522c150b"
+    },
+    {
+      "book": 62,
+      "testament": "nt",
+      "label": "1 John",
+      "url": "https://api.open.bible/artifactContent/27c8d846-84c0-4a7b-b9af-964933acefee"
+    },
+    {
+      "book": 63,
+      "testament": "nt",
+      "label": "2 John",
+      "url": "https://api.open.bible/artifactContent/da9dd882-f991-4226-b862-afd2d04f2e8f"
+    },
+    {
+      "book": 64,
+      "testament": "nt",
+      "label": "3 John",
+      "url": "https://api.open.bible/artifactContent/f9ea08a7-9080-40ab-aae6-542e0d292c47"
+    },
+    {
+      "book": 65,
+      "testament": "nt",
+      "label": "Jude",
+      "url": "https://api.open.bible/artifactContent/584023da-5300-44db-a5fc-bdf63660ac83"
+    },
+    {
+      "book": 66,
+      "testament": "nt",
+      "label": "Revelation",
+      "url": "https://api.open.bible/artifactContent/d264a736-f441-4677-b94e-b9d45c90c53c"
+    }
+  ],
+  "timing": {
+    "label": "Biblica® Open Igbo Contemporary Bible™, Audio Edition — Timing 1",
+    "url": "https://api.open.bible/artifactContent/046da695-63ca-4033-a7dd-3644de0c3bf7",
+    "status": "HTTP 403 on direct request"
+  },
+  "accessChecks": [
+    {
+      "kind": "timing",
+      "url": "https://api.open.bible/artifactContent/046da695-63ca-4033-a7dd-3644de0c3bf7",
+      "requestedUtc": "2026-12-31T07:48:51Z",
+      "httpStatus": 403,
+      "contentType": "text/html; charset=UTF-8",
+      "downloadedBytes": 0
+    },
+    {
+      "kind": "book",
+      "book": 64,
+      "label": "3 John",
+      "url": "https://api.open.bible/artifactContent/f9ea08a7-9080-40ab-aae6-542e0d292c47",
+      "requestedUtc": "2026-12-31T07:48:55Z",
+      "httpStatus": 403,
+      "contentType": "text/html; charset=UTF-8",
+      "downloadedBytes": 0
+    }
+  ]
+}
