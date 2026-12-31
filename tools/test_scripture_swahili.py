@@ -1,0 +1,62 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import gzip
+
+import scripture_text as s
+import scripture_offline_bundle as f
+
+EDITION = "swh-neno2015-20250521"
+
+class SwahiliTextTests(unittest.TestCase):
+    def test_exact_published_edition_and_licenses(self):
+        spec = s.load_spec(EDITION)
+        self.assertEqual(spec['language'], 'sw')
+        self.assertEqual(spec['sourcePublished'], '2015')
+        self.assertEqual(spec['sourceDigitizationDate'], '2025-05-21')
+        self.assertEqual(spec['expectedVerses'], 31103)
+        self.assertEqual(spec['blankVerses'], [])
+        self.assertEqual(spec['license'], 'CC-BY-SA-4.0')
+        meta = s.edition_metadata(spec)
+        self.assertEqual(meta['licenseDeed'], 'https://creativecommons.org/licenses/by-sa/4.0/')
+        self.assertIn('Copyright © 1984, 1989, 2009, 2015 Biblica, Inc.', meta['copyright'])
+        self.assertIn('no verse wording, punctuation or numbering changed', meta['formatNotice'])
+        for k in s.SHAREALIKE_METADATA:
+            with self.subTest(key=k), self.assertRaises(ValueError):
+                s.sharealike_metadata({**spec,k:'unreviewed'})
+        with self.assertRaises(ValueError):s.sharealike_metadata({**spec,'id':'other-edition'})
+
+    def test_preserve_exact_swahili_brackets_and_typography(self):
+        raw = 'GEN 1:1 Hapo mwanzo Mungu aliumba mbingu na dunia.\nGEN 1:2 [Mungu]  “Neno”\n'.encode()
+        parsed = s.parse_vpl(raw,{'expectedVerses':2,'blankVerses':[]},canon=(('GEN',1),))
+        self.assertEqual(parsed[('GEN',1)][1],{'verse':2,'text':'[Mungu]  “Neno”'})
+        with self.assertRaises(ValueError):
+            s.parse_vpl(raw.replace(b'1:2',b'1:3'),{'expectedVerses':2,'blankVerses':[]},canon=(('GEN',1),))
+
+    def test_manifest_and_standalone_chapter_embed_sharealike_notice(self):
+        spec = s.load_spec(EDITION);spec.pop('manifestSha256')
+        fake = {('GEN',1):[{'verse':1,'text':'Neno [Mungu]'}],('MAT',1):[{'verse':1,'text':'Yesu'}]}
+        with tempfile.TemporaryDirectory() as d:
+            work=Path(d)/'work';bundle=Path(d)/'bundle'
+            with patch.object(s,'read_pinned_source',return_value=b''),patch.object(s,'parse_vpl',return_value=fake),patch.object(s,'COUNTS',{'ot':1,'nt':1}):
+                s.build(spec,Path(d)/'source',work)
+            with patch.object(f,'load_spec',return_value=spec),patch.object(f,'COUNTS',{'ot':1,'nt':1}):f.bundle(EDITION,work,bundle)
+            name=f'{EDITION}_01_001.json';chapter=json.loads((work/'ot'/name).read_bytes());manifest=json.loads((work/'ot/chapters.json').read_bytes());data=json.loads(gzip.decompress((bundle/f'{EDITION}-ot.json.gz').read_bytes()))
+            self.assertEqual(chapter['verses'],fake[('GEN',1)])
+            self.assertEqual(chapter['license']['id'],'CC-BY-SA-4.0')
+            self.assertEqual(chapter['license']['sourceUrl'],spec['sourceUrl'])
+            for k in s.SHAREALIKE_METADATA:
+                self.assertEqual(chapter['license'][k],spec[k]);self.assertEqual(manifest['edition'][k],spec[k])
+            self.assertEqual(data[name].encode(),(work/'ot'/name).read_bytes())
+
+    def test_draft_release_has_sharealike_attribution(self):
+        spec=s.load_spec(EDITION);calls=[]
+        def api(method,url,payload):calls.append(payload);return {'id':1,'draft':True}
+        with patch.dict('os.environ',{'GITHUB_SHA':'test'}):s.draft(spec,'ot',api,lambda url:[],'https://api.github.com/repos/Persie0/bible')
+        body=calls[0]['body']
+        self.assertIn(spec['copyright'],body);self.assertIn(spec['attribution'],body);self.assertIn(spec['licenseDeed'],body);self.assertIn(spec['formatNotice'],body)
+        self.assertIn('No prerecorded audio or timing',body)
+
+if __name__=='__main__':unittest.main()
