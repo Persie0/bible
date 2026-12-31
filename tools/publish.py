@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify official chapter archives, encode speech MP3s, publish two complete releases."""
-import argparse, concurrent.futures, hashlib, json, os, pathlib, re, subprocess, time, urllib.error, urllib.parse, urllib.request, zipfile
+import argparse, concurrent.futures, hashlib, http.client, json, os, pathlib, re, ssl, subprocess, time, urllib.error, urllib.parse, urllib.request, zipfile
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 REPO='Persie0/bible'
@@ -140,19 +140,33 @@ def draft(section):
     return api('POST',BASE+'/releases',{'tag_name':tag,'target_commitish':os.environ['GITHUB_SHA'],'name':name,'body':notes,'draft':True,'prerelease':False})
 
 
-def upload_all(section,release,records,work):
+def upload_all(section,release,records,work,*,strict_transport=False):
     asset_url=BASE+f'/releases/{release["id"]}/assets'; expected={r['name']:r for r in records}
-    assets={a['name']:a for a in pages(asset_url)}
+    def inventory():
+        listed=pages(asset_url)
+        assets={a['name']:a for a in listed}
+        if strict_transport:require(len(assets)==len(listed),'duplicate remote asset names')
+        return assets
+    if strict_transport:require(len(expected)==len(records),'duplicate expected asset names')
+    assets=inventory()
     require(set(assets)<=set(expected),'unexpected pre-existing release assets')
+    if strict_transport:
+        for name,existing in assets.items():
+            if asset_matches(existing,expected[name]):continue
+            require(release['draft'],'published release does not match; refusing mutation')
+            require(existing.get('state')=='starter' and existing.get('size')==0,'preexisting asset differs: '+name)
+            require(type(existing.get('size')) is int and type(existing.get('id')) is int
+                    and existing['id']>0,'unverified starter identity: '+name)
     for i,rec in enumerate(records,1):
         name=rec['name'];existing=assets.get(name)
         if existing and asset_matches(existing,rec):continue
         require(release['draft'],'published release does not match; refusing mutation')
-        if existing:
-            require(existing.get('state')=='starter' and existing.get('size',0)==0,'preexisting asset differs: '+name)
-            api('DELETE',BASE+f'/releases/assets/{existing["id"]}')
         path=work/section/name
-        require(sha(path)==rec['sha256'],'local file changed')
+        if strict_transport:require(sha(path)==rec['sha256'] and path.stat().st_size==rec['bytes'],'local file changed')
+        if existing:
+            require(existing.get('state')=='starter' and existing.get('size',None if strict_transport else 0)==0,'preexisting asset differs: '+name)
+            api('DELETE',BASE+f'/releases/assets/{existing["id"]}')
+        if not strict_transport:require(sha(path)==rec['sha256'],'local file changed')
         upload_url=release['upload_url'].split('{')[0]+'?'+urllib.parse.urlencode({'name':name})
         for attempt in range(6):
             try:
@@ -160,6 +174,9 @@ def upload_all(section,release,records,work):
                 require(asset_matches(uploaded,rec),'upload digest or size mismatch: '+name)
                 break
             except (urllib.error.HTTPError,urllib.error.URLError,TimeoutError) as e:
+                # Strict callers must refresh release identity and permissions
+                # before relisting, retrying or removing a starter.
+                if strict_transport:raise
                 # Reconcile a possible committed asset after an ambiguous error, then retry only absent/starter entries.
                 fresh={a['name']:a for a in pages(asset_url)}.get(name)
                 if fresh and asset_matches(fresh,rec):break
@@ -170,9 +187,49 @@ def upload_all(section,release,records,work):
                 time.sleep(min(60,2**(attempt+1)))
         time.sleep(1.5)
         if i%25==0 or i==len(records): print(f'{section}: uploaded {i}/{len(records)} individual assets',flush=True)
-    assets={a['name']:a for a in pages(asset_url)}
+    assets=inventory()
     require(set(assets)==set(expected) and all(asset_matches(assets[n],rec) for n,rec in expected.items()),'release assets failed integrity check')
     print(section,'verified',len(assets),'assets against SHA256 and byte lengths',flush=True)
+
+
+# A missing response does not imply a failed POST. Restart the entire asset
+# reconciler with refreshed release identity/permissions; never blindly repost.
+UPLOAD_PASSES = 4
+TRANSPORT_ERRORS = (ConnectionError, TimeoutError, http.client.RemoteDisconnected,
+                    http.client.IncompleteRead, ssl.SSLEOFError)
+
+
+def retryable_transport(error):
+    return (isinstance(error, TRANSPORT_ERRORS)
+            or (isinstance(error, urllib.error.URLError)
+                and not isinstance(error, urllib.error.HTTPError)
+                and isinstance(error.reason, TRANSPORT_ERRORS)))
+
+
+def refresh_managed_release(release, expected_tag, marker):
+    ident=release.get('id'); upload_url=release.get('upload_url')
+    require(type(ident) is int and ident>0 and isinstance(upload_url,str)
+            and upload_url.split('{')[0]==f'https://uploads.github.com/repos/{REPO}/releases/{ident}/assets'
+            and release.get('tag_name')==expected_tag and marker in (release.get('body') or '')
+            and isinstance(release.get('draft'),bool), 'release identity changed during upload recovery')
+    current=api('GET',BASE+f'/releases/{ident}')
+    require(current.get('id')==ident and current.get('tag_name')==expected_tag
+            and marker in (current.get('body') or '') and current.get('upload_url')==upload_url
+            and isinstance(current.get('draft'),bool), 'release identity changed during upload recovery')
+    return current
+
+
+def upload_reconciled(section,release,records,work,*,expected_tag,marker):
+    for attempt in range(UPLOAD_PASSES):
+        try:
+            current=refresh_managed_release(release,expected_tag,marker)
+            upload_all(section,current,records,work,strict_transport=True)
+            return current
+        except (ConnectionError,TimeoutError,http.client.IncompleteRead,ssl.SSLEOFError,urllib.error.URLError) as error:
+            if not retryable_transport(error) or attempt+1==UPLOAD_PASSES:raise
+            delay=2**(attempt+1)
+            print(section,'upload transport interrupted:',type(error).__name__,f'reconciling draft again in {delay}s',flush=True)
+            time.sleep(delay)
 
 
 def main():
