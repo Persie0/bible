@@ -63,11 +63,26 @@ def tag(spec, section):
 # Reviewed, edition-specific ShareAlike notice. Include it in both the
 # manifest and each standalone chapter, without altering verse text.
 SHAREALIKE_EDITION = "swh-neno2015-20250521"
+CEBUANO_EDITION = "ceb-ulb2019-20200608"
+CEBUANO_MAT23_IDS = tuple(range(1, 14)) + tuple(range(15, 40))
 SHAREALIKE_METADATA = ("copyright", "attribution", "licenseDeed", "formatNotice", "publisher")
 
 def sharealike_metadata(spec):
     if spec.get("license") != "CC-BY-SA-4.0":
         return {}
+    if spec.get("id") == CEBUANO_EDITION:
+        require(spec.get("language") == "ceb-PH" and
+                spec.get("name") == "Balaan nga Bibliya" and
+                spec.get("sourceUrl") == "https://ebible.org/Scriptures/cebulb_vpl.zip" and
+                spec.get("licenseUrl") == "https://ebible.org/details.php?id=cebulb" and
+                spec.get("licenseDeed") == "https://creativecommons.org/licenses/by-sa/4.0/" and
+                spec.get("copyright") == "Copyright © 2019 Door43 World Missions Community" and
+                spec.get("publisher") == "Door43 World Missions Community / eBible.org" and
+                spec.get("attribution") == "Balaan nga Bibliya (Unlocked Literal Bible in the Cebuano language of the Republic of the Philippines); translation by Door43 World Missions Community (https://door43.org/). Contributors: Aida Espelita, Aira Amaran, Alma Mae Llorca, Amelina Emboc, Analine Tanog, Bernaly Mansiwagan, Carwelene Amper, Chally Lou Lacaran, Charity Guinita, Dan Bongcalas, Darryl Lasquite, Divine Grace Leparto, Elsie Lacubay, Ernilyn Balindong, Gem Lalaan, Helen Thundas, Jerome Resomadero, Jeryl Tumundog, Johnny Ray Lumawan, Loreto Socias Jr., Luthero Pulao Jr., Lymae Belle Ednalgan, Marilyn Lay-um, Mark Kevin Atab, Marth Anthony Atab, Miracle Marcojos, Molly, Noel Dalumatao, Rico Barrios, Ricky Mansabid, Romeo Lumasay, Roselle Lay-um, Steven Lubosan, Jeffrey, Johanna, Junette, Benny, and Racquel. Distributed by eBible.org." and
+                spec.get("formatNotice") == "Canon-only publisher VPL text converted to JSON and gzip; no verse wording, punctuation, editorial brackets or numbering changed. Verse 14 is absent from this edition (Matthew 23). All redistributed text assets and their format conversion are offered under CC BY-SA 4.0. No images, audio or trademark rights are granted. No endorsement implied." and
+                spec.get("contributor") == "Aida Espelita, Aira Amaran, Alma Mae Llorca, Amelina Emboc, Analine Tanog, Bernaly Mansiwagan, Carwelene Amper, Chally Lou Lacaran, Charity Guinita, Dan Bongcalas, Darryl Lasquite, Divine Grace Leparto, Elsie Lacubay, Ernilyn Balindong, Gem Lalaan, Helen Thundas, Jerome Resomadero, Jeryl Tumundog, Johnny Ray Lumawan, Loreto Socias Jr., Luthero Pulao Jr., Lymae Belle Ednalgan, Marilyn Lay-um, Mark Kevin Atab, Marth Anthony Atab, Miracle Marcojos, Molly, Noel Dalumatao, Rico Barrios, Ricky Mansabid, Romeo Lumasay, Roselle Lay-um, Steven Lubosan, Jeffrey, Johanna, Junette, Benny, and Racquel",
+                "unreviewed Cebuano ShareAlike edition or copyright notice")
+        return {key:spec[key] for key in SHAREALIKE_METADATA}
     if spec.get("id") == "mal-satyavedapustakam2015-20250512":
         require(spec.get("language") == "ml-IN" and
                 spec.get("name") == "മലയാളം സത്യവേദപുസ്തകം 1910 - പരിഷ്കരിച്ച പതിപ്പ്, സമകാലിക ലിപിയിൽ" and
@@ -129,6 +144,13 @@ def load_spec(edition):
         raise ValueError(f"unsupported source format: {fmt}")
     require(spec["license"] in ("Public Domain", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0"), "license not allowlisted")
     sharealike_metadata(spec)
+    _validate_vpl_omission(spec)
+    if edition == CEBUANO_EDITION:
+        require(spec["license"] == "CC-BY-SA-4.0"
+                and spec["sourceSha256"] == "d60ffb97d0d5816d00396c62812ec469bf7d9880de41ed392c6d8a9254661509"
+                and spec.get("sourceArchiveSha256") == "c346a2fbf00575879cde2a38cee60446623ce6c642d40f7166cd536e62759676"
+                and spec["expectedVerses"] == 31103 and spec["blankVerses"] == [],
+                "unreviewed Cebuano source or verse inventory")
     require(re.fullmatch(r"[0-9a-f]{64}", spec["sourceSha256"]), "invalid source hash")
     require(0 < spec["sourceBytes"] < 100_000_000, "invalid source size")
     return spec
@@ -152,8 +174,19 @@ def read_pinned_source(archive, spec):
     return data
 
 
+def _validate_vpl_omission(spec):
+    """Only this publisher-pinned edition can declare the known absent verse."""
+    if spec.get("id") == CEBUANO_EDITION:
+        require(spec.get("missingVerseIds") == ["MAT 23:14"],
+                "unexpected Cebuano omitted verse inventory")
+        return True
+    require("missingVerseIds" not in spec, "unreviewed omitted verse inventory")
+    return False
+
+
 def parse_vpl(data, spec, canon=None):
     """Preserve the exact VPL text after its reference separator, including blank rows."""
+    cebuano = _validate_vpl_omission(spec)
     canon = canon or tuple(zip(SOURCE_IDS, CHAPTER_COUNTS))
     expected = [(book, chapter) for book, last in canon for chapter in range(1, last + 1)]
     chapters = {}
@@ -171,13 +204,21 @@ def parse_vpl(data, spec, canon=None):
                     and expected[len(chapters)] == key, f"out-of-order/unexpected chapter {key}")
             chapters[key] = []
             previous = key
-        require(verse == len(chapters[key]) + 1, f"gap or duplicate verse in {key}")
+        if cebuano and key == ("MAT", 23):
+            index = len(chapters[key])
+            require(index < len(CEBUANO_MAT23_IDS) and verse == CEBUANO_MAT23_IDS[index],
+                    "Cebuano Matthew 23 must preserve publisher verse numbering without verse 14")
+        else:
+            require(verse == len(chapters[key]) + 1, f"gap or duplicate verse in {key}")
         require(not content or content.strip() == content, f"unexpected surrounding whitespace {key}")
         if not content:
             blank.append(f"{book} {chapter}:{verse}")
         chapters[key].append({"verse": verse, "text": content})
         verses += 1
     require(list(chapters) == expected, "incomplete canon")
+    if cebuano:
+        require(tuple(row["verse"] for row in chapters.get(("MAT", 23), ())) == CEBUANO_MAT23_IDS,
+                "incomplete Cebuano Matthew 23 source inventory")
     require(verses == spec["expectedVerses"], "verse count mismatch")
     require(blank == spec["blankVerses"], "unexpected empty verse")
     return chapters
