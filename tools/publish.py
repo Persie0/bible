@@ -96,6 +96,9 @@ def build(section,spec,work):
 def api(method,url,payload=None,ctype='application/json'):
     require(url.startswith(BASE+'/') or url==BASE or url.startswith(f'https://uploads.github.com/repos/{REPO}/releases/'),'not the target release API')
     headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':ctype,'User-Agent':'Persie0-bible-release'}
+    if method=='GET' and url.startswith(BASE+'/releases?'):
+        # Avoid serving an old page after a preceding run created a draft.
+        headers['Cache-Control']='no-cache'
     if payload is not None and not isinstance(payload,bytes):payload=json.dumps(payload).encode()
     req=urllib.request.Request(url,data=payload,headers=headers,method=method)
     for attempt in range(10):
@@ -123,7 +126,25 @@ def api(method,url,payload=None,ctype='application/json'):
     raise RuntimeError('GitHub API retry limit exceeded')
 
 
+class UnstableReleaseInventory(ValueError):
+    pass
+
+
 def pages(url):
+    # An offset-paged release inventory can shift if a draft was just added.
+    # Discard the whole partial scan, not just its duplicated page, and
+    # retry from page 1. Never silently deduplicate or infer missing tags.
+    for attempt in range(4):
+        try:
+            return page_scan(url)
+        except UnstableReleaseInventory:
+            if attempt==3:raise
+            delay=2**(attempt+1)
+            print('Unstable release inventory; restarting complete scan in',delay,'seconds',flush=True)
+            time.sleep(delay)
+
+
+def page_scan(url):
     # A release embeds its entire asset list (up to 1,000 per release), so
     # a default 100-release page grows to tens of MB and can be truncated.
     # Scan all small pages, including authenticated drafts. A tag-only lookup
@@ -141,7 +162,7 @@ def pages(url):
                 require(isinstance(item,dict) and type(item.get('id')) is int
                         and item['id']>0 and isinstance(item.get('tag_name'),str)
                         and bool(item['tag_name']), 'invalid release inventory')
-                require(item['id'] not in seen,'unstable release inventory')
+                if item['id'] in seen:raise UnstableReleaseInventory('unstable release inventory')
                 seen.add(item['id'])
         result.extend(items)
         if len(items)<size:return result

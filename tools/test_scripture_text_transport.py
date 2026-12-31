@@ -50,6 +50,8 @@ class TextTransportTests(unittest.TestCase):
         return 'ot' if '/101' in url else 'nt'
 
     def pages(self,url):
+        if url==p.BASE+'/releases':
+            return [dict(r) for r in self.remote.values()]
         part=self.part(url);self.listings.append(part)
         return [dict(a) for a in self.assets[part]]
 
