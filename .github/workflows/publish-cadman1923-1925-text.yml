@@ -5,6 +5,7 @@ on:
     paths:
       - editions/vie-cadman1923-1925-20251212.json
       - tools/test_scripture_vietnamese.py
+      - tools/test_release_lookup.py
       - .github/workflows/publish-cadman1923-1925-text.yml
   workflow_dispatch:
     inputs:
