@@ -1,0 +1,33 @@
+{
+  "id": "arb-vandyck1865-20261222",
+  "language": "ar",
+  "name": "الكتاب المقدس باللغة العربية، فان دايك",
+  "license": "Public Domain",
+  "sourceUrl": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+  "licenseUrl": "https://ebible.org/details.php?id=arb-vd",
+  "sourceSha256": "d4c5f88685286f43d1bbd406883adda836d7ca2a69febe5af7b0d3c2d5841e93",
+  "sourceArchiveSha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+  "sourceArchiveBytes": 5269201,
+  "sourceMember": "arb-vd_vpl.txt",
+  "sourceBytes": 7741224,
+  "sourcePublished": "1865",
+  "sourceNoticeDate": "2026-12-22",
+  "sourceFileDate": "2026-12-22",
+  "sourceArchiveGenerationDate": "2026-12-25",
+  "publisher": "eBible.org",
+  "translator": "Syrian Mission (Eli Smith and Cornelius Van Alen Van Dyck)",
+  "contributor": "American Bible Society",
+  "expectedVerses": 31104,
+  "blankVerses": [],
+  "sourceRowSha256": "4948f0c0c0e10b627e5d1e4c25e3ee53aebdb4e389aca3e514b84b8d3a43081c",
+  "sourceXmlMember": "arb-vd_vpl.xml",
+  "sourceXmlSha256": "1d4891b3768636c3c449bb4abfef4c3e7090c8e996e8a15aa2493c436f562c34",
+  "sourceNoticeMember": "arb-vd_about.htm",
+  "sourceNoticeSha256": "37791b956f1160b48a395359624f53d39969041bc157da6bd948a0e7c970abb4",
+  "attribution": "Arabic Van Dyck translation of the Holy Bible (1865), translated by the Syrian Mission, contributor American Bible Society; distributed by eBible.org.",
+  "formatNotice": "Canon-only publisher VPL text converted to JSON and gzip; no verse wording, Arabic diacritics, punctuation or numbering changed. Historical Public Domain text only; no recording or image rights assumed.",
+  "manifestSha256": {
+    "ot": "ff22cd1a2733c8e6aa197a64bcb97678b2c6b7d978dd8e00810362ed3470bbe5",
+    "nt": "15e3eb251faa693501bd23697da22d78b455f5c2eb18c18298e93fecfff480fa"
+  }
+}
