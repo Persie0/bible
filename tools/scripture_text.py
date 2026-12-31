@@ -68,6 +68,19 @@ SHAREALIKE_METADATA = ("copyright", "attribution", "licenseDeed", "formatNotice"
 def sharealike_metadata(spec):
     if spec.get("license") != "CC-BY-SA-4.0":
         return {}
+    if spec.get("id") == "ibo-ocb2020-20230412":
+        require(spec.get("id") == "ibo-ocb2020-20230412" and
+                spec.get("language") == "ig-NG" and
+                spec.get("name") == "Biblica® Baịbụlụ Nsọ nʼIgbo Ndị Ugbu a nke dịrị onye ọbụla ịgụ" and
+                spec.get("sourceUrl") == "https://ebible.org/Scriptures/ibo_vpl.zip" and
+                spec.get("licenseUrl") == "https://ebible.org/details.php?id=ibo" and
+                spec.get("licenseDeed") == "https://creativecommons.org/licenses/by-sa/4.0/" and
+                spec.get("copyright") == "Copyright © 1980, 1988, 2019, 2020 Biblica, Inc." and
+                spec.get("publisher") == "Biblica, Inc. / eBible.org" and
+                spec.get("attribution") == "Biblica® Baịbụlụ Nsọ nʼIgbo Ndị Ugbu a nke dịrị onye ọbụla ịgụ (Biblica® Open Igbo Contemporary Bible™); translation by Biblica, Inc. Ndị Biblica, Inc. degharịrị ya nʼafọ © 1980, 1988, 2019, 2020. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible." and
+                spec.get("formatNotice") == "Canon-only publisher VPL text converted to JSON and gzip; no verse wording, punctuation or numbering changed. All redistributed text assets and their format conversion are offered under CC BY-SA 4.0. Publisher mark retained only in original-source identification; no images, audio or trademark rights are granted. No endorsement implied.",
+                "unreviewed Igbo ShareAlike edition or copyright notice")
+        return {key:spec[key] for key in SHAREALIKE_METADATA}
     require(spec.get("id") == SHAREALIKE_EDITION and spec.get("sourceUrl") == "https://ebible.org/Scriptures/swhonen_vpl.zip"
             and spec.get("licenseUrl") == "https://ebible.org/details.php?id=swhonen"
             and spec.get("licenseDeed") == "https://creativecommons.org/licenses/by-sa/4.0/"
