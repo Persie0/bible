@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import zipfile
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "Persie0/bible"
@@ -65,9 +66,61 @@ def tag(spec, section):
 SHAREALIKE_EDITION = "swh-neno2015-20250521"
 CEBUANO_EDITION = "ceb-ulb2019-20200608"
 CEBUANO_MAT23_IDS = tuple(range(1, 14)) + tuple(range(15, 40))
+YORUBA_EDITION = "yor-oycb2017-20250625"
+# Source USFM chapter endpoints and omitted IDs explicitly attested by
+# original publisher annotations. No other edition may use this policy.
+YORUBA_OMISSIONS = {
+    ("MAT",17):(27,(21,)), ("MAT",18):(35,(11,)), ("MAT",23):(39,(14,)),
+    ("MRK",7):(37,(16,)), ("MRK",9):(50,(44,46)), ("MRK",11):(33,(26,)), ("MRK",15):(47,(28,)),
+    ("LUK",17):(37,(36,)), ("LUK",23):(56,(17,)), ("JHN",5):(47,(4,)),
+    ("ACT",8):(40,(37,)), ("ACT",15):(41,(34,)), ("ACT",24):(27,(7,)), ("ACT",28):(31,(29,)),
+    ("ROM",16):(27,(24,)),
+}
+YORUBA_CHAPTER_IDS = {
+    key:tuple(v for v in range(1,end+1) if v not in gaps)
+    for key,(end,gaps) in YORUBA_OMISSIONS.items()
+}
+YORUBA_MISSING_IDS = [
+    f"{book} {chapter}:{verse}"
+    for (book,chapter),(_,gaps) in YORUBA_OMISSIONS.items() for verse in gaps
+]
 SHAREALIKE_METADATA = ("copyright", "attribution", "licenseDeed", "formatNotice", "publisher")
 
 def sharealike_metadata(spec):
+    if spec.get("id") == YORUBA_EDITION:
+        require(spec.get("license") == "CC-BY-SA-4.0" and
+                spec.get("language") == "yo-NG" and
+                spec.get("name") == "Biblica® ní oore ọ̀fẹ́ láti lo Bíbélì Mímọ́ ní Èdè Yorùbá Òde-Òní" and
+                spec.get("sourceUrl") == "https://ebible.org/Scriptures/yor_vpl.zip" and
+                spec.get("licenseUrl") == "https://ebible.org/details.php?id=yor" and
+                spec.get("licenseDeed") == "https://creativecommons.org/licenses/by-sa/4.0/" and
+                spec.get("copyright") == "Copyright © 2009, 2017 by Biblica, Inc." and
+                spec.get("publisher") == "Biblica, Inc. / eBible.org" and
+                spec.get("attribution") == "Biblica® ní oore ọ̀fẹ́ láti lo Bíbélì Mímọ́ ní Èdè Yorùbá Òde-Òní™ (Biblica® Open Yoruba Contemporary Bible™); translation by Biblica, Inc. Ẹ̀tọ́ àdàkọ © 2009, 2017 Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible." and
+                spec.get("formatNotice") == "Canon-only publisher VPL text converted to JSON and gzip; no verse wording, punctuation or numbering changed. Sixteen original publisher annotations on absent numbered verses are retained separately from canonical verse text, from the official USFX source (https://ebible.org/Scriptures/yor_usfx.zip). All redistributed text assets and their format conversion are offered under CC BY-SA 4.0. Publisher mark retained only in original-source identification; no images, audio or trademark rights are granted. No endorsement implied." and
+                spec.get("contributor") == "Biblica, Inc." and
+                spec.get("translator") == "Biblica, Inc." and
+                spec.get("sourceSha256") == "1b1392a2eb8db604dd73f222e3b9e50937c3f9b38fa221a442c08bb6034d5dff" and
+                spec.get("sourceArchiveSha256") == "6d932652682f72ee843e92a7d865124e9792cfa463ef52e7f4dcb5e725bf185f" and
+                spec.get("sourceMember") == "yor_vpl.txt" and
+                spec.get("sourceBytes") == 5619607 and
+                spec.get("sourceArchiveBytes") == 4754123 and
+                spec.get("expectedVerses") == 31087 and
+                spec.get("blankVerses") == [] and
+                spec.get("sourceNoticeSha256") == "f1c15cd3801e78cdafb987b53a8d91dd6b837d7342d2ae92273989092ff7030a" and
+                spec.get("sourceXmlSha256") == "60295776c127ff4219058735feb2cf6842b570ed665e1df7fe7fe77cce1b3274" and
+                spec.get("sourceNotesUrl") == "https://ebible.org/Scriptures/yor_usfx.zip" and
+                spec.get("sourceNotesArchiveSha256") == "2dcc98530380e078981fe3ec2e33dc97b2af5eee7ddaba13c045b46535470970" and
+                spec.get("sourceNotesArchiveBytes") == 1734795 and
+                spec.get("sourceNotesMember") == "yor_usfx.xml" and
+                spec.get("sourceNotesMemberSha256") == "33b02359b7fe968317869da52b2cf2075dc37927bd6097556b5d7827eb5791b5" and
+                spec.get("sourceNotesMemberBytes") == 7532047 and
+                spec.get("sourceNotesCount") == 16 and
+                spec.get("sourceNotesSha256") == "209cd010480be8f4cc00b3a8588cfa37055519c0e32d3aa671cbced85bdf2e0f" and
+                spec.get("sourceRowSha256") == "f70b43df39155f3bbd714dddfaeb710c685dd1b4c9573c069a3aab9eedcda734" and
+                spec.get("missingVerseIds") == YORUBA_MISSING_IDS,
+                "unreviewed Yoruba ShareAlike edition, source notes or copyright notice")
+        return {key:spec[key] for key in SHAREALIKE_METADATA}
     if spec.get("id") == "sna-ocb2017-20250521":
         require(spec.get("license") == "CC-BY-SA-4.0" and
                 spec.get("language") == "sn-ZW" and
@@ -204,6 +257,10 @@ def _validate_vpl_omission(spec):
         require(spec.get("missingVerseIds") == ["MAT 23:14"],
                 "unexpected Cebuano omitted verse inventory")
         return True
+    if spec.get("id") == YORUBA_EDITION:
+        require(spec.get("missingVerseIds") == YORUBA_MISSING_IDS,
+                "unexpected Yoruba omitted verse inventory")
+        return False
     require("missingVerseIds" not in spec, "unreviewed omitted verse inventory")
     return False
 
@@ -211,6 +268,7 @@ def _validate_vpl_omission(spec):
 def parse_vpl(data, spec, canon=None):
     """Preserve the exact VPL text after its reference separator, including blank rows."""
     cebuano = _validate_vpl_omission(spec)
+    yoruba = spec.get("id") == YORUBA_EDITION
     canon = canon or tuple(zip(SOURCE_IDS, CHAPTER_COUNTS))
     expected = [(book, chapter) for book, last in canon for chapter in range(1, last + 1)]
     chapters = {}
@@ -232,6 +290,11 @@ def parse_vpl(data, spec, canon=None):
             index = len(chapters[key])
             require(index < len(CEBUANO_MAT23_IDS) and verse == CEBUANO_MAT23_IDS[index],
                     "Cebuano Matthew 23 must preserve publisher verse numbering without verse 14")
+        elif yoruba and (USFM_IDS[book], chapter) in YORUBA_CHAPTER_IDS:
+            ids = YORUBA_CHAPTER_IDS[USFM_IDS[book], chapter]
+            index = len(chapters[key])
+            require(index < len(ids) and verse == ids[index],
+                    f"Yoruba {key} must preserve publisher omission numbering")
         else:
             require(verse == len(chapters[key]) + 1, f"gap or duplicate verse in {key}")
         require(not content or content.strip() == content, f"unexpected surrounding whitespace {key}")
@@ -243,6 +306,10 @@ def parse_vpl(data, spec, canon=None):
     if cebuano:
         require(tuple(row["verse"] for row in chapters.get(("MAT", 23), ())) == CEBUANO_MAT23_IDS,
                 "incomplete Cebuano Matthew 23 source inventory")
+    if yoruba:
+        actual = {(USFM_IDS[b],c):tuple(row["verse"] for row in rows)
+                  for (b,c),rows in chapters.items() if (USFM_IDS[b],c) in YORUBA_CHAPTER_IDS}
+        require(actual == YORUBA_CHAPTER_IDS, "incomplete Yoruba omission chapter inventory")
     require(verses == spec["expectedVerses"], "verse count mismatch")
     require(blank == spec["blankVerses"], "unexpected empty verse")
     return chapters
@@ -314,19 +381,88 @@ def parse_bsb(data, spec, canon=None):
     return parse_vpl(("\n".join(normalized) + "\n").encode("utf-8"), spec, canon=canon)
 
 
+def extract_yoruba_notes(raw, chapters, expected_sha):
+    """Preserve exactly the publisher notes for reviewed omitted verse IDs.
+
+    Read the original independent USFX verse-marker inventory and compare it
+    to the VPL before accepting any note. Notes are not canonical verse rows.
+    """
+    root = ET.fromstring(raw)
+    require(root.tag == "usfx", "unexpected Yoruba source note format")
+    books = root.findall("book")
+    require([book.get("id") for book in books] == list(USFM_IDS.values()),
+            "unexpected Yoruba USFX book inventory")
+    expected = [f"{USFM_IDS[b]}.{c}.{row['verse']}"
+                for (b,c),rows in chapters.items() for row in rows]
+    targets = {f"{b}.{c}.{v-1}":v
+               for (b,c),(_,gaps) in YORUBA_OMISSIONS.items() for v in gaps}
+    markers, records, seen = [], [], set()
+    grouped = {}
+    for book in books:
+        current = None
+        for element in book.iter():
+            if element.tag == "v":
+                current = element.get("bcv")
+                markers.append(current)
+            elif element.tag == "f" and current in targets:
+                require(current not in seen, "duplicate Yoruba source annotation")
+                b, c, after = current.split(".")
+                omitted = targets[current]
+                fr = ["".join(node.itertext()).strip() for node in element.findall("fr")]
+                fv = ["".join(node.itertext()).strip() for node in element.findall("fv")]
+                require(fr == [f"{c}:{after}"] and str(omitted) in fv,
+                        "Yoruba source annotation reference mismatch")
+                # XML parsing resolves entities and framing; preserve the
+                # complete ordered textual stream unchanged, including all
+                # original note words, punctuation, and line breaks.
+                text = "".join(element.itertext())
+                require(text.strip() and "\x00" not in text and "\ufffd" not in text,
+                        "invalid Yoruba source annotation")
+                c, after = int(c), int(after)
+                records.append([b,c,after,omitted,text])
+                grouped.setdefault((b,c),[]).append({
+                    "afterVerse":after,"omittedVerse":omitted,"text":text})
+                seen.add(current)
+    require(markers == expected, "Yoruba USFX verse marker inventory differs")
+    require(seen == set(targets) and len(records) == 16 and len(grouped) == 15,
+            "incomplete Yoruba source annotation inventory")
+    require(sha(json.dumps(records,ensure_ascii=False,separators=(",",":")).encode()) == expected_sha,
+            "Yoruba source annotation content differs")
+    return grouped
+
+
+def read_yoruba_notes(archive, spec, chapters):
+    require(archive is not None, "Yoruba requires the pinned publisher USFX archive")
+    require(archive.stat().st_size == spec["sourceNotesArchiveBytes"]
+            and sha(archive.read_bytes()) == spec["sourceNotesArchiveSha256"],
+            "Yoruba source notes archive changed")
+    with zipfile.ZipFile(archive) as source:
+        members = [item for item in source.infolist() if item.filename == spec["sourceNotesMember"]]
+        require(len(members) == 1 and members[0].file_size == spec["sourceNotesMemberBytes"],
+                "Yoruba source notes member missing/changed")
+        data = source.read(members[0])
+    require(sha(data) == spec["sourceNotesMemberSha256"], "Yoruba source notes member changed")
+    return extract_yoruba_notes(data, chapters, spec["sourceNotesSha256"])
+
+
 def put(directory, name, data):
     path = directory / name
     path.write_bytes(data)
     return {"name": name, "bytes": len(data), "sha256": sha(data)}
 
 
-def build(spec, archive, work):
+def build(spec, archive, work, source_notes_archive=None):
     data = read_pinned_source(archive, spec)
     parser = (parse_bsb if spec.get("sourceFormat") == "bsb-tsv"
               else parse_bpm_core if spec["id"] == "por-bpm-20261008" else parse_vpl)
     chapters = parser(data, spec)
     results = {}
     licensing = sharealike_metadata(spec)
+    if spec["id"] == YORUBA_EDITION:
+        source_notes = read_yoruba_notes(source_notes_archive, spec, chapters)
+    else:
+        require(source_notes_archive is None, "unreviewed source notes archive")
+        source_notes = {}
     for section in SECTIONS:
         dest = work / section
         dest.mkdir(parents=True, exist_ok=True)
@@ -339,6 +475,9 @@ def build(spec, archive, work):
             identity = {"book": number, "bookId": USFM_IDS[book], "chapter": chapter}
             payload = {"schemaVersion": 1, "edition": spec["id"], "language": spec["language"],
                        **identity, "verses": verses}
+            notes = source_notes.get((identity["bookId"], chapter))
+            if notes:
+                payload["sourceNotes"] = notes
             if licensing:
                 payload["license"] = {**licensing, "id": spec["license"], "sourceUrl":spec["sourceUrl"], "licenseUrl":spec["licenseUrl"]}
             name = f"{spec['id']}_{number:02}_{chapter:03}.json"
@@ -423,6 +562,7 @@ def main():
     parser.add_argument("--edition", default="spa-rv1909")
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--archive", "--source", dest="archive", type=Path, help="Local exact source archive or TSV")
+    parser.add_argument("--notes-archive", type=Path, help="Local exact publisher USFX archive (reviewed Yoruba edition only)")
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
     spec = load_spec(args.edition)
@@ -434,7 +574,17 @@ def main():
                         "--retry", "4", "--connect-timeout", "20", "--max-time", "180",
                         "--max-filesize", "100000000", "--output", str(part), spec["sourceUrl"]], check=True)
         part.replace(archive)
-    results = build(spec, archive, args.work)
+    notes_archive = args.notes_archive
+    if spec["id"] == YORUBA_EDITION and notes_archive is None:
+        notes_archive = args.work / "source-notes.zip"
+        if not notes_archive.exists():
+            part = notes_archive.with_suffix(".part")
+            subprocess.run(["curl", "--fail", "--location", "--proto", "=https",
+                            "--retry", "4", "--connect-timeout", "20", "--max-time", "180",
+                            "--max-filesize", str(spec["sourceNotesArchiveBytes"]),
+                            "--output", str(part), spec["sourceNotesUrl"]], check=True)
+            part.replace(notes_archive)
+    results = build(spec, archive, args.work, notes_archive)
     if args.publish:
         publish(spec, args.work, results)
 
