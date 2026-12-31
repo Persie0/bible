@@ -60,11 +60,31 @@ def tag(spec, section):
     return f"scripture-{spec['id']}-text-{section}-v1"
 
 
+# Reviewed, edition-specific ShareAlike notice. Include it in both the
+# manifest and each standalone chapter, without altering verse text.
+SHAREALIKE_EDITION = "swh-neno2015-20250521"
+SHAREALIKE_METADATA = ("copyright", "attribution", "licenseDeed", "formatNotice", "publisher")
+
+def sharealike_metadata(spec):
+    if spec.get("license") != "CC-BY-SA-4.0":
+        return {}
+    require(spec.get("id") == SHAREALIKE_EDITION and spec.get("sourceUrl") == "https://ebible.org/Scriptures/swhonen_vpl.zip"
+            and spec.get("licenseUrl") == "https://ebible.org/details.php?id=swhonen"
+            and spec.get("licenseDeed") == "https://creativecommons.org/licenses/by-sa/4.0/"
+            and spec.get("copyright") == "Copyright © 1984, 1989, 2009, 2015 Biblica, Inc."
+            and spec.get("publisher") == "Biblica, Inc. / eBible.org"
+            and spec.get("attribution") == "Biblica® Toleo Wazi Neno: Bibilia Takatifu™ (Open Kiswahili Contemporary Version, Neno 2015); translation by Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible."
+            and spec.get("formatNotice") == "Canon-only publisher VPL text converted to JSON and gzip; no verse wording, punctuation or numbering changed. All redistributed text assets and their format conversion are offered under CC BY-SA 4.0. No images, audio or trademark rights are granted. No endorsement implied.",
+            "unreviewed ShareAlike edition or copyright notice")
+    return {key:spec[key] for key in SHAREALIKE_METADATA}
+
+
 def edition_metadata(spec):
     result = {key: spec[key] for key in ("id", "language", "name", "license",
                                         "sourceUrl", "licenseUrl", "sourceSha256")}
     if "canon" in spec:
         result["canon"] = spec["canon"]
+    result.update(sharealike_metadata(spec))
     return result
 
 
@@ -82,7 +102,8 @@ def load_spec(edition):
         require(spec["licenseUrl"] == "https://berean.bible/terms.htm", "missing BSB primary license")
     else:
         raise ValueError(f"unsupported source format: {fmt}")
-    require(spec["license"] in ("Public Domain", "CC0-1.0", "CC-BY-4.0"), "license not allowlisted")
+    require(spec["license"] in ("Public Domain", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0"), "license not allowlisted")
+    sharealike_metadata(spec)
     require(re.fullmatch(r"[0-9a-f]{64}", spec["sourceSha256"]), "invalid source hash")
     require(0 < spec["sourceBytes"] < 100_000_000, "invalid source size")
     return spec
@@ -215,6 +236,7 @@ def build(spec, archive, work):
               else parse_bpm_core if spec["id"] == "por-bpm-20261008" else parse_vpl)
     chapters = parser(data, spec)
     results = {}
+    licensing = sharealike_metadata(spec)
     for section in SECTIONS:
         dest = work / section
         dest.mkdir(parents=True, exist_ok=True)
@@ -227,6 +249,8 @@ def build(spec, archive, work):
             identity = {"book": number, "bookId": USFM_IDS[book], "chapter": chapter}
             payload = {"schemaVersion": 1, "edition": spec["id"], "language": spec["language"],
                        **identity, "verses": verses}
+            if licensing:
+                payload["license"] = {**licensing, "id": spec["license"], "sourceUrl":spec["sourceUrl"], "licenseUrl":spec["licenseUrl"]}
             name = f"{spec['id']}_{number:02}_{chapter:03}.json"
             record = put(dest, name, json_bytes(payload))
             records.append(record)
@@ -256,11 +280,13 @@ def draft(spec, section, api, pages, base):
         require(marker in (found[0].get("body") or ""), "unrelated release")
         return found[0]
     part = "Old Testament" if section == "ot" else "New Testament"
+    licensing = sharealike_metadata(spec)
+    notice = "\n".join(licensing.values()) + "\n" if licensing else ""
     return api("POST", base + "/releases", {
         "tag_name": current_tag, "target_commitish": os.environ["GITHUB_SHA"],
         "name": f"{spec['name']} — {part} (text v1)",
         "body": (f"{COUNTS[section]} chapters. {spec['license']}. Publisher: {spec['licenseUrl']}\n"
-                 f"Source: {spec['sourceUrl']}\n"
+                 f"Source: {spec['sourceUrl']}\n" + notice +
                  "Canon-only verse text; publisher versification placeholders preserved. "
                  "No prerecorded audio or timing; device TTS fallback.\n\n" + marker),
         "draft": True, "prerelease": False})
