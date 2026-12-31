@@ -267,18 +267,24 @@ def draft(spec, section, api, pages, base):
 
 
 def publish(spec, work, results):
-    # Reuse the English project's strict asset SHA256/size reconciliation unchanged.
-    from publish import api, pages, upload_all, BASE
+    # Retry the exact managed draft reconciler after ambiguous transport failures.
+    from publish import api, pages, upload_reconciled, refresh_managed_release, BASE
     require(os.environ.get("GITHUB_REPOSITORY") == REPO, "wrong target repository")
     require(os.environ.get("GITHUB_REF") == "refs/heads/main", "publication only from main")
     releases = {s: draft(spec, s, api, pages, BASE) for s in SECTIONS}
+    marker = f"Managed by tools/scripture_text.py; edition {spec['id']}; schema 1."
     for section in SECTIONS:
-        upload_all(section, releases[section], results[section], work)
-    # Both draft inventories must pass before either is published.
+        releases[section] = upload_reconciled(section, releases[section], results[section], work,
+                                               expected_tag=tag(spec, section), marker=marker)
+    # Both draft inventories must pass before either is published. Recheck the
+    # identity and current draft state; never patch an already-public release.
     for section, release in releases.items():
+        release = refresh_managed_release(release, tag(spec, section), marker)
         if release["draft"]:
-            api("PATCH", BASE + f"/releases/{release['id']}",
-                {"draft": False, "make_latest": "false"})
+            published = api("PATCH", BASE + f"/releases/{release['id']}",
+                            {"draft": False, "make_latest": "false"})
+            require(published.get("id") == release["id"] and published.get("tag_name") == tag(spec, section)
+                    and published.get("draft") is False, "publication not confirmed")
         print("Verified published release", tag(spec, section), flush=True)
 
 
