@@ -68,6 +68,18 @@ SHAREALIKE_METADATA = ("copyright", "attribution", "licenseDeed", "formatNotice"
 def sharealike_metadata(spec):
     if spec.get("license") != "CC-BY-SA-4.0":
         return {}
+    if spec.get("id") == "mal-satyavedapustakam2015-20250512":
+        require(spec.get("language") == "ml-IN" and
+                spec.get("name") == "മലയാളം സത്യവേദപുസ്തകം 1910 - പരിഷ്കരിച്ച പതിപ്പ്, സമകാലിക ലിപിയിൽ" and
+                spec.get("sourceUrl") == "https://ebible.org/Scriptures/mal2015_vpl.zip" and
+                spec.get("licenseUrl") == "https://ebible.org/details.php?id=mal2015" and
+                spec.get("licenseDeed") == "https://creativecommons.org/licenses/by-sa/4.0/" and
+                spec.get("copyright") == "Copyright © 2015 The Free Bible Foundation" and
+                spec.get("publisher") == "The Free Bible Foundation / eBible.org" and
+                spec.get("attribution") == "Malayalam Bible 1910 - Revised and in Contemporary Orthography (മലയാളം സത്യവേദപുസ്തകം 1910 - പരിഷ്കരിച്ച പതിപ്പ്, സമകാലിക ലിപിയിൽ); based on the 1910 Malayalam Bible, digitized, revised and published by volunteers of The Free Bible Foundation in contemporary orthography. Original contributor and publisher: The Free Bible Foundation (https://tfbf.in); distributed by eBible.org." and
+                spec.get("formatNotice") == "Canon-only publisher VPL text converted to JSON and gzip; no verse wording, punctuation, editorial brackets or numbering changed. All redistributed text assets and their format conversion are offered under CC BY-SA 4.0. No images, audio or trademark rights are granted. No endorsement implied.",
+                "unreviewed Malayalam ShareAlike edition or copyright notice")
+        return {key:spec[key] for key in SHAREALIKE_METADATA}
     if spec.get("id") == "ibo-ocb2020-20230412":
         require(spec.get("id") == "ibo-ocb2020-20230412" and
                 spec.get("language") == "ig-NG" and
